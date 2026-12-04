@@ -1,0 +1,658 @@
+{
+  "status": "OK",
+  "generated_at": "2026-12-01T20:57:32",
+  "script": "D:\\AI本地部署\\cell-eval2-VCC\\_s33_ttk_panel_seed_20261201\\s33_ttk_panel_seed.py",
+  "reuses": "code/scripts/s32_ttk_sensitivity.py（import，未修改）：load_124715 / variance_panels / build_atlas_means / cos_rank / eval_query",
+  "question": "面板缩减（top4000/top2000 方差基因）下 TTK 的 rank-1 失败是否与种子无关",
+  "config": {
+    "n_ctrl": 2000,
+    "cap": 200,
+    "seeds_new": [
+      150,
+      151
+    ],
+    "panels": [
+      "top4000_var",
+      "top2000_var"
+    ],
+    "arms": [
+      "HEPG2|CKI@24h",
+      "HEPG2|CKI@48h",
+      "MDA|CKI@24h",
+      "MDA|CKI@48h"
+    ],
+    "n_atlas_builds": 2
+  },
+  "baseline_gate": {
+    "tol": 1e-12,
+    "items": [
+      {
+        "config_id": "a2000_c200_full_intersection_s150",
+        "ok": true,
+        "arms": [
+          {
+            "line": "HEPG2",
+            "query": "CKI@24h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.3676439864203148,
+            "cos_s32": 0.36764398642,
+            "abs_cos_diff": 3.1480373863246314e-13,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          },
+          {
+            "line": "HEPG2",
+            "query": "CKI@48h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.31275132917581805,
+            "cos_s32": 0.312751329176,
+            "abs_cos_diff": 1.8196555373606316e-13,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          },
+          {
+            "line": "MDA",
+            "query": "CKI@24h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.36549642463213367,
+            "cos_s32": 0.365496424632,
+            "abs_cos_diff": 1.3367085216486885e-13,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          },
+          {
+            "line": "MDA",
+            "query": "CKI@48h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.3101737453558945,
+            "cos_s32": 0.310173745356,
+            "abs_cos_diff": 1.0552669849062113e-13,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          }
+        ]
+      },
+      {
+        "config_id": "a2000_c200_full_intersection_s151",
+        "ok": true,
+        "arms": [
+          {
+            "line": "HEPG2",
+            "query": "CKI@24h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.3696117761860406,
+            "cos_s32": 0.369611776186,
+            "abs_cos_diff": 4.057865155004947e-14,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          },
+          {
+            "line": "HEPG2",
+            "query": "CKI@48h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.31625628853327803,
+            "cos_s32": 0.316256288533,
+            "abs_cos_diff": 2.7805535651737046e-13,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          },
+          {
+            "line": "MDA",
+            "query": "CKI@24h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.3679621371543472,
+            "cos_s32": 0.367962137154,
+            "abs_cos_diff": 3.472222509515177e-13,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          },
+          {
+            "line": "MDA",
+            "query": "CKI@48h",
+            "rank1_gene_mine": "TTK",
+            "rank1_gene_s32": "TTK",
+            "cos_mine": 0.31379730147301926,
+            "cos_s32": 0.313797301473,
+            "abs_cos_diff": 1.9262369477246466e-14,
+            "ttk_rank_mine": 1,
+            "ttk_rank_s32": 1
+          }
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "gate_full_intersection_ttk_rank1": "4/4",
+  "per_config": [
+    {
+      "config_id": "a2000_c200_full_intersection_s150",
+      "seed": 150,
+      "panel": "full_intersection",
+      "role": "gate_vs_s32",
+      "n_genes": 4693,
+      "ttk_rank1_arms": "4/4",
+      "ttk_ranks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "arms": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.3676439864203148,
+          "rank2_gene": "CNOT1",
+          "margin": 0.002195139741155483,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.3676439864203148
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.31275132917581805,
+          "rank2_gene": "RNF20",
+          "margin": 0.00489944140575338,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.31275132917581805
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.36549642463213367,
+          "rank2_gene": "CNOT1",
+          "margin": 0.00791982291564236,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.36549642463213367
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.3101737453558945,
+          "rank2_gene": "SUPT6H",
+          "margin": 0.0052894682925295755,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.3101737453558945
+        }
+      ]
+    },
+    {
+      "config_id": "a2000_c200_top4000_var_s150",
+      "seed": 150,
+      "panel": "top4000_var",
+      "role": "panel_reduction",
+      "n_genes": 3995,
+      "ttk_rank1_arms": "0/4",
+      "ttk_ranks": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "arms": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "rank1_cosine": 0.33689576086298667,
+          "rank2_gene": "TTK",
+          "margin": 0.022210834577087835,
+          "ttk_rank": 2,
+          "ttk_cosine": 0.31468492628589884
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.2849945608706755,
+          "rank2_gene": "RNF20",
+          "margin": 0.014390498073808267,
+          "ttk_rank": 4,
+          "ttk_cosine": 0.2551257402111341
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "rank1_cosine": 0.3280481037425164,
+          "rank2_gene": "TTK",
+          "margin": 0.015299741491194618,
+          "ttk_rank": 2,
+          "ttk_cosine": 0.3127483622513218
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.27665662295361915,
+          "rank2_gene": "SUPT6H",
+          "margin": 0.010945963162667993,
+          "ttk_rank": 4,
+          "ttk_cosine": 0.2517062770857686
+        }
+      ]
+    },
+    {
+      "config_id": "a2000_c200_top2000_var_s150",
+      "seed": 150,
+      "panel": "top2000_var",
+      "role": "panel_reduction",
+      "n_genes": 2000,
+      "ttk_rank1_arms": "0/4",
+      "ttk_ranks": [
+        6,
+        9,
+        5,
+        8
+      ],
+      "arms": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "rank1_cosine": 0.3349340008920757,
+          "rank2_gene": "RNF20",
+          "margin": 0.0033848793146558642,
+          "ttk_rank": 6,
+          "ttk_cosine": 0.3134636583065731
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.3222308117519595,
+          "rank2_gene": "RNF20",
+          "margin": 0.03451997565813658,
+          "ttk_rank": 9,
+          "ttk_cosine": 0.25270073555970435
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "RNF20",
+          "rank1_cosine": 0.3291323803004196,
+          "rank2_gene": "CNOT1",
+          "margin": 0.0054135277688214245,
+          "ttk_rank": 5,
+          "ttk_cosine": 0.3123412617541074
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.3091296759106492,
+          "rank2_gene": "RNF20",
+          "margin": 0.02791910239198847,
+          "ttk_rank": 8,
+          "ttk_cosine": 0.24811376386206982
+        }
+      ]
+    },
+    {
+      "config_id": "a2000_c200_full_intersection_s151",
+      "seed": 151,
+      "panel": "full_intersection",
+      "role": "gate_vs_s32",
+      "n_genes": 4693,
+      "ttk_rank1_arms": "4/4",
+      "ttk_ranks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "arms": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.3696117761860406,
+          "rank2_gene": "CNOT1",
+          "margin": 0.0041762883919698734,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.3696117761860406
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.31625628853327803,
+          "rank2_gene": "RNF20",
+          "margin": 0.0056331637607666685,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.31625628853327803
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.3679621371543472,
+          "rank2_gene": "CNOT1",
+          "margin": 0.010088347500943395,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.3679621371543472
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "TTK",
+          "rank1_cosine": 0.31379730147301926,
+          "rank2_gene": "RNF20",
+          "margin": 0.010705745065078764,
+          "ttk_rank": 1,
+          "ttk_cosine": 0.31379730147301926
+        }
+      ]
+    },
+    {
+      "config_id": "a2000_c200_top4000_var_s151",
+      "seed": 151,
+      "panel": "top4000_var",
+      "role": "panel_reduction",
+      "n_genes": 3995,
+      "ttk_rank1_arms": "0/4",
+      "ttk_ranks": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "arms": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "rank1_cosine": 0.33604752974711116,
+          "rank2_gene": "TTK",
+          "margin": 0.020319452719749054,
+          "ttk_rank": 2,
+          "ttk_cosine": 0.3157280770273621
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.2877461098725441,
+          "rank2_gene": "RNF20",
+          "margin": 0.015001946990688075,
+          "ttk_rank": 4,
+          "ttk_cosine": 0.2581046240971023
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "rank1_cosine": 0.32754610738368145,
+          "rank2_gene": "TTK",
+          "margin": 0.013186900947109836,
+          "ttk_rank": 2,
+          "ttk_cosine": 0.3143592064365716
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.2796219983958132,
+          "rank2_gene": "RNF20",
+          "margin": 0.01170172378235712,
+          "ttk_rank": 4,
+          "ttk_cosine": 0.25487453135847693
+        }
+      ]
+    },
+    {
+      "config_id": "a2000_c200_top2000_var_s151",
+      "seed": 151,
+      "panel": "top2000_var",
+      "role": "panel_reduction",
+      "n_genes": 2000,
+      "ttk_rank1_arms": "0/4",
+      "ttk_ranks": [
+        4,
+        6,
+        4,
+        6
+      ],
+      "arms": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "rank1_cosine": 0.3346648983964402,
+          "rank2_gene": "RNF20",
+          "margin": 0.002064285309469449,
+          "ttk_rank": 4,
+          "ttk_cosine": 0.31521760763768736
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.32439664788621864,
+          "rank2_gene": "RNF20",
+          "margin": 0.03475306992684141,
+          "ttk_rank": 6,
+          "ttk_cosine": 0.25540033455420474
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "RNF20",
+          "rank1_cosine": 0.33079214633059406,
+          "rank2_gene": "CNOT1",
+          "margin": 0.006959456293135935,
+          "ttk_rank": 4,
+          "ttk_cosine": 0.31493314800640443
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "rank1_cosine": 0.312194853235546,
+          "rank2_gene": "RNF20",
+          "margin": 0.028476218208022208,
+          "ttk_rank": 6,
+          "ttk_cosine": 0.2515983428456073
+        }
+      ]
+    }
+  ],
+  "panel_x_seed": {
+    "panel_reduction_configs": 6,
+    "configs_with_zero_TTK_rank1": 6,
+    "arm_level_TTK_rank1": "0/24",
+    "arm_level_TTK_failures": 24,
+    "seeds_covered": [
+      149,
+      150,
+      151
+    ],
+    "ttk_rank_range": [
+      2,
+      9
+    ],
+    "rank1_genes_observed": [
+      "CNOT1",
+      "DHX15",
+      "MYBL2",
+      "RNF20"
+    ],
+    "per_panel": {
+      "top4000_var": {
+        "configs": 3,
+        "configs_all_arms_failed": 3,
+        "ttk_ranks": [
+          3,
+          4,
+          3,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4
+        ],
+        "seeds": [
+          149,
+          150,
+          151
+        ]
+      },
+      "top2000_var": {
+        "configs": 3,
+        "configs_all_arms_failed": 3,
+        "ttk_ranks": [
+          5,
+          8,
+          5,
+          8,
+          6,
+          9,
+          5,
+          8,
+          4,
+          6,
+          4,
+          6
+        ],
+        "seeds": [
+          149,
+          150,
+          151
+        ]
+      }
+    },
+    "rows": [
+      {
+        "panel": "top2000_var",
+        "seed": 149,
+        "n_genes": 2000,
+        "ttk_rank1_arms": "0/4",
+        "ttk_ranks": [
+          5,
+          8,
+          5,
+          8
+        ],
+        "rank1_genes": [
+          "DHX15",
+          "MYBL2",
+          "DHX15",
+          "MYBL2"
+        ],
+        "source": "s32_ttk_sensitivity_20261201-173919/sensitivity.csv"
+      },
+      {
+        "panel": "top2000_var",
+        "seed": 150,
+        "n_genes": 2000,
+        "ttk_rank1_arms": "0/4",
+        "ttk_ranks": [
+          6,
+          9,
+          5,
+          8
+        ],
+        "rank1_genes": [
+          "CNOT1",
+          "MYBL2",
+          "RNF20",
+          "MYBL2"
+        ],
+        "source": "this_run"
+      },
+      {
+        "panel": "top2000_var",
+        "seed": 151,
+        "n_genes": 2000,
+        "ttk_rank1_arms": "0/4",
+        "ttk_ranks": [
+          4,
+          6,
+          4,
+          6
+        ],
+        "rank1_genes": [
+          "CNOT1",
+          "MYBL2",
+          "RNF20",
+          "MYBL2"
+        ],
+        "source": "this_run"
+      },
+      {
+        "panel": "top4000_var",
+        "seed": 149,
+        "n_genes": 3995,
+        "ttk_rank1_arms": "0/4",
+        "ttk_ranks": [
+          3,
+          4,
+          3,
+          4
+        ],
+        "rank1_genes": [
+          "CNOT1",
+          "MYBL2",
+          "CNOT1",
+          "MYBL2"
+        ],
+        "source": "s32_ttk_sensitivity_20261201-173919/sensitivity.csv"
+      },
+      {
+        "panel": "top4000_var",
+        "seed": 150,
+        "n_genes": 3995,
+        "ttk_rank1_arms": "0/4",
+        "ttk_ranks": [
+          2,
+          4,
+          2,
+          4
+        ],
+        "rank1_genes": [
+          "CNOT1",
+          "MYBL2",
+          "CNOT1",
+          "MYBL2"
+        ],
+        "source": "this_run"
+      },
+      {
+        "panel": "top4000_var",
+        "seed": 151,
+        "n_genes": 3995,
+        "ttk_rank1_arms": "0/4",
+        "ttk_ranks": [
+          2,
+          4,
+          2,
+          4
+        ],
+        "rank1_genes": [
+          "CNOT1",
+          "MYBL2",
+          "CNOT1",
+          "MYBL2"
+        ],
+        "source": "this_run"
+      }
+    ]
+  },
+  "conclusion": "面板两档 × seed [149, 150, 151]：6/6 个配置在 GSE124715 四臂上全部未由 TTK 夺冠（arm 级 0/24 失败）；TTK 名次范围 2–9，rank-1 由 ['CNOT1', 'DHX15', 'MYBL2', 'RNF20'] 占据。",
+  "elapsed_sec": 62.4
+}

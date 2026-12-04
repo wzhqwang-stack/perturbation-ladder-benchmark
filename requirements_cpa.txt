@@ -16,7 +16,9 @@ Cython==0.29.37
 decorator==5.3.1
 dill==0.4.1
 dm-tree==0.1.10
-docrep @ file:///D:/资料/课题/虚拟细胞/论文②/data/wheels/docrep-0.3.2.tar.gz#sha256=ed8a17e201abd829ef8da78a0b6f4d51fb99a4cbd0554adbed3309297f964314
+# docrep: 原为本地 tar 包依赖 file:///D:/.../论文②/data/wheels/docrep-0.3.2.tar.gz（sha256=ed8a17e2…f964314）;
+# 改为 PyPI 正式包, 版本取自 wheel 文件名。
+docrep==0.3.2
 et_xmlfile==2.0.0
 exceptiongroup==1.3.1
 filelock==4.1.0
@@ -102,6 +104,8 @@ tensorstore==0.1.78
 texttable==1.7.2
 threadpoolctl==3.7.0
 toolz==1.2.0
+# torch/torchaudio: +cpu 本地版本号不在 PyPI, 需 PyTorch 官方 CPU 索引, 安装时加
+#   --index-url https://download.pytorch.org/whl/cpu
 torch==2.1.2+cpu
 torchaudio==2.0.1+cpu
 torchmetrics==1.9.0

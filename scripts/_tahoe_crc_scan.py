@@ -2,8 +2,11 @@ import sys, json
 sys.stdout.reconfigure(encoding="utf-8")
 import pyarrow.parquet as pq
 import numpy as np
+from pathlib import Path
 
-f = r"D:\资料\课题\虚拟细胞\论文②\data\raw\tahoe\obs_metadata.parquet"
+PKG = Path(__file__).resolve().parents[2]
+
+f = str(PKG / "data_raw" / "tahoe_metadata" / "obs_metadata.parquet")
 pf = pq.ParquetFile(f)
 targets = {"HCT116", "HCT 116", "SW480", "COLO 205", "COLO205", "LoVo", "SW620", "HT-29", "T84"}
 hits = {c: [] for c in targets}
@@ -33,5 +36,5 @@ for c, lst in hits.items():
     out[c] = {"n": int(len(idx)), "pass_true": int(npass), "row_min": int(q[0]), "q50": int(q[2]),
               "row_max": int(q[4]), "n_samples": len(samples), "samples_first20": samples[:20]}
     print(c, {k: v for k, v in out[c].items() if k != "samples_first20"}, flush=True)
-json.dump({"total_rows": total, "targets": out}, open(r"D:\资料\课题\虚拟细胞\论文②\data\raw\tahoe\crc_scan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump({"total_rows": total, "targets": out}, open(PKG / "data_raw" / "tahoe_metadata" / "crc_scan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("SCAN_DONE", flush=True)

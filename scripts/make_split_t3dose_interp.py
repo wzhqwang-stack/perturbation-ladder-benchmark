@@ -4,7 +4,7 @@
 规则（插值）：每药物剂量升序 d1..dk（k>=3）：ood(test)=中位档，train=其余全部（含最高档）；
       k<=2：整药计入 train（不进插值网格）。
       DMSO_TF（对照，dose=0）恒为 train。
-输出: data/processed/tahoe/tahoe_crc_splitobs_interp.csv（obs_names->split）+ docs/tahoe_t3dose_split_interp.json（协议落盘）。
+输出: data_contracts/splits/tahoe/tahoe_crc_splitobs_interp.csv（obs_names->split）+ supplementary/tahoe_t3dose_split_interp.json（协议落盘）。
 """
 import json
 import sys
@@ -14,7 +14,7 @@ import anndata as ad
 import numpy as np
 import pandas as pd
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 
 
 def main():
@@ -23,7 +23,7 @@ def main():
             sys.stdout.reconfigure(encoding="utf-8")
         except Exception:
             pass
-    a = ad.read_h5ad(ROOT / "data/processed/tahoe/tahoe_crc.h5ad", backed="r")
+    a = ad.read_h5ad(PKG / "data_contracts/tahoe_crc.h5ad", backed="r")
     obs = a.obs[["condition", "dose", "cell_type"]].copy()
     obs["dose"] = obs["dose"].astype(float)
     assign = pd.Series(index=obs.index, dtype=object, data="train")
@@ -49,7 +49,8 @@ def main():
             m_val = g["dose"].isin(val)
             assign.loc[g.index[m_val]] = "val"
     out = pd.DataFrame({"split": assign})
-    out.to_csv(ROOT / "data/processed/tahoe/tahoe_crc_splitobs_interp.csv", encoding="utf-8")
+    (PKG / "data_contracts/splits/tahoe").mkdir(parents=True, exist_ok=True)
+    out.to_csv(PKG / "data_contracts/splits/tahoe/tahoe_crc_splitobs_interp.csv", encoding="utf-8")
     summary = {
         "protocol": "per-drug dose INTERPOLATION: ood=median dose, train=rest incl. highest",
         "n_drugs_in_grid": len(protocol),
@@ -57,7 +58,7 @@ def main():
                     "ood": int((assign == "ood").sum())},
         "per_drug": protocol,
     }
-    (ROOT / "docs/tahoe_t3dose_split_interp.json").write_text(
+    (PKG / "supplementary/tahoe_t3dose_split_interp.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("protocol", "n_drugs_in_grid", "n_cells")}, ensure_ascii=False))
     print("SPLIT_DOSE_DONE", flush=True)

@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RAW = ROOT / "data" / "raw" / "gears"
+PKG = Path(__file__).resolve().parents[2]
+RAW = PKG / "data_raw" / "gears_pertdata"
 
 
 def main():
@@ -33,8 +33,8 @@ def main():
     print(f"[OK] {a.name} loaded, split {a.split} s{a.seed} ready")
     z = RAW / f"{a.name}.zip"
     if z.exists():
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "repro.py"), "sha256", str(z),
-                        "--csv", str(ROOT / "checksums.csv"),
+        subprocess.run([sys.executable, str(PKG / "code" / "scripts" / "repro.py"), "sha256", str(z),
+                        "--csv", str(PKG / "code" / "checksums.csv"),
                         "--note", f"GEARS PertData figshare channel {a.name}.zip"], check=True)
     print("DONE", flush=True)
 

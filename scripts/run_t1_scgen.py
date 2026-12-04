@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 
 
 def main():
@@ -46,12 +46,12 @@ def main():
     pair = f"{a.source.split('_')[1]}-to-{a.target.split('_')[1]}"  # k562-to-rpe1
     run = runlib.begin(model="scgen", dataset=f"t1_{pair}", level="T1", seed=a.seed,
                        task=f"论文② scGen T1 {pair}（GPU）", hours=2, gpu=(device == "cuda"),
-                       inputs=[str(ROOT / f"data/processed/{a.source}/{a.source}.h5ad"),
-                               str(ROOT / f"data/processed/{a.target}/{a.target}.h5ad")],
+                       inputs=[str(PKG / f"data_contracts/{a.source}.h5ad"),
+                               str(PKG / f"data_contracts/{a.target}.h5ad")],
                        extra={"device": device, "protocol": "source-delta-transfer"})
     run.log("加载两系契约 ...")
-    src = ad.read_h5ad(ROOT / f"data/processed/{a.source}/{a.source}.h5ad")
-    tgt = ad.read_h5ad(ROOT / f"data/processed/{a.target}/{a.target}.h5ad")
+    src = ad.read_h5ad(PKG / f"data_contracts/{a.source}.h5ad")
+    tgt = ad.read_h5ad(PKG / f"data_contracts/{a.target}.h5ad")
     common_genes = sorted(set(src.var["gene_name"].astype(str)) & set(tgt.var["gene_name"].astype(str)))
     gpos_s = {g: i for i, g in enumerate(src.var["gene_name"].astype(str))}
     gpos_t = {g: i for i, g in enumerate(tgt.var["gene_name"].astype(str))}

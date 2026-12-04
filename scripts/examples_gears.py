@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """官方示例冒烟：GEARS 在 Norman 2019 上的最小训练+预测（跑通即过，不追求指标）。
-数据：PertData 自动下载（figshare 通道）到 论文②/data/raw/gears/。
+数据：PertData 自动下载（figshare 通道）到 data_raw/gears_pertdata/。
 用法: python examples_gears.py [--epochs 3] [--device cuda] [--seed 149]
 """
 import argparse
 import sys
 from pathlib import Path
 
+PKG = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 import runlib
 
@@ -17,7 +18,7 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--seed", type=int, default=149)
     a = ap.parse_args()
-    sys.path.insert(0, r"D:\资料\课题\虚拟细胞\论文②\venv\Lib\site-packages")
+    sys.path.insert(0, str(PKG.parent / "venv" / "Lib" / "site-packages"))
 
     import torch
     from gears import PertData, GEARS
@@ -27,7 +28,7 @@ def main():
                        task=f"论文② GEARS norman 官方示例冒烟", hours=2,
                        extra={"device": device, "epochs": a.epochs, "example": "official-quickstart"})
     run.log("PertData 下载/加载 norman ...")
-    data_dir = Path(r"D:\资料\课题\虚拟细胞\论文②\data\raw\gears")
+    data_dir = PKG / "data_raw" / "gears_pertdata"
     data_dir.mkdir(parents=True, exist_ok=True)
     pert_data = PertData(str(data_dir))
     pert_data.load(data_name="norman")

@@ -1,0 +1,994 @@
+{
+  "updated": "2026-11-12",
+  "canonical_model_count": 36,
+  "models": [
+    {
+      "repo": "arcinstitute/ST-SE-Tahoe",
+      "dataset": "Tahoe",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/state_generalization_X_state",
+      "canonical_checkpoint": "fewshot/state_generalization_X_state/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/state_generalization_X_state/eval_best.ckpt",
+      "expected_contexts": [
+        "C32",
+        "HOP62",
+        "HepG2-C3A",
+        "Hs 766T",
+        "PANC-1"
+      ],
+      "missing_contexts": [],
+      "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+      "evaluations": [
+        {
+          "context": "C32",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "fewshot/state_generalization_X_state/eval_best.ckpt/C32_results.csv",
+          "sha256": "9fee724f7d5dc46a3e0061e264347ce4c8c5c29b6c0dac2dc67303bcae25894a"
+        },
+        {
+          "context": "HOP62",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "fewshot/state_generalization_X_state/eval_best.ckpt/HOP62_results.csv",
+          "sha256": "646052bbdb9844e1a2b94f19c095d0f5a07db9529010f41252c61ba228544d56"
+        },
+        {
+          "context": "HepG2-C3A",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "fewshot/state_generalization_X_state/eval_best.ckpt/HepG2-C3A_results.csv",
+          "sha256": "9106d01893815fbf77d85f4e2351da8a607adedc74edb62cc452c110812b09a2"
+        },
+        {
+          "context": "Hs 766T",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "fewshot/state_generalization_X_state/eval_best.ckpt/Hs 766T_results.csv",
+          "sha256": "80c38255fdce0444457f909d7ef9c2186a82c5476550bfe82604bd48896aae72"
+        },
+        {
+          "context": "PANC-1",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "fewshot/state_generalization_X_state/eval_best.ckpt/PANC-1_results.csv",
+          "sha256": "5a40d67c26a428487d3b0f602b5b7a69006b5c4595eaaf0ffb5f44eaf5160239"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Tahoe",
+      "dataset": "Tahoe",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/state_generalization_zeroshot_X_state",
+      "canonical_checkpoint": "zeroshot/state_generalization_zeroshot_X_state/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/state_generalization_zeroshot_X_state/eval_final.ckpt",
+      "expected_contexts": [
+        "C32",
+        "HOP62",
+        "HepG2-C3A",
+        "Hs 766T",
+        "PANC-1"
+      ],
+      "missing_contexts": [],
+      "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+      "evaluations": [
+        {
+          "context": "C32",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "zeroshot/state_generalization_zeroshot_X_state/eval_final.ckpt/C32_results.csv",
+          "sha256": "436dd9aba2ca86031d65a04d3e1356029f8511bb566f57c71ce009f0f0d2964d"
+        },
+        {
+          "context": "HOP62",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "zeroshot/state_generalization_zeroshot_X_state/eval_final.ckpt/HOP62_results.csv",
+          "sha256": "0304535db888d26152406c65a8651660c0755a9b263cbfe2798d22a02fbc2577"
+        },
+        {
+          "context": "HepG2-C3A",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "zeroshot/state_generalization_zeroshot_X_state/eval_final.ckpt/HepG2-C3A_results.csv",
+          "sha256": "ec68eccf9a4eb1bf4848b2bb1882ef4c32d8f875c2547f800b91281d2b3fca09"
+        },
+        {
+          "context": "Hs 766T",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "zeroshot/state_generalization_zeroshot_X_state/eval_final.ckpt/Hs 766T_results.csv",
+          "sha256": "0081e479bc1304152f53a05147913dd11014eb76a8d380b680c6e5db1d49ea63"
+        },
+        {
+          "context": "PANC-1",
+          "repo": "arcinstitute/ST-SE-Tahoe",
+          "revision": "f8bc876f10a5f69513c3530a0096702b5bab3653",
+          "path": "zeroshot/state_generalization_zeroshot_X_state/eval_final.ckpt/PANC-1_results.csv",
+          "sha256": "3e8b930fc1926f606a3f814c49febac367a0b3b7e1784716da208cfffb1d1349"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Tahoe",
+      "dataset": "Tahoe",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/state_generalization_X_hvg",
+      "canonical_checkpoint": "fewshot/state_generalization_X_hvg/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/state_generalization_X_hvg/eval_best.ckpt",
+      "expected_contexts": [
+        "C32",
+        "HOP62",
+        "HepG2-C3A",
+        "Hs 766T",
+        "PANC-1"
+      ],
+      "missing_contexts": [],
+      "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+      "evaluations": [
+        {
+          "context": "C32",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "fewshot/state_generalization_X_hvg/eval_best.ckpt/C32_results.csv",
+          "sha256": "ca5377b00f6700bee2b4b17eeaf4e703fc2d3797ac8271c2f282088fcbb289e8"
+        },
+        {
+          "context": "HOP62",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "fewshot/state_generalization_X_hvg/eval_best.ckpt/HOP62_results.csv",
+          "sha256": "489cbe64636b7765fe7f24fe5536da9fb1ee86226effd9eeb422634d5731396b"
+        },
+        {
+          "context": "HepG2-C3A",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "fewshot/state_generalization_X_hvg/eval_best.ckpt/HepG2-C3A_results.csv",
+          "sha256": "49e3ce723ec7ca6bfc044d438902129ffb9ec2682d33a73e16693735c4746ad4"
+        },
+        {
+          "context": "Hs 766T",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "fewshot/state_generalization_X_hvg/eval_best.ckpt/Hs 766T_results.csv",
+          "sha256": "f391f46e60061332b2a555567443aeb3190239c4bdac146bcb3340d503aeebe9"
+        },
+        {
+          "context": "PANC-1",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "fewshot/state_generalization_X_hvg/eval_best.ckpt/PANC-1_results.csv",
+          "sha256": "2654fe5b526d577807a63b30a9c85a70d829979afe452325650071a3f22a03ae"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Tahoe",
+      "dataset": "Tahoe",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/state_generalization_zeroshot_X_hvg",
+      "canonical_checkpoint": "zeroshot/state_generalization_zeroshot_X_hvg/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/state_generalization_zeroshot_X_hvg/eval_final.ckpt",
+      "expected_contexts": [
+        "C32",
+        "HOP62",
+        "HepG2-C3A",
+        "Hs 766T",
+        "PANC-1"
+      ],
+      "missing_contexts": [],
+      "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+      "evaluations": [
+        {
+          "context": "C32",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "zeroshot/state_generalization_zeroshot_X_hvg/eval_final.ckpt/C32_results.csv",
+          "sha256": "09b355a82b4470184dd5311658c726fe616d21db3ba3c645857d26bfa2782472"
+        },
+        {
+          "context": "HOP62",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "zeroshot/state_generalization_zeroshot_X_hvg/eval_final.ckpt/HOP62_results.csv",
+          "sha256": "a16f446c7b808a6ff519cebd93bd513ca232828a97f57889ffd2af6942d656c0"
+        },
+        {
+          "context": "HepG2-C3A",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "zeroshot/state_generalization_zeroshot_X_hvg/eval_final.ckpt/HepG2-C3A_results.csv",
+          "sha256": "1af86bfb1f92d964670b7877830be98cba7a221a4fc7cb32af2aaeaa8a7867cd"
+        },
+        {
+          "context": "Hs 766T",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "zeroshot/state_generalization_zeroshot_X_hvg/eval_final.ckpt/Hs 766T_results.csv",
+          "sha256": "5d5012221c5a463bc5b366f3dd52931d17501d8405b3ad664949ae9708c39fd5"
+        },
+        {
+          "context": "PANC-1",
+          "repo": "arcinstitute/ST-HVG-Tahoe",
+          "revision": "18118ca49c1da2a5c631ef5024448a85e0978f08",
+          "path": "zeroshot/state_generalization_zeroshot_X_hvg/eval_final.ckpt/PANC-1_results.csv",
+          "sha256": "49fed9e40830f7893530820639a6a46ada434367b62dafe666abfd87c488960b"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/split_0",
+      "canonical_checkpoint": "fewshot/split_0/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_0/eval_best.ckpt",
+      "expected_contexts": [
+        "B_Intermediate_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "B_Intermediate_Memory",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "fewshot/split_0/eval_best.ckpt/B_Intermediate_Memory_results.csv",
+          "sha256": "06ef8b31481e21845e29eb3408827469eb7da67c01e17c315d2e82d77ddd325a"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/split_1",
+      "canonical_checkpoint": "fewshot/split_1/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_1/eval_best.ckpt",
+      "expected_contexts": [
+        "B_Naive"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "B_Naive",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "fewshot/split_1/eval_best.ckpt/B_Naive_results.csv",
+          "sha256": "0073fb52db8657ccb14815b58025f53f89abde3a27eb1614c650e930375d3f60"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/split_3",
+      "canonical_checkpoint": "fewshot/split_3/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_3/eval_best.ckpt",
+      "expected_contexts": [
+        "CD4_Memory"
+      ],
+      "missing_contexts": [
+        "CD4_Memory"
+      ],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/split_4",
+      "canonical_checkpoint": "fewshot/split_4/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_4/eval_best.ckpt",
+      "expected_contexts": [
+        "CD14_Mono"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "CD14_Mono",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "fewshot/split_4/eval_best.ckpt/CD14_Mono_results.csv",
+          "sha256": "3d8466310099d70f91a69725fb0e181e1fd541f57ed644daab5c41be6ae1b88d"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/split_0",
+      "canonical_checkpoint": "zeroshot/split_0/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_0/eval_final.ckpt",
+      "expected_contexts": [
+        "B_Intermediate_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "B_Intermediate_Memory",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "zeroshot/split_0/eval_final.ckpt/B_Intermediate_Memory_results.csv",
+          "sha256": "10f8a3838c1de2ed39b125d3d6de1c738612d79b45d7a0078156f5581ece9d6d"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/split_1",
+      "canonical_checkpoint": "zeroshot/split_1/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_1/eval_final.ckpt",
+      "expected_contexts": [
+        "B_Naive"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "B_Naive",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "zeroshot/split_1/eval_final.ckpt/B_Naive_results.csv",
+          "sha256": "15053571160b42a0b6bd988b77ec74a040643d938befc3dabf5ba7ce883e9fbc"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/split_3",
+      "canonical_checkpoint": "zeroshot/split_3/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_3/eval_final.ckpt",
+      "expected_contexts": [
+        "CD4_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "CD4_Memory",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "zeroshot/split_3/eval_final.ckpt/CD4_Memory_results.csv",
+          "sha256": "7b701a016b779d277dd92f85d9e9d93abc9f2a600e0f8eb15a1be47bd5ec8f0c"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/split_4",
+      "canonical_checkpoint": "zeroshot/split_4/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_4/eval_final.ckpt",
+      "expected_contexts": [
+        "CD14_Mono"
+      ],
+      "missing_contexts": [],
+      "revision": "da771439d9e78793ec68744530857b1545de746e",
+      "evaluations": [
+        {
+          "context": "CD14_Mono",
+          "repo": "arcinstitute/ST-SE-Parse",
+          "revision": "da771439d9e78793ec68744530857b1545de746e",
+          "path": "zeroshot/split_4/eval_final.ckpt/CD14_Mono_results.csv",
+          "sha256": "99ca51a12a594f5ac973cd4311f14b99c89911712cf9c0afe1a834fb22367c08"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/split_0",
+      "canonical_checkpoint": "fewshot/split_0/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_0/eval_best.ckpt",
+      "expected_contexts": [
+        "B_Intermediate_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "B_Intermediate_Memory",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "fewshot/split_0/eval_best.ckpt/B_Intermediate_Memory_results.csv",
+          "sha256": "09553a37706d948fddf8cf5bacf5b88880cf3cfb90a2b866f08524b49e909401"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/split_1",
+      "canonical_checkpoint": "fewshot/split_1/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_1/eval_best.ckpt",
+      "expected_contexts": [
+        "B_Naive"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "B_Naive",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "fewshot/split_1/eval_best.ckpt/B_Naive_results.csv",
+          "sha256": "e9d288b06289e24e7928b9a79ccce8ed74a702c9b2fdf92c5a6470aeb11cdbc1"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/split_3",
+      "canonical_checkpoint": "fewshot/split_3/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_3/eval_best.ckpt",
+      "expected_contexts": [
+        "CD4_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "CD4_Memory",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "fewshot/split_3/eval_best.ckpt/CD4_Memory_results.csv",
+          "sha256": "13935da60494fb572039e10aed4f44748bf9e7e8dd0ee2acf4fe8bcfe158a852"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/split_4",
+      "canonical_checkpoint": "fewshot/split_4/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/split_4/eval_best.ckpt",
+      "expected_contexts": [
+        "CD14_Mono"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "CD14_Mono",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "fewshot/split_4/eval_best.ckpt/CD14_Mono_results.csv",
+          "sha256": "1030abc5a7bd1cb1b9c692c35ba4ce16d0515d299dec9c7cf50eb2ede9641a65"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/split_0",
+      "canonical_checkpoint": "zeroshot/split_0/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_0/eval_final.ckpt",
+      "expected_contexts": [
+        "B_Intermediate_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "B_Intermediate_Memory",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "zeroshot/split_0/eval_final.ckpt/B_Intermediate_Memory_results.csv",
+          "sha256": "c1ea25ecd8a833c4ec0075a7cae416b63e62205bf33f338aca6b153e91420e66"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/split_1",
+      "canonical_checkpoint": "zeroshot/split_1/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_1/eval_final.ckpt",
+      "expected_contexts": [
+        "B_Naive"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "B_Naive",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "zeroshot/split_1/eval_final.ckpt/B_Naive_results.csv",
+          "sha256": "438c8d77e35f28b42ced9477a798a8dc9d11259691aeee14110997548336eb4d"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/split_3",
+      "canonical_checkpoint": "zeroshot/split_3/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_3/eval_final.ckpt",
+      "expected_contexts": [
+        "CD4_Memory"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "CD4_Memory",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "zeroshot/split_3/eval_final.ckpt/CD4_Memory_results.csv",
+          "sha256": "1c897ae47d1454f0a3ef497ac63506cd10861e48de4388325b699c397757e7ea"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Parse",
+      "dataset": "Parse",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/split_4",
+      "canonical_checkpoint": "zeroshot/split_4/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/split_4/eval_final.ckpt",
+      "expected_contexts": [
+        "CD14_Mono"
+      ],
+      "missing_contexts": [],
+      "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+      "evaluations": [
+        {
+          "context": "CD14_Mono",
+          "repo": "arcinstitute/ST-HVG-Parse",
+          "revision": "e36fa08d27d22c807ab63506dae053b1641e5d3c",
+          "path": "zeroshot/split_4/eval_final.ckpt/CD14_Mono_results.csv",
+          "sha256": "d9ffadfe5482a26ad851155243ab950d35206998383af7f9dfc5d39ca9f8423b"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/hepg2",
+      "canonical_checkpoint": "fewshot/hepg2/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/hepg2/eval_best.ckpt",
+      "expected_contexts": [
+        "hepg2"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "hepg2",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "fewshot/hepg2/eval_best.ckpt/hepg2_results.csv",
+          "sha256": "1e4cd7df90212c61f7f171fcd5da69449e5e3edde4462201b8dedd99d07aa2c4"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/jurkat",
+      "canonical_checkpoint": "fewshot/jurkat/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/jurkat/eval_best.ckpt",
+      "expected_contexts": [
+        "jurkat"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "jurkat",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "fewshot/jurkat/eval_best.ckpt/jurkat_results.csv",
+          "sha256": "7352c785869bf83402fb5dc79ebdbb2d911d77153c3530db4b9f143a5bec2626"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/k562",
+      "canonical_checkpoint": "fewshot/k562/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/k562/eval_best.ckpt",
+      "expected_contexts": [
+        "k562"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "k562",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "fewshot/k562/eval_best.ckpt/k562_results.csv",
+          "sha256": "bcba9ae671c391e78b11efda0bb0d3d48f8052541ae7599d522b293e96e3594c"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_state",
+      "run_prefix": "fewshot/rpe1",
+      "canonical_checkpoint": "fewshot/rpe1/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/rpe1/eval_best.ckpt",
+      "expected_contexts": [
+        "rpe1"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "rpe1",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "fewshot/rpe1/eval_best.ckpt/rpe1_results.csv",
+          "sha256": "36b6afce7889485a2afa99a13449b59dbd06d14d564e985a37629f93101ffd34"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/hepg2",
+      "canonical_checkpoint": "zeroshot/hepg2/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/hepg2/eval_final.ckpt",
+      "expected_contexts": [
+        "hepg2"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "hepg2",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "zeroshot/hepg2/eval_final.ckpt/hepg2_results.csv",
+          "sha256": "b4fbfb74704a21df172f6d997e7e214650d5db70f276d5a5095d5320720ae677"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/jurkat",
+      "canonical_checkpoint": "zeroshot/jurkat/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/jurkat/eval_final.ckpt",
+      "expected_contexts": [
+        "jurkat"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "jurkat",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "zeroshot/jurkat/eval_final.ckpt/jurkat_results.csv",
+          "sha256": "090bf7fa0b56373887544387ad9d280b5b8b5c7b303fa490b3880e4e354a428e"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/k562",
+      "canonical_checkpoint": "zeroshot/k562/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/k562/eval_final.ckpt",
+      "expected_contexts": [
+        "k562"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "k562",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "zeroshot/k562/eval_final.ckpt/k562_results.csv",
+          "sha256": "0b1109cbb676c168a067b1f3e94bf2c1c3f55ade5fc632a3960678eb6ffe5b07"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-SE-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_state",
+      "run_prefix": "zeroshot/rpe1",
+      "canonical_checkpoint": "zeroshot/rpe1/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/rpe1/eval_final.ckpt",
+      "expected_contexts": [
+        "rpe1"
+      ],
+      "missing_contexts": [],
+      "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+      "evaluations": [
+        {
+          "context": "rpe1",
+          "repo": "arcinstitute/ST-SE-Replogle",
+          "revision": "5a5ccfffe7c2ff4745560e4c4178e5cdb6fa135e",
+          "path": "zeroshot/rpe1/eval_final.ckpt/rpe1_results.csv",
+          "sha256": "95b5e758504a0ee6df826052af167b62a83dcf02fe3e5893ea80530b265538a8"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/hepg2",
+      "canonical_checkpoint": "fewshot/hepg2/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/hepg2/eval_best.ckpt",
+      "expected_contexts": [
+        "hepg2"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "hepg2",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "fewshot/hepg2/eval_best.ckpt/hepg2_results.csv",
+          "sha256": "42dd8ef412843c9e0782c72d669ef352d40af63fbe7f1d11ab26b9d0f188a5e3"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/jurkat",
+      "canonical_checkpoint": "fewshot/jurkat/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/jurkat/eval_best.ckpt",
+      "expected_contexts": [
+        "jurkat"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "jurkat",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "fewshot/jurkat/eval_best.ckpt/jurkat_results.csv",
+          "sha256": "fff2d8598e61229052483d2215809b267a9be5b28187147ea8eaa078a115280d"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/k562",
+      "canonical_checkpoint": "fewshot/k562/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/k562/eval_best.ckpt",
+      "expected_contexts": [
+        "k562"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "k562",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "fewshot/k562/eval_best.ckpt/k562_results.csv",
+          "sha256": "c518efe5a6492b62dd3aea985e6f50ca5a8b2e9df742134041e313d2e6605ba6"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "fewshot",
+      "representation": "X_hvg",
+      "run_prefix": "fewshot/rpe1",
+      "canonical_checkpoint": "fewshot/rpe1/checkpoints/best.ckpt",
+      "canonical_eval_directory": "fewshot/rpe1/eval_best.ckpt",
+      "expected_contexts": [
+        "rpe1"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "rpe1",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "fewshot/rpe1/eval_best.ckpt/rpe1_results.csv",
+          "sha256": "397533d40a2efba9d75a54fca855fc39db1562ff50c765408e9afdea61826803"
+        }
+      ],
+      "origin": "original fewshot"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/hepg2",
+      "canonical_checkpoint": "zeroshot/hepg2/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/hepg2/eval_final.ckpt",
+      "expected_contexts": [
+        "hepg2"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "hepg2",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "zeroshot/hepg2/eval_final.ckpt/hepg2_results.csv",
+          "sha256": "5535020a0c15340a280aa4a304f546b08f806ffd2945699d57709a9ce41c858d"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/jurkat",
+      "canonical_checkpoint": "zeroshot/jurkat/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/jurkat/eval_final.ckpt",
+      "expected_contexts": [
+        "jurkat"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "jurkat",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "zeroshot/jurkat/eval_final.ckpt/jurkat_results.csv",
+          "sha256": "6f5904290317f8b18b160a24454b4ee9e345b3a45ca21fdcfaeb5a4201a45d86"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/k562",
+      "canonical_checkpoint": "zeroshot/k562/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/k562/eval_final.ckpt",
+      "expected_contexts": [
+        "k562"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "k562",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "zeroshot/k562/eval_final.ckpt/k562_results.csv",
+          "sha256": "3cfcb047747c63b2425af412bb9e8fd6149a10778f91865790857a5bbbf3dbe5"
+        }
+      ],
+      "origin": "rerun"
+    },
+    {
+      "repo": "arcinstitute/ST-HVG-Replogle",
+      "dataset": "Replogle",
+      "regime": "zeroshot",
+      "representation": "X_hvg",
+      "run_prefix": "zeroshot/rpe1",
+      "canonical_checkpoint": "zeroshot/rpe1/checkpoints/final.ckpt",
+      "canonical_eval_directory": "zeroshot/rpe1/eval_final.ckpt",
+      "expected_contexts": [
+        "rpe1"
+      ],
+      "missing_contexts": [],
+      "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+      "evaluations": [
+        {
+          "context": "rpe1",
+          "repo": "arcinstitute/ST-HVG-Replogle",
+          "revision": "bf681c8247bd63c12611434ad16f1fdf42b69d4d",
+          "path": "zeroshot/rpe1/eval_final.ckpt/rpe1_results.csv",
+          "sha256": "91a157a749a03917cc759a197b69f6a8436c2614b9f0b678194b54c579503635"
+        }
+      ],
+      "origin": "rerun"
+    }
+  ],
+  "excluded_context": "Plasmablast",
+  "documented_gap": "X_state Parse CD4 Memory fewshot has weights but no saved evaluation; intentionally not filled."
+}

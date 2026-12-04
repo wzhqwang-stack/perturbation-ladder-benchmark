@@ -1,0 +1,1063 @@
+{
+ "tolerance": 0.002,
+ "n_checks": 60,
+ "n_fail": 0,
+ "max_delta": 0.0,
+ "status": "PASS",
+ "anchor": "multiline_models.json (cache owner) + srcweight_results.json",
+ "loo4_duplicate_archive": {
+  "note": "earlier independent run; informational only",
+  "max_delta_vs_recomputed": 0.0065,
+  "n_cells_over_0.002": 9
+ },
+ "computed": {
+  "hepg2": {
+   "identity_mean3": {
+    "r2_deg": 0.8198,
+    "mse_deg": 0.0912,
+    "pearson_deg": 0.9284,
+    "jaccard": 0.1679,
+    "dp_de": 0.6942
+   },
+   "random": {
+    "r2_deg": 0.5506,
+    "mse_deg": 0.2309,
+    "pearson_deg": 0.83,
+    "jaccard": 0.065,
+    "dp_de": 0.2425
+   },
+   "mean_delta_src": {
+    "r2_deg": 0.6273,
+    "mse_deg": 0.1975,
+    "pearson_deg": 0.8574,
+    "jaccard": 0.1208,
+    "dp_de": 0.4094
+   },
+   "srcw_md_K10": {
+    "r2_deg": 0.8206,
+    "mse_deg": 0.0866,
+    "pearson_deg": 0.9262,
+    "jaccard": 0.1991,
+    "dp_de": 0.6932
+   }
+  },
+  "jurkat": {
+   "identity_mean3": {
+    "r2_deg": 0.8578,
+    "mse_deg": 0.1039,
+    "pearson_deg": 0.9561,
+    "jaccard": 0.1568,
+    "dp_de": 0.7039
+   },
+   "random": {
+    "r2_deg": 0.6059,
+    "mse_deg": 0.2812,
+    "pearson_deg": 0.8895,
+    "jaccard": 0.0405,
+    "dp_de": 0.1831
+   },
+   "mean_delta_src": {
+    "r2_deg": 0.6452,
+    "mse_deg": 0.2555,
+    "pearson_deg": 0.9005,
+    "jaccard": 0.0597,
+    "dp_de": 0.2722
+   },
+   "srcw_md_K10": {
+    "r2_deg": 0.8236,
+    "mse_deg": 0.1278,
+    "pearson_deg": 0.948,
+    "jaccard": 0.1517,
+    "dp_de": 0.7176
+   }
+  },
+  "k562": {
+   "identity_mean3": {
+    "r2_deg": 0.8999,
+    "mse_deg": 0.0512,
+    "pearson_deg": 0.9606,
+    "jaccard": 0.1256,
+    "dp_de": 0.7026
+   },
+   "random": {
+    "r2_deg": 0.7133,
+    "mse_deg": 0.1547,
+    "pearson_deg": 0.9008,
+    "jaccard": 0.0279,
+    "dp_de": 0.1297
+   },
+   "mean_delta_src": {
+    "r2_deg": 0.747,
+    "mse_deg": 0.135,
+    "pearson_deg": 0.9127,
+    "jaccard": 0.0231,
+    "dp_de": 0.2383
+   },
+   "srcw_md_K10": {
+    "r2_deg": 0.8574,
+    "mse_deg": 0.0731,
+    "pearson_deg": 0.9474,
+    "jaccard": 0.1152,
+    "dp_de": 0.6984
+   }
+  },
+  "rpe1": {
+   "identity_mean3": {
+    "r2_deg": 0.5768,
+    "mse_deg": 0.2909,
+    "pearson_deg": 0.9037,
+    "jaccard": 0.165,
+    "dp_de": 0.6593
+   },
+   "random": {
+    "r2_deg": 0.4397,
+    "mse_deg": 0.3905,
+    "pearson_deg": 0.8554,
+    "jaccard": 0.1431,
+    "dp_de": 0.3536
+   },
+   "mean_delta_src": {
+    "r2_deg": 0.3614,
+    "mse_deg": 0.4606,
+    "pearson_deg": 0.8446,
+    "jaccard": 0.159,
+    "dp_de": 0.4787
+   },
+   "srcw_md_K10": {
+    "r2_deg": 0.8225,
+    "mse_deg": 0.1211,
+    "pearson_deg": 0.9464,
+    "jaccard": 0.2996,
+    "dp_de": 0.7627
+   }
+  }
+ },
+ "checks": [
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "ref": 0.8198,
+   "got": 0.8198,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "ref": 0.6942,
+   "got": 0.6942,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "ref": 0.1679,
+   "got": 0.1679,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "ref": 0.9284,
+   "got": 0.9284,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "r2_deg",
+   "ref": 0.5506,
+   "got": 0.5506,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "dp_de",
+   "ref": 0.2425,
+   "got": 0.2425,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "jaccard",
+   "ref": 0.065,
+   "got": 0.065,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "pearson_deg",
+   "ref": 0.83,
+   "got": 0.83,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "ref": 0.6273,
+   "got": 0.6273,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "ref": 0.4094,
+   "got": 0.4094,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "ref": 0.1208,
+   "got": 0.1208,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "ref": 0.8574,
+   "got": 0.8574,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "srcw_md_K10",
+   "metric": "r2_deg",
+   "ref": 0.8206,
+   "got": 0.8206,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "srcw_md_K10",
+   "metric": "dp_de",
+   "ref": 0.6932,
+   "got": 0.6932,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "hepg2",
+   "method": "srcw_md_K10",
+   "metric": "jaccard",
+   "ref": 0.1991,
+   "got": 0.1991,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "ref": 0.8578,
+   "got": 0.8578,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "ref": 0.7039,
+   "got": 0.7039,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "ref": 0.1568,
+   "got": 0.1568,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "ref": 0.9561,
+   "got": 0.9561,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "r2_deg",
+   "ref": 0.6059,
+   "got": 0.6059,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "dp_de",
+   "ref": 0.1831,
+   "got": 0.1831,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "jaccard",
+   "ref": 0.0405,
+   "got": 0.0405,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "pearson_deg",
+   "ref": 0.8895,
+   "got": 0.8895,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "ref": 0.6452,
+   "got": 0.6452,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "ref": 0.2722,
+   "got": 0.2722,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "ref": 0.0597,
+   "got": 0.0597,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "ref": 0.9005,
+   "got": 0.9005,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "srcw_md_K10",
+   "metric": "r2_deg",
+   "ref": 0.8236,
+   "got": 0.8236,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "srcw_md_K10",
+   "metric": "dp_de",
+   "ref": 0.7176,
+   "got": 0.7176,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "jurkat",
+   "method": "srcw_md_K10",
+   "metric": "jaccard",
+   "ref": 0.1517,
+   "got": 0.1517,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "ref": 0.8999,
+   "got": 0.8999,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "ref": 0.7026,
+   "got": 0.7026,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "ref": 0.1256,
+   "got": 0.1256,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "ref": 0.9606,
+   "got": 0.9606,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "r2_deg",
+   "ref": 0.7133,
+   "got": 0.7133,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "dp_de",
+   "ref": 0.1297,
+   "got": 0.1297,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "jaccard",
+   "ref": 0.0279,
+   "got": 0.0279,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "pearson_deg",
+   "ref": 0.9008,
+   "got": 0.9008,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "ref": 0.747,
+   "got": 0.747,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "ref": 0.2383,
+   "got": 0.2383,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "ref": 0.0231,
+   "got": 0.0231,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "ref": 0.9127,
+   "got": 0.9127,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "srcw_md_K10",
+   "metric": "r2_deg",
+   "ref": 0.8574,
+   "got": 0.8574,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "srcw_md_K10",
+   "metric": "dp_de",
+   "ref": 0.6984,
+   "got": 0.6984,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "k562",
+   "method": "srcw_md_K10",
+   "metric": "jaccard",
+   "ref": 0.1152,
+   "got": 0.1152,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "ref": 0.5768,
+   "got": 0.5768,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "ref": 0.6593,
+   "got": 0.6593,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "ref": 0.165,
+   "got": 0.165,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "ref": 0.9037,
+   "got": 0.9037,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "r2_deg",
+   "ref": 0.4397,
+   "got": 0.4397,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "dp_de",
+   "ref": 0.3536,
+   "got": 0.3536,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "jaccard",
+   "ref": 0.1431,
+   "got": 0.1431,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "pearson_deg",
+   "ref": 0.8554,
+   "got": 0.8554,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "ref": 0.3614,
+   "got": 0.3614,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "ref": 0.4787,
+   "got": 0.4787,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "ref": 0.159,
+   "got": 0.159,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "ref": 0.8446,
+   "got": 0.8446,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "srcw_md_K10",
+   "metric": "r2_deg",
+   "ref": 0.8225,
+   "got": 0.8225,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "srcw_md_K10",
+   "metric": "dp_de",
+   "ref": 0.7627,
+   "got": 0.7627,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "fold": "rpe1",
+   "method": "srcw_md_K10",
+   "metric": "jaccard",
+   "ref": 0.2996,
+   "got": 0.2996,
+   "delta": 0.0,
+   "pass": true
+  }
+ ],
+ "loo4_spread": [
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "value": 0.8198,
+   "loo4": 0.8193,
+   "delta_vs_loo4": 0.0005
+  },
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "value": 0.6942,
+   "loo4": 0.6942,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "value": 0.1679,
+   "loo4": 0.1677,
+   "delta_vs_loo4": 0.0002
+  },
+  {
+   "fold": "hepg2",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "value": 0.9284,
+   "loo4": 0.9282,
+   "delta_vs_loo4": 0.0002
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "r2_deg",
+   "value": 0.5506,
+   "loo4": 0.5506,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "dp_de",
+   "value": 0.2425,
+   "loo4": 0.2425,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "jaccard",
+   "value": 0.065,
+   "loo4": 0.065,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "hepg2",
+   "method": "random",
+   "metric": "pearson_deg",
+   "value": 0.83,
+   "loo4": 0.83,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "value": 0.6273,
+   "loo4": 0.6266,
+   "delta_vs_loo4": 0.0007
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "value": 0.4094,
+   "loo4": 0.4089,
+   "delta_vs_loo4": 0.0005
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "value": 0.1208,
+   "loo4": 0.1202,
+   "delta_vs_loo4": 0.0006
+  },
+  {
+   "fold": "hepg2",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "value": 0.8574,
+   "loo4": 0.8571,
+   "delta_vs_loo4": 0.0003
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "value": 0.8578,
+   "loo4": 0.8586,
+   "delta_vs_loo4": 0.0008
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "value": 0.7039,
+   "loo4": 0.7067,
+   "delta_vs_loo4": 0.0028
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "value": 0.1568,
+   "loo4": 0.1561,
+   "delta_vs_loo4": 0.0007
+  },
+  {
+   "fold": "jurkat",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "value": 0.9561,
+   "loo4": 0.9563,
+   "delta_vs_loo4": 0.0002
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "r2_deg",
+   "value": 0.6059,
+   "loo4": 0.6059,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "dp_de",
+   "value": 0.1831,
+   "loo4": 0.1831,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "jaccard",
+   "value": 0.0405,
+   "loo4": 0.0405,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "jurkat",
+   "method": "random",
+   "metric": "pearson_deg",
+   "value": 0.8895,
+   "loo4": 0.8895,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "value": 0.6452,
+   "loo4": 0.6465,
+   "delta_vs_loo4": 0.0013
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "value": 0.2722,
+   "loo4": 0.2787,
+   "delta_vs_loo4": 0.0065
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "value": 0.0597,
+   "loo4": 0.0584,
+   "delta_vs_loo4": 0.0013
+  },
+  {
+   "fold": "jurkat",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "value": 0.9005,
+   "loo4": 0.9009,
+   "delta_vs_loo4": 0.0004
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "value": 0.8999,
+   "loo4": 0.8994,
+   "delta_vs_loo4": 0.0005
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "value": 0.7026,
+   "loo4": 0.7013,
+   "delta_vs_loo4": 0.0013
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "value": 0.1256,
+   "loo4": 0.1265,
+   "delta_vs_loo4": 0.0009
+  },
+  {
+   "fold": "k562",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "value": 0.9606,
+   "loo4": 0.9605,
+   "delta_vs_loo4": 0.0001
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "r2_deg",
+   "value": 0.7133,
+   "loo4": 0.7133,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "dp_de",
+   "value": 0.1297,
+   "loo4": 0.1297,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "jaccard",
+   "value": 0.0279,
+   "loo4": 0.0279,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "k562",
+   "method": "random",
+   "metric": "pearson_deg",
+   "value": 0.9008,
+   "loo4": 0.9008,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "value": 0.747,
+   "loo4": 0.7465,
+   "delta_vs_loo4": 0.0005
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "value": 0.2383,
+   "loo4": 0.2359,
+   "delta_vs_loo4": 0.0024
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "value": 0.0231,
+   "loo4": 0.0257,
+   "delta_vs_loo4": 0.0026
+  },
+  {
+   "fold": "k562",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "value": 0.9127,
+   "loo4": 0.9127,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "r2_deg",
+   "value": 0.5768,
+   "loo4": 0.5724,
+   "delta_vs_loo4": 0.0044
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "dp_de",
+   "value": 0.6593,
+   "loo4": 0.6576,
+   "delta_vs_loo4": 0.0017
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "jaccard",
+   "value": 0.165,
+   "loo4": 0.1629,
+   "delta_vs_loo4": 0.0021
+  },
+  {
+   "fold": "rpe1",
+   "method": "identity_mean3",
+   "metric": "pearson_deg",
+   "value": 0.9037,
+   "loo4": 0.9031,
+   "delta_vs_loo4": 0.0006
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "r2_deg",
+   "value": 0.4397,
+   "loo4": 0.4397,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "dp_de",
+   "value": 0.3536,
+   "loo4": 0.3536,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "jaccard",
+   "value": 0.1431,
+   "loo4": 0.1431,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "rpe1",
+   "method": "random",
+   "metric": "pearson_deg",
+   "value": 0.8554,
+   "loo4": 0.8554,
+   "delta_vs_loo4": 0.0
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "r2_deg",
+   "value": 0.3614,
+   "loo4": 0.3565,
+   "delta_vs_loo4": 0.0049
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "dp_de",
+   "value": 0.4787,
+   "loo4": 0.4762,
+   "delta_vs_loo4": 0.0025
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "jaccard",
+   "value": 0.159,
+   "loo4": 0.1634,
+   "delta_vs_loo4": 0.0044
+  },
+  {
+   "fold": "rpe1",
+   "method": "mean_delta_src",
+   "metric": "pearson_deg",
+   "value": 0.8446,
+   "loo4": 0.844,
+   "delta_vs_loo4": 0.0006
+  }
+ ]
+}

@@ -12,9 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RUNS = ROOT / "results" / "runs"
-OUT = ROOT / "docs" / "转移层汇总_T1T2T4.md"
+PKG = Path(__file__).resolve().parents[2]
+RUNS = PKG / "results_runs"
+OUT = PKG / "supplementary" / "转移层汇总_T1T2T4.md"
 METRICS = ["r2_deg", "pearson_deg", "jaccard_top20", "mse_deg"]
 BASELINES = ["mean_passthrough", "linear_transfer", "random"]
 

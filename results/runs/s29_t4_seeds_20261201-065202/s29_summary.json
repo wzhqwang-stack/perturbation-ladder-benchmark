@@ -1,0 +1,2280 @@
+{
+  "status": "OK",
+  "generated_at": "2026-12-01T06:55:15",
+  "script": "code/scripts/s29_t4_seeds.py",
+  "seeds": [
+    149,
+    150,
+    151
+  ],
+  "n_conditions": {
+    "GSE124715": 8,
+    "GSE125933": 6
+  },
+  "seed_control": {
+    "library": "写模块级 run_t4_cki.SEED 后调用 k562_deltas()；每条件 ≤200 细胞、ctrl ≤2000 细胞抽样随种子变",
+    "permutation": "default_rng(SEED*7919 + 该 GSE 内 query 序号)；序号在每个 GSE 从 0 起（与原脚本 len(null_rows) 一致）",
+    "B": 1000,
+    "ranking": "有符号 cosine 降序（CSV top-5）；rank_by_abs_cos 为 |cos| 序名次"
+  },
+  "library": {
+    "149": {
+      "GSE124715": {
+        "n_conditions": 1092,
+        "n_genes": 4699
+      },
+      "GSE125933": {
+        "n_conditions": 1092,
+        "n_genes": 4819
+      }
+    },
+    "150": {
+      "GSE124715": {
+        "n_conditions": 1092,
+        "n_genes": 4699
+      },
+      "GSE125933": {
+        "n_conditions": 1092,
+        "n_genes": 4819
+      }
+    },
+    "151": {
+      "GSE124715": {
+        "n_conditions": 1092,
+        "n_genes": 4699
+      },
+      "GSE125933": {
+        "n_conditions": 1092,
+        "n_genes": 4819
+      }
+    }
+  },
+  "reproduction_gate": {
+    "tolerance": 1e-09,
+    "items": {
+      "per_condition|GSE124715": {
+        "old_run": "baselines_t4_gse124715_T4_s149_cpu20261102-233912-2dcc",
+        "n_rows_old": 16,
+        "n_rows_new": 16,
+        "n_unmatched": 0,
+        "per_metric": {
+          "pearson_deg": {
+            "max_abs_diff": 5.551115123125783e-17,
+            "n_rows": 16
+          },
+          "mse_deg": {
+            "max_abs_diff": 1.1102230246251565e-16,
+            "n_rows": 16
+          },
+          "r2_deg": {
+            "max_abs_diff": 2.220446049250313e-16,
+            "n_rows": 16
+          },
+          "jaccard_top20": {
+            "max_abs_diff": 4.163336342344337e-17,
+            "n_rows": 16
+          }
+        }
+      },
+      "summary_mean|GSE124715": {
+        "old_run": "baselines_t4_gse124715_T4_s149_cpu20261102-233912-2dcc",
+        "max_abs_diff": 0.0,
+        "argmax": ""
+      },
+      "per_condition|GSE125933": {
+        "old_run": "baselines_t4_gse125933_T4_s149_cpu20261102-234019-5f37",
+        "n_rows_old": 12,
+        "n_rows_new": 12,
+        "n_unmatched": 0,
+        "per_metric": {
+          "pearson_deg": {
+            "max_abs_diff": 5.551115123125783e-17,
+            "n_rows": 12
+          },
+          "mse_deg": {
+            "max_abs_diff": 5.551115123125783e-17,
+            "n_rows": 12
+          },
+          "r2_deg": {
+            "max_abs_diff": 8.326672684688674e-17,
+            "n_rows": 12
+          },
+          "jaccard_top20": {
+            "max_abs_diff": 4.163336342344337e-17,
+            "n_rows": 12
+          }
+        }
+      },
+      "summary_mean|GSE125933": {
+        "old_run": "baselines_t4_gse125933_T4_s149_cpu20261102-234019-5f37",
+        "max_abs_diff": 0.0,
+        "argmax": ""
+      },
+      "null|GSE124715": {
+        "n_queries_old": 8,
+        "n_queries_new": 8,
+        "missing_in_new": [],
+        "max_abs_diff": {
+          "obs_max_cos": 5.551115123125783e-17,
+          "null_max_p95": 8.326672684688674e-17
+        },
+        "p_emp_mismatch": [],
+        "source": "t4_retrieval_null.csv"
+      },
+      "null|GSE125933": {
+        "n_queries_old": 6,
+        "n_queries_new": 6,
+        "missing_in_new": [],
+        "max_abs_diff": {
+          "obs_max_cos": 0.0,
+          "null_max_p95": 0.0
+        },
+        "p_emp_mismatch": [],
+        "source": "metrics.json meta.retrieval_null_CKI（该 run 无 null CSV）"
+      },
+      "retrieval_cos|GSE124715": {
+        "old_run": "baselines_t4_gse124715_T4_s149_cpu20261102-233912-2dcc",
+        "n_old_rows": 80,
+        "n_unresolved": 0,
+        "max_abs_diff": 8.326672684688674e-17,
+        "abs_rank1_mismatch": []
+      },
+      "retrieval_cos|GSE125933": {
+        "old_run": "baselines_t4_gse125933_T4_s149_cpu20261102-234019-5f37",
+        "n_old_rows": 60,
+        "n_unresolved": 0,
+        "max_abs_diff": 8.326672684688674e-17,
+        "abs_rank1_mismatch": []
+      }
+    },
+    "failures": [],
+    "passed": true,
+    "s28_signed_check": {
+      "n_rows": 70,
+      "order_mismatch": [],
+      "max_abs_cosine_diff": 8.326672684688674e-17,
+      "ok": true
+    }
+  },
+  "per_seed_summary": {
+    "149": {
+      "GSE124715": {
+        "linear_transfer": {
+          "pearson_deg": {
+            "mean": 0.47207869721838247,
+            "std": 0.26403040084092894
+          },
+          "mse_deg": {
+            "mean": 0.7371382528038201,
+            "std": 0.2322016806858692
+          },
+          "r2_deg": {
+            "mean": -0.3230231980083783,
+            "std": 0.580413417463767
+          },
+          "jaccard_top20": {
+            "mean": 0.016194331983805668,
+            "std": 0.01943641127608029
+          },
+          "n_conditions": 8
+        },
+        "mean_passthrough": {
+          "pearson_deg": {
+            "mean": 0.4570959162244427,
+            "std": 0.268068138691734
+          },
+          "mse_deg": {
+            "mean": 0.793155147935205,
+            "std": 0.2493466151107304
+          },
+          "r2_deg": {
+            "mean": -0.4089858469689911,
+            "std": 0.5783973102642038
+          },
+          "jaccard_top20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_conditions": 8
+        }
+      },
+      "GSE125933": {
+        "linear_transfer": {
+          "pearson_deg": {
+            "mean": 0.5376346344657974,
+            "std": 0.301437292072743
+          },
+          "mse_deg": {
+            "mean": 0.6130951855274063,
+            "std": 0.1436642972719065
+          },
+          "r2_deg": {
+            "mean": -0.20013889074630833,
+            "std": 0.5957956399066365
+          },
+          "jaccard_top20": {
+            "mean": 0.004273504273504273,
+            "std": 0.010467904883688796
+          },
+          "n_conditions": 6
+        },
+        "mean_passthrough": {
+          "pearson_deg": {
+            "mean": 0.5310697540999909,
+            "std": 0.3005691390870506
+          },
+          "mse_deg": {
+            "mean": 0.6417368370632566,
+            "std": 0.16190481442428373
+          },
+          "r2_deg": {
+            "mean": -0.24300041578084527,
+            "std": 0.59626458400839
+          },
+          "jaccard_top20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_conditions": 6
+        }
+      }
+    },
+    "150": {
+      "GSE124715": {
+        "linear_transfer": {
+          "pearson_deg": {
+            "mean": 0.47417358516295705,
+            "std": 0.2620487735400644
+          },
+          "mse_deg": {
+            "mean": 0.7368413731200785,
+            "std": 0.22967660048469654
+          },
+          "r2_deg": {
+            "mean": -0.3243318127973266,
+            "std": 0.5822993989621627
+          },
+          "jaccard_top20": {
+            "mean": 0.01636302294197031,
+            "std": 0.024070255036082278
+          },
+          "n_conditions": 8
+        },
+        "mean_passthrough": {
+          "pearson_deg": {
+            "mean": 0.4570959162244427,
+            "std": 0.268068138691734
+          },
+          "mse_deg": {
+            "mean": 0.793155147935205,
+            "std": 0.2493466151107304
+          },
+          "r2_deg": {
+            "mean": -0.4089858469689911,
+            "std": 0.5783973102642038
+          },
+          "jaccard_top20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_conditions": 8
+        }
+      },
+      "GSE125933": {
+        "linear_transfer": {
+          "pearson_deg": {
+            "mean": 0.5362769857409886,
+            "std": 0.3035494855002723
+          },
+          "mse_deg": {
+            "mean": 0.6176107518436361,
+            "std": 0.14228545848306934
+          },
+          "r2_deg": {
+            "mean": -0.21112299739889953,
+            "std": 0.6043734397595207
+          },
+          "jaccard_top20": {
+            "mean": 0.004273504273504273,
+            "std": 0.010467904883688796
+          },
+          "n_conditions": 6
+        },
+        "mean_passthrough": {
+          "pearson_deg": {
+            "mean": 0.5310697540999909,
+            "std": 0.3005691390870506
+          },
+          "mse_deg": {
+            "mean": 0.6417368370632566,
+            "std": 0.16190481442428373
+          },
+          "r2_deg": {
+            "mean": -0.24300041578084527,
+            "std": 0.59626458400839
+          },
+          "jaccard_top20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_conditions": 6
+        }
+      }
+    },
+    "151": {
+      "GSE124715": {
+        "linear_transfer": {
+          "pearson_deg": {
+            "mean": 0.47263497002335214,
+            "std": 0.26307291091457047
+          },
+          "mse_deg": {
+            "mean": 0.7364011562671747,
+            "std": 0.2307534854948875
+          },
+          "r2_deg": {
+            "mean": -0.32343502434035043,
+            "std": 0.5816847249227728
+          },
+          "jaccard_top20": {
+            "mean": 0.009615384615384616,
+            "std": 0.013270491525814504
+          },
+          "n_conditions": 8
+        },
+        "mean_passthrough": {
+          "pearson_deg": {
+            "mean": 0.4570959162244427,
+            "std": 0.268068138691734
+          },
+          "mse_deg": {
+            "mean": 0.793155147935205,
+            "std": 0.2493466151107304
+          },
+          "r2_deg": {
+            "mean": -0.4089858469689911,
+            "std": 0.5783973102642038
+          },
+          "jaccard_top20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_conditions": 8
+        }
+      },
+      "GSE125933": {
+        "linear_transfer": {
+          "pearson_deg": {
+            "mean": 0.5391070634532616,
+            "std": 0.30157866787600585
+          },
+          "mse_deg": {
+            "mean": 0.6150019918852547,
+            "std": 0.14289693335533915
+          },
+          "r2_deg": {
+            "mean": -0.2059630721047243,
+            "std": 0.6031775641313578
+          },
+          "jaccard_top20": {
+            "mean": 0.004273504273504273,
+            "std": 0.010467904883688796
+          },
+          "n_conditions": 6
+        },
+        "mean_passthrough": {
+          "pearson_deg": {
+            "mean": 0.5310697540999909,
+            "std": 0.3005691390870506
+          },
+          "mse_deg": {
+            "mean": 0.6417368370632566,
+            "std": 0.16190481442428373
+          },
+          "r2_deg": {
+            "mean": -0.24300041578084527,
+            "std": 0.59626458400839
+          },
+          "jaccard_top20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "n_conditions": 6
+        }
+      }
+    }
+  },
+  "three_seed": {
+    "GSE124715": {
+      "mean_passthrough": {
+        "pearson_deg": {
+          "values": {
+            "149": 0.4570959162244427,
+            "150": 0.4570959162244427,
+            "151": 0.4570959162244427
+          },
+          "mean": 0.4570959162244426,
+          "sd": 6.798699777552591e-17
+        },
+        "mse_deg": {
+          "values": {
+            "149": 0.793155147935205,
+            "150": 0.793155147935205,
+            "151": 0.793155147935205
+          },
+          "mean": 0.793155147935205,
+          "sd": 0.0
+        },
+        "r2_deg": {
+          "values": {
+            "149": -0.4089858469689911,
+            "150": -0.4089858469689911,
+            "151": -0.4089858469689911
+          },
+          "mean": -0.4089858469689911,
+          "sd": 0.0
+        },
+        "jaccard_top20": {
+          "values": {
+            "149": 0.0,
+            "150": 0.0,
+            "151": 0.0
+          },
+          "mean": 0.0,
+          "sd": 0.0
+        }
+      },
+      "linear_transfer": {
+        "pearson_deg": {
+          "values": {
+            "149": 0.47207869721838247,
+            "150": 0.47417358516295705,
+            "151": 0.47263497002335214
+          },
+          "mean": 0.47296241746823053,
+          "sd": 0.0010851521768623154
+        },
+        "mse_deg": {
+          "values": {
+            "149": 0.7371382528038201,
+            "150": 0.7368413731200785,
+            "151": 0.7364011562671747
+          },
+          "mean": 0.736793594063691,
+          "sd": 0.00037086379542304663
+        },
+        "r2_deg": {
+          "values": {
+            "149": -0.3230231980083783,
+            "150": -0.3243318127973266,
+            "151": -0.32343502434035043
+          },
+          "mean": -0.32359667838201844,
+          "sd": 0.0006691167225187557
+        },
+        "jaccard_top20": {
+          "values": {
+            "149": 0.016194331983805668,
+            "150": 0.01636302294197031,
+            "151": 0.009615384615384616
+          },
+          "mean": 0.014057579847053532,
+          "sd": 0.0038479784325068872
+        }
+      }
+    },
+    "GSE125933": {
+      "mean_passthrough": {
+        "pearson_deg": {
+          "values": {
+            "149": 0.5310697540999909,
+            "150": 0.5310697540999909,
+            "151": 0.5310697540999909
+          },
+          "mean": 0.5310697540999909,
+          "sd": 0.0
+        },
+        "mse_deg": {
+          "values": {
+            "149": 0.6417368370632566,
+            "150": 0.6417368370632566,
+            "151": 0.6417368370632566
+          },
+          "mean": 0.6417368370632566,
+          "sd": 0.0
+        },
+        "r2_deg": {
+          "values": {
+            "149": -0.24300041578084527,
+            "150": -0.24300041578084527,
+            "151": -0.24300041578084527
+          },
+          "mean": -0.24300041578084527,
+          "sd": 0.0
+        },
+        "jaccard_top20": {
+          "values": {
+            "149": 0.0,
+            "150": 0.0,
+            "151": 0.0
+          },
+          "mean": 0.0,
+          "sd": 0.0
+        }
+      },
+      "linear_transfer": {
+        "pearson_deg": {
+          "values": {
+            "149": 0.5376346344657974,
+            "150": 0.5362769857409886,
+            "151": 0.5391070634532616
+          },
+          "mean": 0.5376728945533492,
+          "sd": 0.0014154267342751387
+        },
+        "mse_deg": {
+          "values": {
+            "149": 0.6130951855274063,
+            "150": 0.6176107518436361,
+            "151": 0.6150019918852547
+          },
+          "mean": 0.6152359764187657,
+          "sd": 0.0022668582577014293
+        },
+        "r2_deg": {
+          "values": {
+            "149": -0.20013889074630833,
+            "150": -0.21112299739889953,
+            "151": -0.2059630721047243
+          },
+          "mean": -0.20574165341664408,
+          "sd": 0.0054953998412716
+        },
+        "jaccard_top20": {
+          "values": {
+            "149": 0.004273504273504273,
+            "150": 0.004273504273504273,
+            "151": 0.004273504273504273
+          },
+          "mean": 0.004273504273504273,
+          "sd": 0.0
+        }
+      }
+    }
+  },
+  "per_condition_three_seed": {
+    "GSE124715": [
+      {
+        "line": "HEPG2",
+        "condition": "5FU@24h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.7291998278332977,
+        "mse_deg_mean": 0.4433627975684698,
+        "r2_deg_mean": 0.08262618541284872,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0028603307805368087,
+        "mse_deg_sd": 0.0034086639385058756,
+        "r2_deg_sd": 0.007052957661450822,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "HEPG2",
+        "condition": "5FU@24h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.7346148525405596,
+        "mse_deg_mean": 0.44986201143365206,
+        "r2_deg_mean": 0.06917848829432971,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 6.798699777552591e-17,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "HEPG2",
+        "condition": "5FU@48h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.265989011598837,
+        "mse_deg_mean": 0.9639056761074811,
+        "r2_deg_mean": -0.8418699638063618,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.000583927612985902,
+        "mse_deg_sd": 0.004190290971318541,
+        "r2_deg_sd": 0.008006977519675853,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "HEPG2",
+        "condition": "5FU@48h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.2693241670096095,
+        "mse_deg_mean": 0.9600802947032582,
+        "r2_deg_mean": -0.8345602702510808,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "HEPG2",
+        "condition": "CKI@24h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.31997943508635873,
+        "mse_deg_mean": 0.9197627385304074,
+        "r2_deg_mean": -0.6708637694620737,
+        "jaccard_top20_mean": 0.0346378767431399,
+        "pearson_deg_sd": 0.0039176802082856645,
+        "mse_deg_sd": 0.006776292290206712,
+        "r2_deg_sd": 0.012309980394598598,
+        "jaccard_top20_sd": 0.015583003216993947
+      },
+      {
+        "line": "HEPG2",
+        "condition": "CKI@24h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.28122248317285403,
+        "mse_deg_mean": 1.052082570743678,
+        "r2_deg_mean": -0.9112392536654331,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 1.3597399555105182e-16,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "HEPG2",
+        "condition": "CKI@48h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.6753951240641314,
+        "mse_deg_mean": 0.6240425603383518,
+        "r2_deg_mean": 0.22213341245089593,
+        "jaccard_top20_mean": 0.0346378767431399,
+        "pearson_deg_sd": 0.001926108786760102,
+        "mse_deg_sd": 0.002824941251678178,
+        "r2_deg_sd": 0.0035212781164768725,
+        "jaccard_top20_sd": 0.015583003216993947
+      },
+      {
+        "line": "HEPG2",
+        "condition": "CKI@48h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.6487391912989222,
+        "mse_deg_mean": 0.7258277597338086,
+        "r2_deg_mean": 0.0952585632838443,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "MDA",
+        "condition": "5FU@24h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.7341526941765956,
+        "mse_deg_mean": 0.42983790503320324,
+        "r2_deg_mean": 0.10855602893705944,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0023712222935080825,
+        "mse_deg_sd": 0.003819454385682473,
+        "r2_deg_sd": 0.0079211943502366,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "MDA",
+        "condition": "5FU@24h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.7406464920773463,
+        "mse_deg_mean": 0.440954861752988,
+        "r2_deg_mean": 0.08550049119044256,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "MDA",
+        "condition": "5FU@48h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.045174629328926026,
+        "mse_deg_mean": 0.9772511393462103,
+        "r2_deg_mean": -1.3128798022938357,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0016856847494214242,
+        "mse_deg_sd": 0.0037296915015763267,
+        "r2_deg_sd": 0.008827135416341265,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "MDA",
+        "condition": "5FU@48h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.03971068594054671,
+        "mse_deg_mean": 0.9734920292543526,
+        "r2_deg_mean": -1.3039830413119318,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "MDA",
+        "condition": "CKI@24h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.3367026477658714,
+        "mse_deg_mean": 0.9006778322904765,
+        "r2_deg_mean": -0.43327964680833464,
+        "jaccard_top20_mean": 0.0346378767431399,
+        "pearson_deg_sd": 0.0035319040942244236,
+        "mse_deg_sd": 0.005907365700097632,
+        "r2_deg_sd": 0.009400594441934695,
+        "jaccard_top20_sd": 0.015583003216993947
+      },
+      {
+        "line": "MDA",
+        "condition": "CKI@24h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.2867584060926252,
+        "mse_deg_mean": 1.0281431735697464,
+        "r2_deg_mean": -0.636119633293242,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "MDA",
+        "condition": "CKI@48h",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.6771059698918265,
+        "mse_deg_mean": 0.6355081032949285,
+        "r2_deg_mean": 0.25680412851365414,
+        "jaccard_top20_mean": 0.008547008547008546,
+        "pearson_deg_sd": 0.0029323920224805767,
+        "mse_deg_sd": 0.003925701543122457,
+        "r2_deg_sd": 0.004590917353231872,
+        "jaccard_top20_sd": 0.014803853056144251
+      },
+      {
+        "line": "MDA",
+        "condition": "CKI@48h",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.6557510516630782,
+        "mse_deg_mean": 0.7147984822901557,
+        "r2_deg_mean": 0.16407788000114254,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 1.3597399555105182e-16,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      }
+    ],
+    "GSE125933": [
+      {
+        "line": "H1975",
+        "condition": "CKI_1mg",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.6935801447208526,
+        "mse_deg_mean": 0.6399483212027283,
+        "r2_deg_mean": 0.2457146433318924,
+        "jaccard_top20_mean": 0.025641025641025644,
+        "pearson_deg_sd": 0.0012763381678821812,
+        "mse_deg_sd": 0.001498964887123158,
+        "r2_deg_sd": 0.0017667790148924837,
+        "jaccard_top20_sd": 4.2491873609703695e-18
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_1mg",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.6728537510480623,
+        "mse_deg_mean": 0.7106119974515858,
+        "r2_deg_mean": 0.16242576753224158,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 1.3597399555105182e-16,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_1mg+G50",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.7800323653871127,
+        "mse_deg_mean": 0.42088299872784757,
+        "r2_deg_mean": 0.031031970338156706,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0010229037157224628,
+        "mse_deg_sd": 0.0034866114472875986,
+        "r2_deg_sd": 0.008026969572271224,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_1mg+G50",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.7791697084268655,
+        "mse_deg_mean": 0.41476071661068276,
+        "r2_deg_mean": 0.04512685100103475,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 1.3597399555105182e-16,
+        "mse_deg_sd": 6.798699777552591e-17,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_1mg+G75",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.6870381084772332,
+        "mse_deg_mean": 0.46993899160785935,
+        "r2_deg_mean": 0.24975000902384395,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0027515898161729587,
+        "mse_deg_sd": 0.0039131081163205845,
+        "r2_deg_sd": 0.006247213747711428,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_1mg+G75",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.6914927528552933,
+        "mse_deg_mean": 0.4710822171837667,
+        "r2_deg_mean": 0.24792486790270918,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 6.798699777552591e-17,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_2mg",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.7643517092751021,
+        "mse_deg_mean": 0.7002028910568442,
+        "r2_deg_mean": 0.030011462023935603,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0012296625970834353,
+        "mse_deg_sd": 0.001798544351441033,
+        "r2_deg_sd": 0.002491516999174667,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_2mg",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.750433707642021,
+        "mse_deg_mean": 0.7769452143774395,
+        "r2_deg_mean": -0.07629940151202708,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 1.3597399555105182e-16,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_2mg+G50",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.15624137096122556,
+        "mse_deg_mean": 0.6631592244644129,
+        "r2_deg_mean": -1.3030629034589645,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.002193168479229861,
+        "mse_deg_sd": 0.004113846761147519,
+        "r2_deg_sd": 0.014286837182677394,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_2mg+G50",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.1461471703210863,
+        "mse_deg_mean": 0.6726722530689756,
+        "r2_deg_mean": -1.336100373904176,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 1.3597399555105182e-16,
+        "r2_deg_sd": 2.7194799110210365e-16,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_2mg+G75",
+        "method": "linear_transfer",
+        "pearson_deg_mean": 0.1447936684985688,
+        "mse_deg_mean": 0.7972834314529021,
+        "r2_deg_mean": -0.4878951017587287,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.00356624936446567,
+        "mse_deg_sd": 0.0035806006266224147,
+        "r2_deg_sd": 0.006682138275465257,
+        "jaccard_top20_sd": 0.0
+      },
+      {
+        "line": "H1975",
+        "condition": "CKI_2mg+G75",
+        "method": "mean_passthrough",
+        "pearson_deg_mean": 0.14632143430661707,
+        "mse_deg_mean": 0.804348623687089,
+        "r2_deg_mean": -0.5010802057048545,
+        "jaccard_top20_mean": 0.0,
+        "pearson_deg_sd": 0.0,
+        "mse_deg_sd": 0.0,
+        "r2_deg_sd": 0.0,
+        "jaccard_top20_sd": 0.0
+      }
+    ]
+  },
+  "rank1_stability": {
+    "gse124715_CKI_arms": [
+      {
+        "seed": 149,
+        "line": "HEPG2",
+        "query": "CKI@24h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.36484535777345334,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 149,
+        "line": "HEPG2",
+        "query": "CKI@48h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.31259366302798974,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 149,
+        "line": "MDA",
+        "query": "CKI@24h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.3636390741072749,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 149,
+        "line": "MDA",
+        "query": "CKI@48h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.3106412023637576,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 150,
+        "line": "HEPG2",
+        "query": "CKI@24h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.36764398642034485,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 150,
+        "line": "HEPG2",
+        "query": "CKI@48h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.3127513291758487,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 150,
+        "line": "MDA",
+        "query": "CKI@24h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.36549642463216336,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 150,
+        "line": "MDA",
+        "query": "CKI@48h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.31017374535592485,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 151,
+        "line": "HEPG2",
+        "query": "CKI@24h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.3696117761860708,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 151,
+        "line": "HEPG2",
+        "query": "CKI@48h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.31625628853330906,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 151,
+        "line": "MDA",
+        "query": "CKI@24h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.36796213715437714,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      },
+      {
+        "seed": 151,
+        "line": "MDA",
+        "query": "CKI@48h",
+        "gene": "TTK",
+        "signed_rank1": "TTK+ctrl",
+        "cosine": 0.31379730147304996,
+        "rank_by_abs_cos": 1,
+        "is_TTK": true
+      }
+    ],
+    "ttk_all_four_arms_by_seed": {
+      "149": true,
+      "150": true,
+      "151": true
+    },
+    "ttk_stable_across_seeds": true,
+    "h1975_single_agent": {
+      "CKI_1mg": [
+        {
+          "seed": 149,
+          "gene": "GBF1",
+          "signed_rank1": "GBF1+ctrl",
+          "cosine": 0.4519008950651507,
+          "rank_by_abs_cos": 1,
+          "obs_max_cos": 0.4519008950650476,
+          "p_emp": 0.000999000999000999
+        },
+        {
+          "seed": 150,
+          "gene": "GBF1",
+          "signed_rank1": "GBF1+ctrl",
+          "cosine": 0.45382806505310047,
+          "rank_by_abs_cos": 1,
+          "obs_max_cos": 0.45382806505299716,
+          "p_emp": 0.000999000999000999
+        },
+        {
+          "seed": 151,
+          "gene": "GBF1",
+          "signed_rank1": "GBF1+ctrl",
+          "cosine": 0.45675328239429536,
+          "rank_by_abs_cos": 1,
+          "obs_max_cos": 0.4567532823941911,
+          "p_emp": 0.000999000999000999
+        }
+      ],
+      "CKI_2mg": [
+        {
+          "seed": 149,
+          "gene": "SMC2",
+          "signed_rank1": "SMC2+ctrl",
+          "cosine": 0.39682443632280273,
+          "rank_by_abs_cos": 1,
+          "obs_max_cos": 0.39682443632268444,
+          "p_emp": 0.000999000999000999
+        },
+        {
+          "seed": 150,
+          "gene": "SMC2",
+          "signed_rank1": "SMC2+ctrl",
+          "cosine": 0.40259554762934185,
+          "rank_by_abs_cos": 1,
+          "obs_max_cos": 0.4025955476292221,
+          "p_emp": 0.000999000999000999
+        },
+        {
+          "seed": 151,
+          "gene": "SMC2",
+          "signed_rank1": "SMC2+ctrl",
+          "cosine": 0.4058591802108496,
+          "rank_by_abs_cos": 1,
+          "obs_max_cos": 0.4058591802107288,
+          "p_emp": 0.000999000999000999
+        }
+      ]
+    },
+    "h1975_stable_across_seeds": {
+      "CKI_1mg": true,
+      "CKI_2mg": true
+    },
+    "h1975_matches_manuscript_GBF1_SMC2": {
+      "CKI_1mg": true,
+      "CKI_2mg": true
+    },
+    "expected_manuscript": {
+      "CKI_1mg": "GBF1",
+      "CKI_2mg": "SMC2"
+    }
+  },
+  "top5_by_seed": {
+    "149": {
+      "GSE124715|HEPG2|CKI@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.36484535777345334
+        },
+        {
+          "rank": 2,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.36315458004956197
+        },
+        {
+          "rank": 3,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.3473155697285022
+        },
+        {
+          "rank": 4,
+          "k562_condition": "DHX15+ctrl",
+          "cosine": 0.3466195555997057
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.34260616196477717
+        }
+      ],
+      "GSE124715|HEPG2|5FU@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "RRP12+ctrl",
+          "cosine": 0.275788347347581
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FCF1+ctrl",
+          "cosine": 0.2684469929755229
+        },
+        {
+          "rank": 3,
+          "k562_condition": "WDR36+ctrl",
+          "cosine": 0.2664337299952608
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.2647579380811956
+        },
+        {
+          "rank": 5,
+          "k562_condition": "AATF+ctrl",
+          "cosine": 0.2631717955004223
+        }
+      ],
+      "GSE124715|HEPG2|CKI@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.31259366302798974
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.3072719792275396
+        },
+        {
+          "rank": 3,
+          "k562_condition": "SUPT6H+ctrl",
+          "cosine": 0.2971690305447437
+        },
+        {
+          "rank": 4,
+          "k562_condition": "MYBL2+ctrl",
+          "cosine": 0.29277647707187765
+        },
+        {
+          "rank": 5,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.2888700544632194
+        }
+      ],
+      "GSE124715|HEPG2|5FU@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "WDR12+ctrl",
+          "cosine": 0.18378866644980696
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPLP2+ctrl",
+          "cosine": 0.1702516105081814
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.16654796759505686
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.1616009829150104
+        },
+        {
+          "rank": 5,
+          "k562_condition": "DDX47+ctrl",
+          "cosine": 0.1609213572021182
+        }
+      ],
+      "GSE124715|MDA|CKI@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3636390741072749
+        },
+        {
+          "rank": 2,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.355752289167861
+        },
+        {
+          "rank": 3,
+          "k562_condition": "DHX15+ctrl",
+          "cosine": 0.34422448986388765
+        },
+        {
+          "rank": 4,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.34311413319035383
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.33763623749812666
+        }
+      ],
+      "GSE124715|MDA|5FU@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "RRP12+ctrl",
+          "cosine": 0.26729243992723783
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FCF1+ctrl",
+          "cosine": 0.2610210446845196
+        },
+        {
+          "rank": 3,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.25637161067090736
+        },
+        {
+          "rank": 4,
+          "k562_condition": "WDR36+ctrl",
+          "cosine": 0.2558304107574755
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RIOK1+ctrl",
+          "cosine": 0.2555963938618466
+        }
+      ],
+      "GSE124715|MDA|CKI@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3106412023637576
+        },
+        {
+          "rank": 2,
+          "k562_condition": "SUPT6H+ctrl",
+          "cosine": 0.3006137325873781
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.300188940097635
+        },
+        {
+          "rank": 4,
+          "k562_condition": "MYBL2+ctrl",
+          "cosine": 0.2885618442871339
+        },
+        {
+          "rank": 5,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.2850684410060058
+        }
+      ],
+      "GSE124715|MDA|5FU@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "WDR12+ctrl",
+          "cosine": 0.18516719567305234
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPLP2+ctrl",
+          "cosine": 0.17295173070678632
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.16372524563172977
+        },
+        {
+          "rank": 4,
+          "k562_condition": "ZCCHC9+ctrl",
+          "cosine": 0.16001644620900604
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RBM28+ctrl",
+          "cosine": 0.1599124444498584
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg": [
+        {
+          "rank": 1,
+          "k562_condition": "GBF1+ctrl",
+          "cosine": 0.4519008950651507
+        },
+        {
+          "rank": 2,
+          "k562_condition": "PHB+ctrl",
+          "cosine": 0.4328133297114153
+        },
+        {
+          "rank": 3,
+          "k562_condition": "EIF2S1+ctrl",
+          "cosine": 0.4293661974944122
+        },
+        {
+          "rank": 4,
+          "k562_condition": "PHB2+ctrl",
+          "cosine": 0.42923801384401294
+        },
+        {
+          "rank": 5,
+          "k562_condition": "HSPA5+ctrl",
+          "cosine": 0.4243139067143637
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg": [
+        {
+          "rank": 1,
+          "k562_condition": "SMC2+ctrl",
+          "cosine": 0.39682443632280273
+        },
+        {
+          "rank": 2,
+          "k562_condition": "SRBD1+ctrl",
+          "cosine": 0.38703161712041
+        },
+        {
+          "rank": 3,
+          "k562_condition": "ERH+ctrl",
+          "cosine": 0.3866888002173721
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3835802270101806
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.37592482409839406
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg+G50": [
+        {
+          "rank": 1,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.21938032923585957
+        },
+        {
+          "rank": 2,
+          "k562_condition": "UTP23+ctrl",
+          "cosine": 0.21404968484559767
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.21229465736070777
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.20320085944148833
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RPS9+ctrl",
+          "cosine": 0.20215011813600794
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg+G75": [
+        {
+          "rank": 1,
+          "k562_condition": "RPS9+ctrl",
+          "cosine": 0.20031539524842057
+        },
+        {
+          "rank": 2,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.19714367444733427
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPS15A+ctrl",
+          "cosine": 0.19418854140385608
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.1916282038261143
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.1915168825955575
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg+G50": [
+        {
+          "rank": 1,
+          "k562_condition": "RPP40+ctrl",
+          "cosine": 0.174882529471231
+        },
+        {
+          "rank": 2,
+          "k562_condition": "PPRC1+ctrl",
+          "cosine": 0.17307275180210485
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.17270929720302905
+        },
+        {
+          "rank": 4,
+          "k562_condition": "UTP23+ctrl",
+          "cosine": 0.16863423219293006
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.1647342243212768
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg+G75": [
+        {
+          "rank": 1,
+          "k562_condition": "PPRC1+ctrl",
+          "cosine": 0.15707361408712678
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FAM50A+ctrl",
+          "cosine": 0.1535768882488352
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPP40+ctrl",
+          "cosine": 0.15109390758446878
+        },
+        {
+          "rank": 4,
+          "k562_condition": "UBA1+ctrl",
+          "cosine": 0.15047733501528687
+        },
+        {
+          "rank": 5,
+          "k562_condition": "C12orf45+ctrl",
+          "cosine": 0.14284799433619377
+        }
+      ]
+    },
+    "150": {
+      "GSE124715|HEPG2|CKI@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.36764398642034485
+        },
+        {
+          "rank": 2,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.36544884667918914
+        },
+        {
+          "rank": 3,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.3512913317917387
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.345818409468195
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.3412788155039191
+        }
+      ],
+      "GSE124715|HEPG2|5FU@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "RRP12+ctrl",
+          "cosine": 0.27372119181938775
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FCF1+ctrl",
+          "cosine": 0.2644555316673029
+        },
+        {
+          "rank": 3,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.26380512887425683
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.26043458476383824
+        },
+        {
+          "rank": 5,
+          "k562_condition": "KRI1+ctrl",
+          "cosine": 0.259951501371194
+        }
+      ],
+      "GSE124715|HEPG2|CKI@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3127513291758487
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.30785188777009487
+        },
+        {
+          "rank": 3,
+          "k562_condition": "SUPT6H+ctrl",
+          "cosine": 0.30227782420843663
+        },
+        {
+          "rank": 4,
+          "k562_condition": "MYBL2+ctrl",
+          "cosine": 0.2978772978252761
+        },
+        {
+          "rank": 5,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.2899951998431404
+        }
+      ],
+      "GSE124715|HEPG2|5FU@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "WDR12+ctrl",
+          "cosine": 0.1853789883411097
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPLP2+ctrl",
+          "cosine": 0.17169464617419467
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.16685530942916835
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.16330396652773502
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.16232568642963865
+        }
+      ],
+      "GSE124715|MDA|CKI@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.36549642463216336
+        },
+        {
+          "rank": 2,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.35757660171652034
+        },
+        {
+          "rank": 3,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.34585733094960824
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.339460756439017
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.33878153385336046
+        }
+      ],
+      "GSE124715|MDA|5FU@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "RRP12+ctrl",
+          "cosine": 0.26485930070551666
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FCF1+ctrl",
+          "cosine": 0.2559248822352748
+        },
+        {
+          "rank": 3,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.2542390528757089
+        },
+        {
+          "rank": 4,
+          "k562_condition": "KRI1+ctrl",
+          "cosine": 0.25103720605127905
+        },
+        {
+          "rank": 5,
+          "k562_condition": "PNO1+ctrl",
+          "cosine": 0.25030167696432487
+        }
+      ],
+      "GSE124715|MDA|CKI@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.31017374535592485
+        },
+        {
+          "rank": 2,
+          "k562_condition": "SUPT6H+ctrl",
+          "cosine": 0.3048842770633947
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.30025379111209494
+        },
+        {
+          "rank": 4,
+          "k562_condition": "MYBL2+ctrl",
+          "cosine": 0.2928475658158033
+        },
+        {
+          "rank": 5,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.2847482949262171
+        }
+      ],
+      "GSE124715|MDA|5FU@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "WDR12+ctrl",
+          "cosine": 0.18560494668699953
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPLP2+ctrl",
+          "cosine": 0.17317993627274325
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.16311437880292828
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.16099393508593007
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RBM28+ctrl",
+          "cosine": 0.160424920967614
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg": [
+        {
+          "rank": 1,
+          "k562_condition": "GBF1+ctrl",
+          "cosine": 0.45382806505310047
+        },
+        {
+          "rank": 2,
+          "k562_condition": "PHB+ctrl",
+          "cosine": 0.4376587529229292
+        },
+        {
+          "rank": 3,
+          "k562_condition": "EIF2S1+ctrl",
+          "cosine": 0.43438744003840685
+        },
+        {
+          "rank": 4,
+          "k562_condition": "PHB2+ctrl",
+          "cosine": 0.4296270043620568
+        },
+        {
+          "rank": 5,
+          "k562_condition": "HSPA5+ctrl",
+          "cosine": 0.4216804934716397
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg": [
+        {
+          "rank": 1,
+          "k562_condition": "SMC2+ctrl",
+          "cosine": 0.40259554762934185
+        },
+        {
+          "rank": 2,
+          "k562_condition": "SRBD1+ctrl",
+          "cosine": 0.3921187777674845
+        },
+        {
+          "rank": 3,
+          "k562_condition": "ERH+ctrl",
+          "cosine": 0.3880396193317223
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3846428785758277
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.3762390594816432
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg+G50": [
+        {
+          "rank": 1,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.22126632473578378
+        },
+        {
+          "rank": 2,
+          "k562_condition": "UTP23+ctrl",
+          "cosine": 0.21623053824350036
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.21463741045002432
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.2121179650156119
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RPS9+ctrl",
+          "cosine": 0.20037004731019353
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg+G75": [
+        {
+          "rank": 1,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.20102739348646678
+        },
+        {
+          "rank": 2,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.19685521721992377
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPS9+ctrl",
+          "cosine": 0.19611075616748033
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.19155010775901213
+        },
+        {
+          "rank": 5,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.19032775303751095
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg+G50": [
+        {
+          "rank": 1,
+          "k562_condition": "RPP40+ctrl",
+          "cosine": 0.1767331708237254
+        },
+        {
+          "rank": 2,
+          "k562_condition": "PPRC1+ctrl",
+          "cosine": 0.17441615554461892
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.1743760893709865
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.17346124202142804
+        },
+        {
+          "rank": 5,
+          "k562_condition": "UTP23+ctrl",
+          "cosine": 0.1706147609331535
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg+G75": [
+        {
+          "rank": 1,
+          "k562_condition": "PPRC1+ctrl",
+          "cosine": 0.15847227087290855
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FAM50A+ctrl",
+          "cosine": 0.15424386972987264
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPP40+ctrl",
+          "cosine": 0.15297641803367124
+        },
+        {
+          "rank": 4,
+          "k562_condition": "UBA1+ctrl",
+          "cosine": 0.1460633550363162
+        },
+        {
+          "rank": 5,
+          "k562_condition": "C12orf45+ctrl",
+          "cosine": 0.14538947812289896
+        }
+      ]
+    },
+    "151": {
+      "GSE124715|HEPG2|CKI@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3696117761860708
+        },
+        {
+          "rank": 2,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.3654354877941006
+        },
+        {
+          "rank": 3,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.3539811737766035
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.34705854059213687
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.34240485281922034
+        }
+      ],
+      "GSE124715|HEPG2|5FU@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "RRP12+ctrl",
+          "cosine": 0.27392611000620704
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.2666902360223652
+        },
+        {
+          "rank": 3,
+          "k562_condition": "KRR1+ctrl",
+          "cosine": 0.2658065191084592
+        },
+        {
+          "rank": 4,
+          "k562_condition": "FCF1+ctrl",
+          "cosine": 0.26277577294130233
+        },
+        {
+          "rank": 5,
+          "k562_condition": "AATF+ctrl",
+          "cosine": 0.26209212716862484
+        }
+      ],
+      "GSE124715|HEPG2|CKI@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.31625628853330906
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.31062312477254184
+        },
+        {
+          "rank": 3,
+          "k562_condition": "MYBL2+ctrl",
+          "cosine": 0.30222685890584133
+        },
+        {
+          "rank": 4,
+          "k562_condition": "SUPT6H+ctrl",
+          "cosine": 0.30069439962288713
+        },
+        {
+          "rank": 5,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.2926785339187909
+        }
+      ],
+      "GSE124715|HEPG2|5FU@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "WDR12+ctrl",
+          "cosine": 0.18998317615707871
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPLP2+ctrl",
+          "cosine": 0.17548412659245577
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.1697564314700883
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.16975472003216874
+        },
+        {
+          "rank": 5,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.16789499068043617
+        }
+      ],
+      "GSE124715|MDA|CKI@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.36796213715437714
+        },
+        {
+          "rank": 2,
+          "k562_condition": "CNOT1+ctrl",
+          "cosine": 0.35787378965343297
+        },
+        {
+          "rank": 3,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.3492039848294371
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.34111294489402655
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.3403165438400585
+        }
+      ],
+      "GSE124715|MDA|5FU@24h": [
+        {
+          "rank": 1,
+          "k562_condition": "RRP12+ctrl",
+          "cosine": 0.2651175763559953
+        },
+        {
+          "rank": 2,
+          "k562_condition": "KRR1+ctrl",
+          "cosine": 0.2584390756258715
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.25681191201989845
+        },
+        {
+          "rank": 4,
+          "k562_condition": "FCF1+ctrl",
+          "cosine": 0.25437481095026215
+        },
+        {
+          "rank": 5,
+          "k562_condition": "AATF+ctrl",
+          "cosine": 0.2537225163713803
+        }
+      ],
+      "GSE124715|MDA|CKI@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.31379730147304996
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RNF20+ctrl",
+          "cosine": 0.3030915564079702
+        },
+        {
+          "rank": 3,
+          "k562_condition": "SUPT6H+ctrl",
+          "cosine": 0.30288197979545006
+        },
+        {
+          "rank": 4,
+          "k562_condition": "MYBL2+ctrl",
+          "cosine": 0.2973456673787819
+        },
+        {
+          "rank": 5,
+          "k562_condition": "NDC80+ctrl",
+          "cosine": 0.2896082952788326
+        }
+      ],
+      "GSE124715|MDA|5FU@48h": [
+        {
+          "rank": 1,
+          "k562_condition": "WDR12+ctrl",
+          "cosine": 0.1904104970335456
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPLP2+ctrl",
+          "cosine": 0.17718405879243554
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.1681419930616197
+        },
+        {
+          "rank": 4,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.1661865194459295
+        },
+        {
+          "rank": 5,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.16470584694053533
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg": [
+        {
+          "rank": 1,
+          "k562_condition": "GBF1+ctrl",
+          "cosine": 0.45675328239429536
+        },
+        {
+          "rank": 2,
+          "k562_condition": "PHB+ctrl",
+          "cosine": 0.43600439576154476
+        },
+        {
+          "rank": 3,
+          "k562_condition": "EIF2S1+ctrl",
+          "cosine": 0.43454368842867097
+        },
+        {
+          "rank": 4,
+          "k562_condition": "PHB2+ctrl",
+          "cosine": 0.4330054576446555
+        },
+        {
+          "rank": 5,
+          "k562_condition": "HSPA5+ctrl",
+          "cosine": 0.42240118895855544
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg": [
+        {
+          "rank": 1,
+          "k562_condition": "SMC2+ctrl",
+          "cosine": 0.4058591802108496
+        },
+        {
+          "rank": 2,
+          "k562_condition": "SRBD1+ctrl",
+          "cosine": 0.3972332667951818
+        },
+        {
+          "rank": 3,
+          "k562_condition": "ERH+ctrl",
+          "cosine": 0.39060367784991357
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TTK+ctrl",
+          "cosine": 0.3881568164801859
+        },
+        {
+          "rank": 5,
+          "k562_condition": "SPC25+ctrl",
+          "cosine": 0.37860634604574955
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg+G50": [
+        {
+          "rank": 1,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.22803538322178823
+        },
+        {
+          "rank": 2,
+          "k562_condition": "UTP23+ctrl",
+          "cosine": 0.22561740080293105
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.22166181383949135
+        },
+        {
+          "rank": 4,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.21653611113396903
+        },
+        {
+          "rank": 5,
+          "k562_condition": "IMP4+ctrl",
+          "cosine": 0.20442640486552607
+        }
+      ],
+      "GSE125933|H1975|CKI_1mg+G75": [
+        {
+          "rank": 1,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.20098271450622762
+        },
+        {
+          "rank": 2,
+          "k562_condition": "RPS28+ctrl",
+          "cosine": 0.19964487631902053
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RCL1+ctrl",
+          "cosine": 0.1957162127206909
+        },
+        {
+          "rank": 4,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.1956937467037907
+        },
+        {
+          "rank": 5,
+          "k562_condition": "RPS15A+ctrl",
+          "cosine": 0.1953288071945496
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg+G50": [
+        {
+          "rank": 1,
+          "k562_condition": "RPP40+ctrl",
+          "cosine": 0.1821189550273021
+        },
+        {
+          "rank": 2,
+          "k562_condition": "PPRC1+ctrl",
+          "cosine": 0.17982627267436196
+        },
+        {
+          "rank": 3,
+          "k562_condition": "UTP6+ctrl",
+          "cosine": 0.1785282734560753
+        },
+        {
+          "rank": 4,
+          "k562_condition": "UTP23+ctrl",
+          "cosine": 0.1762997486796844
+        },
+        {
+          "rank": 5,
+          "k562_condition": "TSR2+ctrl",
+          "cosine": 0.17372449637558374
+        }
+      ],
+      "GSE125933|H1975|CKI_2mg+G75": [
+        {
+          "rank": 1,
+          "k562_condition": "PPRC1+ctrl",
+          "cosine": 0.16209777948089105
+        },
+        {
+          "rank": 2,
+          "k562_condition": "FAM50A+ctrl",
+          "cosine": 0.15708134880575117
+        },
+        {
+          "rank": 3,
+          "k562_condition": "RPP40+ctrl",
+          "cosine": 0.15667661516961812
+        },
+        {
+          "rank": 4,
+          "k562_condition": "C12orf45+ctrl",
+          "cosine": 0.14990124396777665
+        },
+        {
+          "rank": 5,
+          "k562_condition": "NKAP+ctrl",
+          "cosine": 0.14371603121541385
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 193.1
+}

@@ -1,0 +1,148 @@
+{
+  "generated": null,
+  "protocol": {
+    "engine": "arc-pie 1.0.1, pie train + pie infer",
+    "train_seeds": [
+      149,
+      150,
+      151
+    ],
+    "evidence_sampling_seed": 149,
+    "max_steps": 2000,
+    "batch_size": 16,
+    "val_every_n_steps": 250,
+    "precision": "bf16-mixed",
+    "split": "data/splits/test.json (T3-simulation s149, 116 test 条件)",
+    "checkpoint": "best_auprc.ckpt（val/binary_auprc 最优）",
+    "metric": "R²(DE) cap500，逐条件平均，DE=真值 |均值差| top-20",
+    "gpu": "RTX 5060 Ti 16 GB，串行"
+  },
+  "gears_reference": {
+    "r2_deg_abs_cap500": 0.5911,
+    "delta_r2_deg_cap500": 0.3117,
+    "r2_deg_abs_cap1000": 0.5932
+  },
+  "rows": [
+    {
+      "train_seed": 149,
+      "run": "norman_pie_s149",
+      "evidence_seed": 149,
+      "r2_deg_abs_cap500": 0.6705885111956583,
+      "r2_deg_abs_cap1000": 0.6719189866651175,
+      "delta_r2_deg_cap500": 0.2629741939408888,
+      "delta_r2_deg_cap1000": 0.26352297465264557,
+      "pearson_deg_cap500": 0.87435335667311,
+      "jaccard_top20_cap500": 0.22818670504103344,
+      "n_conditions": 116,
+      "best_step": 1250,
+      "train_minutes": 93.1
+    },
+    {
+      "train_seed": 150,
+      "run": "norman_pie_s150",
+      "evidence_seed": 149,
+      "r2_deg_abs_cap500": 0.6387476440712546,
+      "r2_deg_abs_cap1000": 0.6401795623723612,
+      "delta_r2_deg_cap500": 0.14084196870366147,
+      "delta_r2_deg_cap1000": 0.14144564523220088,
+      "pearson_deg_cap500": 0.8644687437530597,
+      "jaccard_top20_cap500": 0.20889350841376045,
+      "n_conditions": 116,
+      "best_step": 1250,
+      "train_minutes": 45.4
+    },
+    {
+      "train_seed": 151,
+      "run": "norman_pie_s151",
+      "evidence_seed": 149,
+      "r2_deg_abs_cap500": 0.6794500952946124,
+      "r2_deg_abs_cap1000": 0.6797996175231953,
+      "delta_r2_deg_cap500": 0.19264300109191945,
+      "delta_r2_deg_cap1000": 0.19185201226268467,
+      "pearson_deg_cap500": 0.8763586661202334,
+      "jaccard_top20_cap500": 0.25157256724139515,
+      "n_conditions": 116,
+      "best_step": 1500,
+      "train_minutes": 42.9
+    }
+  ],
+  "last_ckpt_sensitivity": [
+    {
+      "train_seed": 149,
+      "r2_deg_abs_cap500": 0.6520521826342855,
+      "delta_r2_deg_cap500": 0.18852875520072163,
+      "pearson_deg_cap500": 0.8661005937757834,
+      "jaccard_top20_cap500": 0.2469857426156565
+    },
+    {
+      "train_seed": 150,
+      "r2_deg_abs_cap500": 0.6537126560436013,
+      "delta_r2_deg_cap500": 0.1726871418073723,
+      "pearson_deg_cap500": 0.8703673835201976,
+      "jaccard_top20_cap500": 0.25963918321273644
+    },
+    {
+      "train_seed": 151,
+      "r2_deg_abs_cap500": 0.6569437441342694,
+      "delta_r2_deg_cap500": 0.2549075931180241,
+      "pearson_deg_cap500": 0.8680249059447569,
+      "jaccard_top20_cap500": 0.2578836326014296
+    }
+  ],
+  "mean_sd_ddof1": {
+    "r2_deg_abs_cap500": {
+      "mean": 0.6629287501871751,
+      "sd": 0.02140505402767685,
+      "n": 3
+    },
+    "delta_r2_deg_cap500": {
+      "mean": 0.19881972124548988,
+      "sd": 0.06129995117649645,
+      "n": 3
+    },
+    "pearson_deg_cap500": {
+      "mean": 0.8717269221821343,
+      "sd": 0.006365232287661937,
+      "n": 3
+    },
+    "jaccard_top20_cap500": {
+      "mean": 0.2295509268987297,
+      "sd": 0.02137220956197412,
+      "n": 3
+    }
+  },
+  "verdicts": {
+    "delta_r2_all_below_gears_0.3117": true,
+    "abs_r2_all_above_gears_0.5911": true,
+    "delta_margin_vs_gears": [
+      0.0487258060591112,
+      0.1708580312963385,
+      0.11905699890808052
+    ],
+    "abs_margin_vs_gears": [
+      0.07948851119565836,
+      0.04764764407125466,
+      0.08835009529461246
+    ],
+    "last_ckpt_delta_all_below_gears": true,
+    "last_ckpt_abs_all_above_gears": true
+  },
+  "selfcheck_gears": {
+    "run": "gears_norman_T3-simulation_s149_r20261030-232742-82a2",
+    "seed": 149,
+    "n_conditions": 116,
+    "cap1000": {
+      "r2_deg": 0.5931542127598431,
+      "pearson_deg": 0.8535113592731896,
+      "jaccard_top20": 0.2197752808377501,
+      "max_abs_diff_vs_committed_csv": 0.0,
+      "n_matched": 116
+    },
+    "cap500": {
+      "r2_deg": 0.5910994094940122,
+      "pearson_deg": 0.8530409669064657,
+      "jaccard_top20": 0.22006505191859624
+    },
+    "note": "run_gears.py 用 n<=1000（=0.5932，任务书写的 0.593）；n<=500 同口径为 0.5911。"
+  }
+}

@@ -1,6 +1,6 @@
 import hashlib
 from pathlib import Path
-PKG = Path(r"D:\资料\课题\虚拟细胞\论文②投稿包")
+PKG = Path(__file__).resolve().parents[2]
 out = PKG / "MANIFEST.csv"
 rows = ["file,sha256,bytes"]
 for f in sorted(PKG.rglob("*")):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""aggregate.py：扫描 results/runs 的 T3 格子 metrics，产出全格矩阵 + GEARS/linear 配对 Wilcoxon。
-用法: python aggregate.py [--out docs/网格汇总_stage02.md]
+"""aggregate.py：扫描 results_runs 的 T3 格子 metrics，产出全格矩阵 + GEARS/linear 配对 Wilcoxon。
+用法: python aggregate.py [--out supplementary/网格汇总_stage02.md]
 """
 import argparse
 import json
@@ -12,8 +12,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RUNS = ROOT / "results" / "runs"
+PKG = Path(__file__).resolve().parents[2]
+RUNS = PKG / "results_runs"
 DATASETS = ["norman", "adamson", "replogle_k562_essential"]
 SEEDS = [149, 150, 151]
 
@@ -29,7 +29,7 @@ def load_cell(model, ds, seed, fname):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "docs" / "网格汇总_stage02.md"))
+    ap.add_argument("--out", default=str(PKG / "supplementary" / "网格汇总_stage02.md"))
     a = ap.parse_args()
     if sys.platform == "win32":
         try:

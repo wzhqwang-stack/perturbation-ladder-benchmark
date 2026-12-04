@@ -1,0 +1,32 @@
+[2026-12-01T20:56:30] s33_ttk_panel_seed.py 启动：补 seed150/151 × panels(top4000,top2000)，N_CTRL=2000 CAP=200；复用 s32 的函数，原脚本未改动
+[2026-12-01T20:56:30] s32 参照运行：s32_ttk_sensitivity_20261201-173919
+[2026-12-01T20:56:30] 读取 GSE124715（Entrez→Symbol，CPM+log1p）...
+[2026-12-01T20:56:31]   HEPG2: 25123 基因 × 27 样本
+[2026-12-01T20:56:31]   MDA: 23320 基因 × 27 样本
+[2026-12-01T20:56:31]   CPM+log1p 完成（整矩阵归一化后再取交集列，与 run_t4_cki 一致）
+[2026-12-01T20:56:37] atlas：5000 基因 × 162751 细胞，条件 1093（含 ctrl）
+[2026-12-01T20:56:37] 基因空间 A：26259 符号 → 与 atlas 交集 4699
+[2026-12-01T20:56:38]   面板：全交集 4699 基因；top5000_var=4699，top4000_var=4000，top2000_var=2000（atlas var 共 5000，参照 ctrl 细胞 3000）
+[2026-12-01T20:56:38] query delta 就绪：HEPG2|CKI@24h(n_t=3,n_c=3,n_genes=4693)，HEPG2|CKI@48h(n_t=3,n_c=3,n_genes=4693)，MDA|CKI@24h(n_t=3,n_c=3,n_genes=4654)，MDA|CKI@48h(n_t=3,n_c=3,n_genes=4654)
+[2026-12-01T20:56:38] 配置 6 个：a2000_c200_full_intersection_s150，a2000_c200_top4000_var_s150，a2000_c200_top2000_var_s150，a2000_c200_full_intersection_s151，a2000_c200_top4000_var_s151，a2000_c200_top2000_var_s151
+[2026-12-01T20:57:07]   库构建完成 N_CTRL=2000 CAP=200 seed=150：1092 条件 × 4699 基因，实际使用细胞 135361（含 ctrl 2000）
+[2026-12-01T20:57:07]   seed 150 库构建用时 28.9 s
+[2026-12-01T20:57:32]   库构建完成 N_CTRL=2000 CAP=200 seed=151：1092 条件 × 4699 基因，实际使用细胞 135361（含 ctrl 2000）
+[2026-12-01T20:57:32]   seed 151 库构建用时 24.1 s
+[2026-12-01T20:57:32] [闸门] a2000_c200_full_intersection_s150 vs s32：一致；max|Δcos|=3.148e-13
+[2026-12-01T20:57:32] [闸门] a2000_c200_full_intersection_s151 vs s32：一致；max|Δcos|=3.472e-13
+[2026-12-01T20:57:32]   a2000_c200_full_intersection_s150      4/4  rank1=['TTK', 'TTK', 'TTK', 'TTK']  TTK名次=[1, 1, 1, 1]
+[2026-12-01T20:57:32]   a2000_c200_top4000_var_s150            0/4  rank1=['CNOT1', 'MYBL2', 'CNOT1', 'MYBL2']  TTK名次=[2, 4, 2, 4]
+[2026-12-01T20:57:32]   a2000_c200_top2000_var_s150            0/4  rank1=['CNOT1', 'MYBL2', 'RNF20', 'MYBL2']  TTK名次=[6, 9, 5, 8]
+[2026-12-01T20:57:32]   a2000_c200_full_intersection_s151      4/4  rank1=['TTK', 'TTK', 'TTK', 'TTK']  TTK名次=[1, 1, 1, 1]
+[2026-12-01T20:57:32]   a2000_c200_top4000_var_s151            0/4  rank1=['CNOT1', 'MYBL2', 'CNOT1', 'MYBL2']  TTK名次=[2, 4, 2, 4]
+[2026-12-01T20:57:32]   a2000_c200_top2000_var_s151            0/4  rank1=['CNOT1', 'MYBL2', 'RNF20', 'MYBL2']  TTK名次=[4, 6, 4, 6]
+[2026-12-01T20:57:32] 合并表（panel × seed）：
+[2026-12-01T20:57:32]   top2000_var      s149  n_genes= 2000  TTK rank1 0/4  ranks=[5, 8, 5, 8]  rank1=['DHX15', 'MYBL2', 'DHX15', 'MYBL2']
+[2026-12-01T20:57:32]   top2000_var      s150  n_genes= 2000  TTK rank1 0/4  ranks=[6, 9, 5, 8]  rank1=['CNOT1', 'MYBL2', 'RNF20', 'MYBL2']
+[2026-12-01T20:57:32]   top2000_var      s151  n_genes= 2000  TTK rank1 0/4  ranks=[4, 6, 4, 6]  rank1=['CNOT1', 'MYBL2', 'RNF20', 'MYBL2']
+[2026-12-01T20:57:32]   top4000_var      s149  n_genes= 3995  TTK rank1 0/4  ranks=[3, 4, 3, 4]  rank1=['CNOT1', 'MYBL2', 'CNOT1', 'MYBL2']
+[2026-12-01T20:57:32]   top4000_var      s150  n_genes= 3995  TTK rank1 0/4  ranks=[2, 4, 2, 4]  rank1=['CNOT1', 'MYBL2', 'CNOT1', 'MYBL2']
+[2026-12-01T20:57:32]   top4000_var      s151  n_genes= 3995  TTK rank1 0/4  ranks=[2, 4, 2, 4]  rank1=['CNOT1', 'MYBL2', 'CNOT1', 'MYBL2']
+[2026-12-01T20:57:32] 面板两档 × seed [149, 150, 151]：6/6 个配置在 GSE124715 四臂上全部未由 TTK 夺冠（arm 级 0/24 失败）；TTK 名次范围 2–9，rank-1 由 ['CNOT1', 'DHX15', 'MYBL2', 'RNF20'] 占据。
+[2026-12-01T20:57:32] 运行时间：62.4 s；输出目录：D:\资料\课题\虚拟细胞\cki\论文②\论文②投稿包\results_runs\s33_ttk_panel_seed_20261201-205630

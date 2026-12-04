@@ -1,0 +1,42 @@
+{
+ "hepg2": {
+  "n": 638,
+  "scgen_3src": {
+   "r2_deg": 0.2527,
+   "mse_deg": 0.3474,
+   "pearson_deg": 0.7426,
+   "jaccard": 0.0259,
+   "dp_de": 0.1757
+  }
+ },
+ "jurkat": {
+  "n": 638,
+  "scgen_3src": {
+   "r2_deg": 0.4884,
+   "mse_deg": 0.3222,
+   "pearson_deg": 0.8271,
+   "jaccard": 0.0233,
+   "dp_de": 0.1834
+  }
+ },
+ "k562": {
+  "n": 638,
+  "scgen_3src": {
+   "r2_deg": 0.5129,
+   "mse_deg": 0.216,
+   "pearson_deg": 0.8082,
+   "jaccard": 0.0274,
+   "dp_de": 0.1361
+  }
+ },
+ "rpe1": {
+  "n": 638,
+  "scgen_3src": {
+   "r2_deg": 0.2842,
+   "mse_deg": 0.4846,
+   "pearson_deg": 0.7685,
+   "jaccard": 0.0216,
+   "dp_de": 0.145
+  }
+ }
+}

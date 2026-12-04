@@ -11,7 +11,7 @@
 
 用法:
   python build_unified.py --name norman --dataset norman --split-t3 simulation --seed 149
-  （GEARS 数据根固定为 论文②/data/raw/gears/<name>/；split pkl 为 <name>_<split>_s<seed>_0.75.pkl）
+  （GEARS 数据根固定为 data_raw/gears_pertdata/<name>/；split pkl 为 data_raw/gears_splits/<name>_<split>_<seed>_0.75.pkl）
 """
 import argparse
 import json
@@ -25,9 +25,10 @@ import anndata as ad
 import numpy as np
 import scipy.sparse as sp
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RAW_GEARS = ROOT / "data" / "raw" / "gears"
-OUT_ROOT = ROOT / "data" / "processed"
+PKG = Path(__file__).resolve().parents[2]
+RAW_GEARS = PKG / "data_raw" / "gears_pertdata"
+SPLIT_PKLS = PKG / "data_raw" / "gears_splits"
+OUT_ROOT = PKG / "data_contracts"
 
 
 def main():
@@ -44,9 +45,9 @@ def main():
             pass
     dataset = a.dataset or a.name
     src = RAW_GEARS / a.name / "perturb_processed.h5ad"
-    out_dir = OUT_ROOT / a.name
-    (out_dir / "splits").mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"{a.name}.h5ad"
+    split_dir = OUT_ROOT / "splits" / a.name
+    split_dir.mkdir(parents=True, exist_ok=True)
+    out = OUT_ROOT / f"{a.name}.h5ad"
     log = [f"[{datetime.now().isoformat(timespec='seconds')}] src={src}"]
 
     print(f"读取 {src} ...", flush=True)
@@ -103,13 +104,13 @@ def main():
 
     # --- T3 split JSON ---
     if a.split_t3:
-        pkl = RAW_GEARS / f"{a.name}_{a.split_t3}_{a.seed}_0.75.pkl"  # split pkl 在 gears 根目录（2026-10-29 实证）  # GEARS 实际命名无 s 前缀（2026-10-29 实证）
+        pkl = SPLIT_PKLS / f"{a.name}_{a.split_t3}_{a.seed}_0.75.pkl"  # split pkl 在 gears_splits 目录（原工程在 gears 根目录，本包分离存放）  # GEARS 实际命名无 s 前缀（2026-10-29 实证）
         if pkl.exists():
             with open(pkl, "rb") as f:
                 sp_ = pickle.load(f)
             js = {k: (list(v) if not isinstance(v, dict) else {kk: list(vv) for kk, vv in v.items()})
                   for k, v in sp_.items() if isinstance(v, (list, dict))}
-            dst = out_dir / "splits" / f"split_T3-{a.split_t3}_s{a.seed}.json"
+            dst = split_dir / f"split_T3-{a.split_t3}_s{a.seed}.json"
             dst.write_text(json.dumps(js, ensure_ascii=False, indent=1), encoding="utf-8")
             n = {k: (len(v) if not isinstance(v, dict) else sum(len(x) for x in v.values()))
                  for k, v in js.items()}
@@ -119,9 +120,9 @@ def main():
 
     # --- 指纹入库 ---
     import subprocess
-    repro = str(ROOT / "scripts" / "repro.py")
+    repro = str(PKG / "code" / "scripts" / "repro.py")
     subprocess.run([sys.executable, repro, "sha256", str(out),
-                    "--csv", str(ROOT / "checksums.csv"),
+                    "--csv", str(PKG / "code" / "checksums.csv"),
                     "--note", f"unified contract copy of GEARS {a.name} (build_unified.py)"], check=True)
     print("DONE", flush=True)
 

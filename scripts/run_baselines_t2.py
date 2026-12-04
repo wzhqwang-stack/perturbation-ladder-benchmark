@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 import sys as _sys
 SEED = int(_sys.argv[_sys.argv.index("--seed") + 1]) if "--seed" in _sys.argv else 149
 
@@ -28,12 +28,12 @@ def run_dir_pair(source, target):
     import anndata as ad
     run = runlib.begin(model="baselines", dataset=f"t2_{source}-to-{target}", level="T2", seed=SEED,
                        task=f"论文② T2 基线三件套 {source}-to-{target}（CPU）", hours=1, gpu=False,
-                       inputs=[str(ROOT / f"data/processed/{source}/{source}.h5ad"),
-                               str(ROOT / f"data/processed/{target}/{target}.h5ad")],
+                       inputs=[str(PKG / f"data_contracts/{source}.h5ad"),
+                               str(PKG / f"data_contracts/{target}.h5ad")],
                        extra={"protocol": "baselines only; common gene space"})
     run.log("加载两系契约 ...")
-    src = ad.read_h5ad(ROOT / f"data/processed/{source}/{source}.h5ad")
-    tgt = ad.read_h5ad(ROOT / f"data/processed/{target}/{target}.h5ad")
+    src = ad.read_h5ad(PKG / f"data_contracts/{source}.h5ad")
+    tgt = ad.read_h5ad(PKG / f"data_contracts/{target}.h5ad")
     common_genes = sorted(set(src.var["gene_name"].astype(str)) & set(tgt.var["gene_name"].astype(str)))
     gp_s = {g: i for i, g in enumerate(src.var["gene_name"].astype(str))}
     gp_t = {g: i for i, g in enumerate(tgt.var["gene_name"].astype(str))}

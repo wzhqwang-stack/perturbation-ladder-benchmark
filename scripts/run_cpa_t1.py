@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 SOURCE = "replogle_k562_essential"
 TARGET = "replogle_rpe1_essential"
 SEED = 149
@@ -37,12 +37,12 @@ def main():
     pair = "k562-to-rpe1"
     run = runlib.begin(model="cpa", dataset=f"t1_{pair}", level="T1", seed=SEED,
                        task="论文② CPA T1 k562-to-rpe1 转移（CPU）", hours=4, gpu=False,
-                       inputs=[str(ROOT / f"data/processed/{SOURCE}/{SOURCE}.h5ad"),
-                               str(ROOT / f"data/processed/{TARGET}/{TARGET}.h5ad")],
+                       inputs=[str(PKG / f"data_contracts/{SOURCE}.h5ad"),
+                               str(PKG / f"data_contracts/{TARGET}.h5ad")],
                        extra={"protocol": "source-train + target-ctrl-as-perturbed", "limitation": "no target context"})
     run.log("加载两系契约 ...")
-    src = ad.read_h5ad(ROOT / f"data/processed/{SOURCE}/{SOURCE}.h5ad")
-    tgt = ad.read_h5ad(ROOT / f"data/processed/{TARGET}/{TARGET}.h5ad")
+    src = ad.read_h5ad(PKG / f"data_contracts/{SOURCE}.h5ad")
+    tgt = ad.read_h5ad(PKG / f"data_contracts/{TARGET}.h5ad")
     common_genes = sorted(set(src.var["gene_name"].astype(str)) & set(tgt.var["gene_name"].astype(str)))
     gp_s = {g: i for i, g in enumerate(src.var["gene_name"].astype(str))}
     gp_t = {g: i for i, g in enumerate(tgt.var["gene_name"].astype(str))}

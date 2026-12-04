@@ -1,0 +1,278 @@
+{
+  "direction": "adamson->norman",
+  "engine": "arc-pie 1.0.1",
+  "train_dataset": "adamson",
+  "eval_dataset": "norman",
+  "n_conditions": 283,
+  "n_unique_perts": 236,
+  "n_common_genes": 1731,
+  "train": {
+    "steps": 2000,
+    "batch_size": 16,
+    "precision": "bf16-mixed",
+    "seed": 149,
+    "train_perts": 54,
+    "val_perts": 6,
+    "split": "data_contracts/splits/adamson/split_T3-simulation_s149.json"
+  },
+  "readings": {
+    "A_as_deployed": {
+      "dep_r2_deg": {
+        "mean": 0.388386260823865,
+        "std": 0.7761434154831985
+      },
+      "dep_pearson_deg": {
+        "mean": 0.8089969529425179,
+        "std": 0.15692353370065018
+      },
+      "dep_mse_deg": {
+        "mean": 0.5108462178971128,
+        "std": 0.4612595246662744
+      },
+      "dep_jaccard_top20": {
+        "mean": 0.0644935363863478,
+        "std": 0.048429466307321596
+      },
+      "dep_cosine_profile": {
+        "mean": 0.9687628313108255,
+        "std": 0.021249465543104504
+      },
+      "dep_cosine_delta": {
+        "mean": 0.09738456968546026,
+        "std": 0.14038229463782856
+      },
+      "dep_delta_scale_ratio": {
+        "mean": 1.250545060553266,
+        "std": 0.7982050642527926
+      },
+      "dep_auprc_de20": {
+        "mean": 0.04642351508368574,
+        "std": 0.023290588803025414
+      },
+      "src_r2_deg": {
+        "mean": -0.531899639172324,
+        "std": 1.674968651916874
+      },
+      "src_pearson_deg": {
+        "mean": 0.6579643315154079,
+        "std": 0.18508600625230445
+      },
+      "src_mse_deg": {
+        "mean": 1.1286034103751788,
+        "std": 0.5341485409775997
+      },
+      "src_jaccard_top20": {
+        "mean": 0.09660414676332146,
+        "std": 0.04866861984000547
+      },
+      "src_cosine_profile": {
+        "mean": 0.9188368544481246,
+        "std": 0.022991558385349362
+      },
+      "src_cosine_delta": {
+        "mean": 0.09351969980241724,
+        "std": 0.1714033978968851
+      },
+      "src_delta_scale_ratio": {
+        "mean": 3.458093095623599,
+        "std": 2.2355806892611687
+      },
+      "src_auprc_de20": {
+        "mean": 0.04642351508368574,
+        "std": 0.023290588803025414
+      },
+      "ctrl_mimic_r2_deg": {
+        "mean": 0.4050077836085435,
+        "std": 0.7554059476007687
+      },
+      "ctrl_mimic_pearson_deg": {
+        "mean": 0.8177612570305947,
+        "std": 0.1551394661839033
+      },
+      "n_conditions": 283
+    },
+    "C_forced_adamson_anchor": {
+      "r2_deg": {
+        "mean": -0.531899639172324,
+        "std": 1.674968651916874
+      },
+      "pearson_deg": {
+        "mean": 0.6579643315154079,
+        "std": 0.18508600625230445
+      },
+      "mse_deg": {
+        "mean": 1.1286034103751788,
+        "std": 0.5341485409775997
+      },
+      "jaccard_top20": {
+        "mean": 0.09660414676332146,
+        "std": 0.04866861984000547
+      },
+      "cosine_profile": {
+        "mean": 0.9188368544481246,
+        "std": 0.022991558385349362
+      },
+      "auprc_de20": {
+        "mean": 0.04642351508368574,
+        "std": 0.023290588803025414
+      },
+      "n_conditions": 283
+    },
+    "ctrl_mimic": {
+      "r2_deg": {
+        "mean": 0.4050077836085435,
+        "std": 0.7554059476007687
+      },
+      "pearson_deg": {
+        "mean": 0.8177612570305947,
+        "std": 0.1551394661839033
+      }
+    }
+  },
+  "gears": {
+    "as_deployed": {
+      "mean": -0.30700616223219673,
+      "std": 1.4264873489985839
+    },
+    "same_anchor": {
+      "mean": 0.42489796588739553,
+      "std": 0.6705256975234625
+    },
+    "n_conditions": 276
+  },
+  "baselines_paper_protocol": {
+    "linear_transfer": 0.41553894514150014,
+    "mean_passthrough": 0.40020817071248255,
+    "random": 0.29928343226445775,
+    "n_conditions": 283,
+    "bitwise_match": true
+  },
+  "coverage": {
+    "sources": {
+      "esm2": "227/236",
+      "string_space": "228/236",
+      "depmap_gene_effect": "226/236",
+      "perturbation_text": "161/236"
+    },
+    "perts_any": 228,
+    "perts_all_four": 161,
+    "n_perts": 236,
+    "conditions_any": 276,
+    "conditions_none": 7,
+    "conditions_none_list": [
+      "C19orf26+ctrl",
+      "C3orf72+ctrl",
+      "IER5L+ctrl",
+      "KIAA1804+ctrl",
+      "RHOXF2BB+ctrl",
+      "ctrl+C19orf26",
+      "ctrl+IER5L"
+    ]
+  },
+  "three_stage": {
+    "stage1_as_deployed_gap": 0.6940310414969755,
+    "stage2_same_anchor_gap": -0.03787308662261685,
+    "stage3_forced_anchor_drop": 0.9463930408862435,
+    "reproduced": true
+  },
+  "verdict": {
+    "rule": "以 as-deployed R²(DE) 为准：>0 且高于三条基线最高者 → 打破；>0 且 ≥ control 直通 → 部分；其余（≤0 或低于 control 直通）→ 未打破",
+    "label": "未打破"
+  },
+  "train_facts": {
+    "best_step": 250,
+    "last_step": 2000,
+    "max_steps": 2000,
+    "ckpt_seed": 149,
+    "evidence_seed": 149,
+    "train_minutes": 74.9,
+    "train_minutes_detail": {
+      "phase1_to_1419": 48.8,
+      "phase2_resume_1250_to_2000": 26.1
+    },
+    "interrupted": true,
+    "interrupt_reasons": [
+      "nvlddmkm TDR (event 153) x3",
+      "DataLoader worker killed under system RAM exhaustion"
+    ],
+    "n_preprocessed_dirs": 2
+  },
+  "readings_best_ckpt": {
+    "A_as_deployed": {
+      "dep_r2_deg": {
+        "mean": 0.3836485766495549,
+        "std": 0.742474675087086
+      },
+      "dep_pearson_deg": {
+        "mean": 0.7996943354006104,
+        "std": 0.1567008979724705
+      },
+      "dep_mse_deg": {
+        "mean": 0.5177927843424178,
+        "std": 0.45460710811671723
+      },
+      "dep_jaccard_top20": {
+        "mean": 0.06847370014616552,
+        "std": 0.04431782627039257
+      },
+      "dep_cosine_profile": {
+        "mean": 0.9669007639871805,
+        "std": 0.01965811807362955
+      },
+      "dep_cosine_delta": {
+        "mean": 0.13259454299579618,
+        "std": 0.1111239897869361
+      },
+      "dep_delta_scale_ratio": {
+        "mean": 1.4048209988775204,
+        "std": 0.9194827402533315
+      },
+      "dep_auprc_de20": {
+        "mean": 0.05487914863776883,
+        "std": 0.017037932721004175
+      },
+      "src_r2_deg": {
+        "mean": -0.44782014057214353,
+        "std": 1.6299125074019731
+      },
+      "src_pearson_deg": {
+        "mean": 0.6602438470189516,
+        "std": 0.18614812533554598
+      },
+      "src_mse_deg": {
+        "mean": 1.061889997592617,
+        "std": 0.5028091308963715
+      },
+      "src_jaccard_top20": {
+        "mean": 0.0926507855147267,
+        "std": 0.044110145319630256
+      },
+      "src_cosine_profile": {
+        "mean": 0.9153355896333584,
+        "std": 0.020868053404110933
+      },
+      "src_cosine_delta": {
+        "mean": 0.11139948457072553,
+        "std": 0.15059131202686324
+      },
+      "src_delta_scale_ratio": {
+        "mean": 3.5899056287060565,
+        "std": 2.277629211254507
+      },
+      "src_auprc_de20": {
+        "mean": 0.05487914863776883,
+        "std": 0.017037932721004175
+      },
+      "ctrl_mimic_r2_deg": {
+        "mean": 0.4050077836085435,
+        "std": 0.7554059476007687
+      },
+      "ctrl_mimic_pearson_deg": {
+        "mean": 0.8177612570305947,
+        "std": 0.1551394661839033
+      },
+      "n_conditions": 283
+    },
+    "note": "best-by-val-AUPRC = step 250; reported as diagnostic"
+  }
+}

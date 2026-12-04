@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 
 
 def main():
@@ -41,15 +41,15 @@ def main():
     import runlib
 
     device = a.device if (a.device != "cuda" or torch.cuda.is_available()) else "cpu"
-    split_json = ROOT / "data" / "processed" / a.dataset / "splits" / f"split_T3-simulation_s{a.seed}.json"
-    contract_h5ad = ROOT / "data" / "processed" / a.dataset / f"{a.dataset}.h5ad"
+    split_json = PKG / "data_contracts" / "splits" / a.dataset / f"split_T3-simulation_s{a.seed}.json"
+    contract_h5ad = PKG / "data_contracts" / f"{a.dataset}.h5ad"
     run = runlib.begin(model="gears", dataset=a.dataset, level="T3-simulation", seed=a.seed,
                        task=f"论文② GEARS {a.dataset} T3 s{a.seed} 网格格子",
                        hours=2, gpu=(device == "cuda"),
                        inputs=[str(contract_h5ad), str(split_json)],
                        extra={"device": device, "epochs": a.epochs})
     run.log(f"PertData 加载 {a.dataset}（缓存）...")
-    pd_ = PertData(str(ROOT / "data" / "raw" / "gears"))
+    pd_ = PertData(str(PKG / "data_raw" / "gears_pertdata"))
     pd_.load(data_name=a.dataset)
     pd_.prepare_split(split="simulation", seed=a.seed)
     pd_.get_dataloader(batch_size=64, test_batch_size=128)
@@ -78,7 +78,7 @@ def main():
     gene_names = np.array(adata.var["gene_name"].astype(str))
     if a.target:
         # T1 模式：条件取目标系契约，预测在源系基因空间，指标裁到公共基因空间
-        tgt = ad.read_h5ad(str(ROOT / "data" / "processed" / a.target / f"{a.target}.h5ad"))
+        tgt = ad.read_h5ad(str(PKG / "data_contracts" / f"{a.target}.h5ad"))
         common_genes = sorted(set(adata.var["gene_name"].astype(str)) & set(tgt.var["gene_name"].astype(str)))
         gpos_t = {g: i for i, g in enumerate(tgt.var["gene_name"].astype(str))}
         t_cols = [gpos_t[g] for g in common_genes]

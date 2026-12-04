@@ -1,0 +1,217 @@
+{
+  "engine": "STATE (arc-state 0.11.1, state tx) / norman T3-simulation s149 split",
+  "seeds": [
+    149,
+    150,
+    151
+  ],
+  "n_seeds": 3,
+  "sd_ddof": 1,
+  "metrics": [
+    "r2_deg",
+    "pearson_deg",
+    "jaccard_top20",
+    "cosine_mean_profile",
+    "r2_deg_ctrlmimic",
+    "pearson_deg_ctrlmimic"
+  ],
+  "protocol": "论文口径：逐条件真值均值 vs 预测均值；top-20 DE 由 |均值差| 选（control 子样本 n=2000、condition 细胞 n<=500、rng(149)）；R² 对真值均值中心化；Jaccard@20 在 delta 空间；与 run_gears.py 同一实现(metrics.py)",
+  "training": {
+    "toml": "norman_t3s149.toml（三 seed 共用，val/test 条件表相同）",
+    "data": "data/norman_t3s149_state.h5ad",
+    "max_steps": 2000,
+    "batch_size": 4,
+    "cell_set_len": 256,
+    "cells_per_step": 1024,
+    "lr": 0.0001,
+    "only_changed": "training.train_seed（hydra override training.train_seed=<seed>）",
+    "note": "state_norman_t3s149 那次实际用的是默认 train_seed=42（149 是划分/评测抽样种子）；150/151 只改 training.train_seed"
+  },
+  "per_seed": {
+    "149": {
+      "n_conditions": 116,
+      "n_cells_predicted": 41167,
+      "r2_deg": 0.2807495551690979,
+      "pearson_deg": 0.7792390405638805,
+      "jaccard_top20": 0.14683738149781786,
+      "cosine_mean_profile": 0.9847315328902212,
+      "r2_deg_ctrlmimic": 0.16559081498609016,
+      "pearson_deg_ctrlmimic": 0.7430821883938733
+    },
+    "150": {
+      "n_conditions": 116,
+      "n_cells_predicted": 41167,
+      "r2_deg": 0.25098886857023883,
+      "pearson_deg": 0.7838574760651394,
+      "jaccard_top20": 0.19280929810785882,
+      "cosine_mean_profile": 0.9844559374554404,
+      "r2_deg_ctrlmimic": 0.16559081498609016,
+      "pearson_deg_ctrlmimic": 0.7430821883938733
+    },
+    "151": {
+      "n_conditions": 116,
+      "n_cells_predicted": 41167,
+      "r2_deg": 0.22451515902220986,
+      "pearson_deg": 0.7767713272556849,
+      "jaccard_top20": 0.14438853838061444,
+      "cosine_mean_profile": 0.9833862909982944,
+      "r2_deg_ctrlmimic": 0.16559081498609016,
+      "pearson_deg_ctrlmimic": 0.7430821883938733
+    }
+  },
+  "aggregate": {
+    "r2_deg": {
+      "values_by_seed": {
+        "149": 0.2807495551690979,
+        "150": 0.25098886857023883,
+        "151": 0.22451515902220986
+      },
+      "mean": 0.2520845275871822,
+      "sd": 0.028133204208058857,
+      "min": 0.22451515902220986,
+      "max": 0.2807495551690979,
+      "range": 0.05623439614688802
+    },
+    "pearson_deg": {
+      "values_by_seed": {
+        "149": 0.7792390405638805,
+        "150": 0.7838574760651394,
+        "151": 0.7767713272556849
+      },
+      "mean": 0.7799559479615682,
+      "sd": 0.0035970603831570877,
+      "min": 0.7767713272556849,
+      "max": 0.7838574760651394,
+      "range": 0.007086148809454573
+    },
+    "jaccard_top20": {
+      "values_by_seed": {
+        "149": 0.14683738149781786,
+        "150": 0.19280929810785882,
+        "151": 0.14438853838061444
+      },
+      "mean": 0.16134507266209705,
+      "sd": 0.027276314273183264,
+      "min": 0.14438853838061444,
+      "max": 0.19280929810785882,
+      "range": 0.048420759727244383
+    },
+    "cosine_mean_profile": {
+      "values_by_seed": {
+        "149": 0.9847315328902212,
+        "150": 0.9844559374554404,
+        "151": 0.9833862909982944
+      },
+      "mean": 0.9841912537813187,
+      "sd": 0.0007106067987703077,
+      "min": 0.9833862909982944,
+      "max": 0.9847315328902212,
+      "range": 0.0013452418919267517
+    },
+    "r2_deg_ctrlmimic": {
+      "values_by_seed": {
+        "149": 0.16559081498609016,
+        "150": 0.16559081498609016,
+        "151": 0.16559081498609016
+      },
+      "mean": 0.16559081498609016,
+      "sd": 0.0,
+      "min": 0.16559081498609016,
+      "max": 0.16559081498609016,
+      "range": 0.0
+    },
+    "pearson_deg_ctrlmimic": {
+      "values_by_seed": {
+        "149": 0.7430821883938733,
+        "150": 0.7430821883938733,
+        "151": 0.7430821883938733
+      },
+      "mean": 0.7430821883938733,
+      "sd": 0.0,
+      "min": 0.7430821883938733,
+      "max": 0.7430821883938733,
+      "range": 0.0
+    }
+  },
+  "gears_reference": {
+    "this_split_n1000": 0.5932,
+    "three_seed_mean": 0.667,
+    "three_seed_sd": 0.091
+  },
+  "checks": {
+    "cpu_vs_cuda": {
+      "n_cells_compared": 3595,
+      "n_conditions": 19,
+      "max_abs_diff": 1.817941665649414e-05,
+      "mean_abs_diff": 7.321784778469009e-08,
+      "p99_abs_diff": 1.5497207641601562e-06,
+      "max_rel_diff": 0.0038651011418551207,
+      "p99_rel_diff": 5.381415758165531e-05,
+      "frac_exact_equal_elems": 0.8990817275949005,
+      "per_cell_pearson_min": 0.999999999996803,
+      "cond_mean_max_abs_diff": 2.384185791015625e-06,
+      "cpu_run1_vs_run2_max_abs": 0.0
+    },
+    "cli_tx_predict": {
+      "exit_code": 1,
+      "obs_columns": null,
+      "has_condition_raw": null,
+      "split_test_conditions": 116,
+      "split_unique_labels": 107,
+      "split_conditions_lost": 9,
+      "split_collisions": {
+        "CEBPE": [
+          "ctrl+CEBPE",
+          "CEBPE+ctrl"
+        ],
+        "ELMSAN1": [
+          "ctrl+ELMSAN1",
+          "ELMSAN1+ctrl"
+        ],
+        "FOXA1": [
+          "ctrl+FOXA1",
+          "FOXA1+ctrl"
+        ],
+        "ETS2": [
+          "ctrl+ETS2",
+          "ETS2+ctrl"
+        ],
+        "C19orf26": [
+          "C19orf26+ctrl",
+          "ctrl+C19orf26"
+        ],
+        "FOXF1": [
+          "FOXF1+ctrl",
+          "ctrl+FOXF1"
+        ],
+        "MAP2K6": [
+          "ctrl+MAP2K6",
+          "MAP2K6+ctrl"
+        ],
+        "ISL2": [
+          "ISL2+ctrl",
+          "ctrl+ISL2"
+        ],
+        "CEBPB": [
+          "CEBPB+ctrl",
+          "ctrl+CEBPB"
+        ]
+      }
+    },
+    "cli_tx_predict_rootcause": {
+      "dm_barcode": false,
+      "n_batches": 2,
+      "len_gene": 512,
+      "len_cell_type": 512,
+      "len_gem_group": 512,
+      "len_pert_cell_barcode": 2,
+      "pert_cell_barcode_value": "[None]",
+      "pandas_would_raise": true,
+      "root_cause": "data.kwargs.barcode=false -> predict_step 返回 pert_cell_barcode=None -> `if \"pert_cell_barcode\" in batch_preds` 为真 -> else 分支每 batch append 一个 None -> pert_cell_barcode 列长度 = batch 数(215) 而非细胞数(41167) -> pd.DataFrame 抛 ValueError"
+    },
+    "cli_tx_infer": {
+      "exit_code_seed42": 1,
+      "error": "infer 失败，见 D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\cli_infer_s42.log"
+    }
+  }
+}

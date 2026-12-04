@@ -1,18 +1,19 @@
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
-sys.path.insert(0, r"D:\资料\课题\虚拟细胞\论文②\scripts")
 from pathlib import Path
+
+PKG = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PKG / "code" / "scripts"))
 import anndata as ad
 import pandas as pd
 import scanpy as sc
 import numpy as np
 import cpa
 
-ROOT = Path(r"D:\资料\课题\虚拟细胞\论文②")
-MD = r"D:\资料\课题\虚拟细胞\论文②\results\runs\cpa_tahoe_crc_T3-dose_s149_cpu20261031-131541-fe8c\cpa_model"
+MD = str(PKG / "results_runs" / "cpa_tahoe_crc_T3-dose_s149_cpu20261031-131541-fe8c" / "cpa_model")
 
-adata = ad.read_h5ad(ROOT / "data/processed/tahoe/tahoe_crc.h5ad")
-so = pd.read_csv(ROOT / "data/processed/tahoe/tahoe_crc_splitobs.csv", index_col=0)
+adata = ad.read_h5ad(PKG / "data_contracts/tahoe_crc.h5ad")
+so = pd.read_csv(PKG / "data_contracts/splits/tahoe/tahoe_crc_splitobs.csv", index_col=0)
 adata.obs["split"] = so.loc[adata.obs_names, "split"].to_numpy()
 sc.pp.filter_genes(adata, min_cells=50)
 sc.pp.normalize_total(adata, target_sum=1e4)

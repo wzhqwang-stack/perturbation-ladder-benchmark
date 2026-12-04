@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """make_figures.py：P1-P6 图表起草（英文图签，300dpi，PNG+PDF）。
-数据源：results/runs/*/metrics.json（同键取最新为正典）+ per_condition CSV。
-输出：results/figures/P*.png/.pdf + figures_index.md
+数据源：results_runs/*/metrics.json（同键取最新为正典）+ per_condition CSV。
+输出：figures/P*.png/.pdf + figures_index.md
 """
 import json
 import sys
@@ -18,9 +18,9 @@ from matplotlib.colors import TwoSlopeNorm, LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RUNS = ROOT / "results" / "runs"
-FIGS = ROOT / "results" / "figures"
+PKG = Path(__file__).resolve().parents[2]
+RUNS = PKG / "results_runs"
+FIGS = PKG / "figures"
 FIGS.mkdir(parents=True, exist_ok=True)
 
 C = {"GEARS": "#4C72B0", "scGen": "#DD8452", "CPA": "#55A868",
@@ -238,7 +238,7 @@ def p1(rows):
     cb.set_label("R$^2_{DE}$", fontsize=8.5)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P1_campaign_heatmap.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGS / f"P1_campaign_heatmap.{ext}", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -297,7 +297,7 @@ def p2(t3, t1, t2):
     ax.legend(fontsize=7.5, ncol=2, frameon=False)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P2_level_decay.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGS / f"P2_level_decay.{ext}", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -326,13 +326,13 @@ def p3(t3):
         except Exception:
             p = np.nan
         wr = float((diff > 0).mean())
-        ax.set_title(f"{lab}  n={len(mrg)}\nmedian Δ={med:+.3f}  win={wr:.0%}  p={p:.1e}", fontsize=8.5)
+        ax.set_title(f"{lab}  n={len(mrg)}\nmedian Δ={med:+.3f}  win={wr:.0%}  p={p:.1e} (raw)", fontsize=8.5)
         ax.set_xlabel("ΔR$^2_{DE}$ (GEARS − Linear)", fontsize=8.5)
     axes[0].set_ylabel("conditions", fontsize=8.5)
-    fig.suptitle("P3  GEARS vs Linear, paired per condition (seed 149)", fontsize=10)
+    fig.suptitle("P3  GEARS vs Linear, paired per condition (seed 149; raw p, BH-corrected in Table S2)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P3_gears_vs_linear.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGS / f"P3_gears_vs_linear.{ext}", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -356,10 +356,10 @@ def p4(tahoe):
             if not np.isnan(v):
                 ax.text(k, v, f"{v:.2f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=7.5)
     axes[0].set_ylabel("Tahoe T3-dose", fontsize=9)
-    fig.suptitle("P4  Dose dimension (Tahoe CRC, 1,135 drug×cell-line pairs; seed 149)", fontsize=10)
+    fig.suptitle("P6  Dose dimension (Tahoe CRC; CPA n=1,135, interpolation n=395; baselines n=1,082; seed 149)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P4_dose_dimension.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGS / f"P6_dose_dimension.{ext}", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -390,10 +390,10 @@ def p5(t1):
         ax.set_title(title, fontsize=9.5)
     axes[0].set_ylabel("T1 cross-cell-line", fontsize=9)
     axes[0].legend(fontsize=7, ncol=2, frameon=False)
-    fig.suptitle("P5  T1 transfer detail (848 common conditions, seed 149)", fontsize=10)
+    fig.suptitle("P4  T1 transfer detail (848 common conditions, mean of seeds 149/150/151; GEARS scored on 330-843 per seed)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P5_t1_detail.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGS / f"P4_t1_detail.{ext}", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -460,10 +460,74 @@ def p6(t2):
         ax.set_title(title, fontsize=9.5)
     axes[0].set_ylabel("T2 cross-study", fontsize=9)
     axes[0].legend(fontsize=7.5, frameon=False)
-    fig.suptitle("P6  T2 cross-study, matched condition sets (GEARS-feasible subset)", fontsize=10)
+    fig.suptitle("P5  T2 cross-study, matched condition sets (GEARS-feasible subset)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P6_t2_detail.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGS / f"P5_t2_detail.{ext}", dpi=350, bbox_inches="tight")
+    plt.close(fig)
+
+
+
+def p7():
+    """P7: absolute vs delta space — the ranking reversal (Table 1)."""
+    import json as _json
+    j = _json.loads((PKG / "supplementary" / "pie_pilot_results.json").read_text(encoding="utf-8"))
+    g = j["gears_reference"]
+    rows = j["rows"]
+    ms = j["mean_sd_ddof1"]
+    gx, gy = float(g["r2_deg_abs_cap500"]), float(g["delta_r2_deg_cap500"])
+    PTHRU = 0.1656  # ctrl-mimic floor, Section 3.2 / Table S1
+
+    fig, ax = plt.subplots(figsize=(5.6, 4.4))
+    ax.axvline(gx, color="#888888", lw=0.9, ls="--", zorder=1)
+    ax.axhline(gy, color="#888888", lw=0.9, ls="--", zorder=1)
+
+    # PIE per-seed points
+    xs = [float(r["r2_deg_abs_cap500"]) for r in rows]
+    ys = [float(r["delta_r2_deg_cap500"]) for r in rows]
+    ax.scatter(xs, ys, s=46, color="#C44E52", edgecolor="white", zorder=3, label="PIE (per training seed)")
+    for r, x, y in zip(rows, xs, ys):
+        dx, dy, ha = (6, 6, "left")
+        if r["train_seed"] == 151:
+            dx, dy, ha = (7, -12, "left")
+        elif r["train_seed"] == 149:
+            dx, dy, ha = (7, 5, "left")
+        ax.annotate(f"seed {r['train_seed']}", (x, y), textcoords="offset points",
+                    xytext=(dx, dy), ha=ha, fontsize=7.5, color="#7a2b2e")
+
+    # PIE mean with s.d. in both dimensions
+    mx, my = float(ms["r2_deg_abs_cap500"]["mean"]), float(ms["delta_r2_deg_cap500"]["mean"])
+    sx, sy = float(ms["r2_deg_abs_cap500"]["sd"]), float(ms["delta_r2_deg_cap500"]["sd"])
+    ax.errorbar(mx, my, xerr=sx, yerr=sy, fmt="D", ms=7, mfc="none", mec="#C44E52",
+                ecolor="#C44E52", elinewidth=1.0, capsize=2.5, zorder=4,
+                label="PIE mean ± s.d. (3 seeds)")
+
+    # GEARS reference point
+    ax.scatter([gx], [gy], s=70, marker="s", color="#4C72B0", edgecolor="white", zorder=5, label="GEARS (seed 149)")
+
+    # control passthrough: absolute only (delta undefined by construction)
+    ax.scatter([PTHRU], [min(ys) - 0.045], s=52, marker="v", color="#55A868",
+               edgecolor="white", zorder=5, label="control passthrough (no delta)")
+    ax.annotate("prediction ≡ control,\nso delta is undefined", (PTHRU, min(ys) - 0.045),
+                textcoords="offset points", xytext=(8, -2), fontsize=7, color="#2f6b3f")
+
+    ax.annotate("", xy=(mx, my), xytext=(gx, gy),
+                arrowprops=dict(arrowstyle="->", color="#999999", lw=1.1, ls="-",
+                                connectionstyle="arc3,rad=0.18"), zorder=2)
+    ax.text(gx - 0.008, gy + 0.030, "higher absolute,\nlower delta", fontsize=7.5,
+            color="#555555", ha="right", va="bottom")
+
+    ax.set_xlabel("Absolute R$^2_{DE}$ (paper metric)", fontsize=9)
+    ax.set_ylabel("Delta-space R$^2_{DE}$ (baseline removed)", fontsize=9)
+    ax.set_title("P7  The metric decides the ranking (norman T3, 116 conditions)", fontsize=10)
+    lo = min(min(ys), gy) - 0.09
+    ax.set_ylim(lo, max(max(ys), gy) + 0.07)
+    ax.set_xlim(PTHRU - 0.03, max(xs + [mx]) + 0.055)
+    ax.grid(alpha=0.18, lw=0.6)
+    ax.legend(fontsize=7, loc="upper left", frameon=True, framealpha=0.9)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(FIGS / f"P7_metric_reversal.{ext}", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -512,6 +576,7 @@ def main():
     p4(tahoe)
     p5(t1)
     p6(t2)
+    p7()
     print("FIGURES DONE:", sorted(f.name for f in FIGS.glob("P*.png")))
 
 

@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 
 
 FROM_MODEL = None  # 正统流程重训
@@ -36,12 +36,12 @@ def main():
     torch.set_num_threads(8)
     run = runlib.begin(model="cpa", dataset="tahoe_crc", level="T3-dose-counts", seed=149,
                        task="论文② CPA tahoe T3-剂量格（CPU）", hours=4, gpu=False,
-                       inputs=[str(ROOT / "data/processed/tahoe/tahoe_crc.h5ad"),
-                               str(ROOT / "data/processed/tahoe/tahoe_crc_splitobs.csv")],
+                       inputs=[str(PKG / "data_contracts/tahoe_crc.h5ad"),
+                               str(PKG / "data_contracts/splits/tahoe/tahoe_crc_splitobs.csv")],
                        extra={"hvg": 5000, "protocol": "dose-extrapolation"})
     run.log("加载契约 + splitobs ...")
-    adata = ad.read_h5ad(ROOT / "data/processed/tahoe/tahoe_crc.h5ad")
-    so = pd.read_csv(ROOT / "data/processed/tahoe/tahoe_crc_splitobs.csv", index_col=0)
+    adata = ad.read_h5ad(PKG / "data_contracts/tahoe_crc.h5ad")
+    so = pd.read_csv(PKG / "data_contracts/splits/tahoe/tahoe_crc_splitobs.csv", index_col=0)
     adata.obs["split"] = so.loc[adata.obs_names, "split"].to_numpy()
     run.log(f"cells {adata.shape} split 分布: {adata.obs['split'].value_counts().to_dict()}")
 

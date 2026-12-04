@@ -1,0 +1,460 @@
+{
+  "status": "OK",
+  "generated_at": "2026-12-01T17:42:00",
+  "script": "code/scripts/s32_ttk_sensitivity.py",
+  "question": "§3.7 TTK 有符号余弦 rank-1（领先 CNOT1 仅 0.002–0.004）对 (a) 细胞抽样规模 (b) 基因面板 (c) 种子 是否稳健",
+  "design": {
+    "grid_a_times_b": [
+      "N_CTRL=500,CAP=100",
+      "N_CTRL=2000,CAP=200",
+      "N_CTRL=5000,CAP=500"
+    ],
+    "panels_brief": [
+      "full_intersection",
+      "top5000_var"
+    ],
+    "panels_extra": [
+      "top4000_var",
+      "top2000_var"
+    ],
+    "seeds_c": [
+      149,
+      150,
+      151
+    ],
+    "seed_for_grid": 149,
+    "n_configs_brief": 8,
+    "note_baseline_overlap": "简报的 (2000,200)+全交集+seed149 同时属于 (a)×(b) 与 (c)，只建一次库，故去重后是 8 个配置（6+3-1），不是 9 个",
+    "n_atlas_builds": 7,
+    "atlas_builds_detail": "库构建：网格 3 次 + seed150/151 各 1 次 = 5 次；基线闸门另调原 k562_deltas() 2 次（两个基因空间）——合计 7 次 ≤ 9 次预算"
+  },
+  "panel_definition": "log1p-CPM 方差（参照：文件顺序前 3000 个 ctrl 细胞，不随 N_CTRL/CAP/seed 变化）；top-k 在各自基因空间内取，保持 sorted 顺序",
+  "atlas": {
+    "n_genes": 5000,
+    "n_cells": 162751,
+    "n_conditions": 1092
+  },
+  "gene_spaces": {
+    "A": {
+      "symbols": 26259,
+      "intersect_atlas": 4699
+    },
+    "B": {
+      "symbols": 27978,
+      "intersect_atlas": 4819
+    }
+  },
+  "baseline_gate": {
+    "tolerance": 1e-12,
+    "items": {
+      "A": {
+        "n_conditions": 1092,
+        "n_genes": 4699,
+        "max_abs_delta_diff": 0.0,
+        "max_abs_ctrl_diff": 0.0,
+        "gene_order_identical": true,
+        "ok": true
+      },
+      "B": {
+        "n_conditions": 1092,
+        "n_genes": 4819,
+        "max_abs_delta_diff": 0.0,
+        "max_abs_ctrl_diff": 0.0,
+        "gene_order_identical": true,
+        "ok": true
+      }
+    },
+    "passed": true
+  },
+  "ttk_rank1_brief": {
+    "arm_level": "32/32",
+    "config_level_all_four_arms": "8/8",
+    "per_config": [
+      {
+        "config_id": "a500_c100_full_intersection_s149",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.00042850577855224614,
+          0.007794712184953145,
+          0.007873523581922393,
+          0.00647926089821832
+        ]
+      },
+      {
+        "config_id": "a500_c100_top5000_var_s149",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.00042850577855224614,
+          0.007794712184953145,
+          0.007873523581922393,
+          0.00647926089821832
+        ]
+      },
+      {
+        "config_id": "a2000_c200_full_intersection_s149",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.001690777723891257,
+          0.0053216838004494504,
+          0.007886784939413305,
+          0.010027469776378528
+        ]
+      },
+      {
+        "config_id": "a2000_c200_top5000_var_s149",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.001690777723891257,
+          0.0053216838004494504,
+          0.007886784939413305,
+          0.010027469776378528
+        ]
+      },
+      {
+        "config_id": "a5000_c500_full_intersection_s149",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.0025006704670415547,
+          0.004288041949307098,
+          0.008288685511679661,
+          0.008242594108096857
+        ]
+      },
+      {
+        "config_id": "a5000_c500_top5000_var_s149",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.0025006704670415547,
+          0.004288041949307098,
+          0.008288685511679661,
+          0.008242594108096857
+        ]
+      },
+      {
+        "config_id": "a2000_c200_full_intersection_s150",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.002195139741155483,
+          0.00489944140575338,
+          0.00791982291564236,
+          0.0052894682925295755
+        ]
+      },
+      {
+        "config_id": "a2000_c200_full_intersection_s151",
+        "gse124715_arms_TTK_rank1": "4/4",
+        "margins": [
+          0.0041762883919698734,
+          0.0056331637607666685,
+          0.010088347500943395,
+          0.010705745065078764
+        ]
+      }
+    ],
+    "failures": []
+  },
+  "margin_r1_minus_r2": {
+    "brief_TTK_arms": {
+      "n": 32,
+      "min": 0.00042850577855224614,
+      "max": 0.010705745065078764,
+      "median": 0.00647926089821832
+    },
+    "brief_worst_case": {
+      "config_id": "a500_c100_full_intersection_s149",
+      "line": "HEPG2",
+      "query": "CKI@24h",
+      "margin": 0.00042850577855224614
+    }
+  },
+  "panel_extras_ttk": {
+    "arm_level": "0/8",
+    "ttk_rank_values": [
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      8,
+      8
+    ],
+    "rank1_genes_by_arm": [
+      {
+        "line": "HEPG2",
+        "query": "CKI@24h",
+        "rank1_gene": "CNOT1",
+        "ttk_rank": 3
+      },
+      {
+        "line": "HEPG2",
+        "query": "CKI@48h",
+        "rank1_gene": "MYBL2",
+        "ttk_rank": 4
+      },
+      {
+        "line": "MDA",
+        "query": "CKI@24h",
+        "rank1_gene": "CNOT1",
+        "ttk_rank": 3
+      },
+      {
+        "line": "MDA",
+        "query": "CKI@48h",
+        "rank1_gene": "MYBL2",
+        "ttk_rank": 4
+      },
+      {
+        "line": "HEPG2",
+        "query": "CKI@24h",
+        "rank1_gene": "DHX15",
+        "ttk_rank": 5
+      },
+      {
+        "line": "HEPG2",
+        "query": "CKI@48h",
+        "rank1_gene": "MYBL2",
+        "ttk_rank": 8
+      },
+      {
+        "line": "MDA",
+        "query": "CKI@24h",
+        "rank1_gene": "DHX15",
+        "ttk_rank": 5
+      },
+      {
+        "line": "MDA",
+        "query": "CKI@48h",
+        "rank1_gene": "MYBL2",
+        "ttk_rank": 8
+      }
+    ]
+  },
+  "h1975_single_agent": {
+    "CKI_1mg": {
+      "rank1_genes_by_config": [
+        "GBF1",
+        "GBF1",
+        "GBF1",
+        "GBF1",
+        "GBF1",
+        "GBF1",
+        "GBF1",
+        "GBF1"
+      ],
+      "unique": [
+        "GBF1"
+      ],
+      "stable_across_configs": true
+    },
+    "CKI_2mg": {
+      "rank1_genes_by_config": [
+        "SMC2",
+        "SMC2",
+        "SMC2",
+        "SMC2",
+        "SMC2",
+        "SMC2",
+        "ERH",
+        "ERH"
+      ],
+      "unique": [
+        "ERH",
+        "SMC2"
+      ],
+      "stable_across_configs": false
+    }
+  },
+  "panel_extras": [
+    {
+      "config_id": "a2000_c200_top4000_var_s149",
+      "gse124715_arms_TTK_rank1": "0/4",
+      "arm_details": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "margin": 0.020031312437821414,
+          "ttk_rank": 3
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "margin": 0.010422469717562777,
+          "ttk_rank": 4
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "CNOT1",
+          "margin": 0.012947250611585248,
+          "ttk_rank": 3
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "margin": 0.007348157957638379,
+          "ttk_rank": 4
+        },
+        {
+          "line": "H1975",
+          "query": "CKI_1mg",
+          "rank1_gene": "GBF1",
+          "margin": 0.020200796693646217,
+          "ttk_rank": 15
+        },
+        {
+          "line": "H1975",
+          "query": "CKI_2mg",
+          "rank1_gene": "SMC2",
+          "margin": 0.013189904351797177,
+          "ttk_rank": 6
+        }
+      ]
+    },
+    {
+      "config_id": "a2000_c200_top2000_var_s149",
+      "gse124715_arms_TTK_rank1": "0/4",
+      "arm_details": [
+        {
+          "line": "HEPG2",
+          "query": "CKI@24h",
+          "rank1_gene": "DHX15",
+          "margin": 0.0031241820224779393,
+          "ttk_rank": 5
+        },
+        {
+          "line": "HEPG2",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "margin": 0.02997143677013786,
+          "ttk_rank": 8
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@24h",
+          "rank1_gene": "DHX15",
+          "margin": 0.004555222273612436,
+          "ttk_rank": 5
+        },
+        {
+          "line": "MDA",
+          "query": "CKI@48h",
+          "rank1_gene": "MYBL2",
+          "margin": 0.02405284539153646,
+          "ttk_rank": 8
+        },
+        {
+          "line": "H1975",
+          "query": "CKI_1mg",
+          "rank1_gene": "GBF1",
+          "margin": 0.0027994924407276356,
+          "ttk_rank": 17
+        },
+        {
+          "line": "H1975",
+          "query": "CKI_2mg",
+          "rank1_gene": "SF3B4",
+          "margin": 0.010994730123676022,
+          "ttk_rank": 12
+        }
+      ]
+    }
+  ],
+  "all_configs": [
+    {
+      "id": "a500_c100_full_intersection_s149",
+      "n_ctrl": 500,
+      "cap": 100,
+      "panel": "full_intersection",
+      "seed": 149,
+      "brief": true,
+      "axis": "a×b"
+    },
+    {
+      "id": "a500_c100_top5000_var_s149",
+      "n_ctrl": 500,
+      "cap": 100,
+      "panel": "top5000_var",
+      "seed": 149,
+      "brief": true,
+      "axis": "a×b"
+    },
+    {
+      "id": "a2000_c200_full_intersection_s149",
+      "n_ctrl": 2000,
+      "cap": 200,
+      "panel": "full_intersection",
+      "seed": 149,
+      "brief": true,
+      "axis": "a×b"
+    },
+    {
+      "id": "a2000_c200_top5000_var_s149",
+      "n_ctrl": 2000,
+      "cap": 200,
+      "panel": "top5000_var",
+      "seed": 149,
+      "brief": true,
+      "axis": "a×b"
+    },
+    {
+      "id": "a5000_c500_full_intersection_s149",
+      "n_ctrl": 5000,
+      "cap": 500,
+      "panel": "full_intersection",
+      "seed": 149,
+      "brief": true,
+      "axis": "a×b"
+    },
+    {
+      "id": "a5000_c500_top5000_var_s149",
+      "n_ctrl": 5000,
+      "cap": 500,
+      "panel": "top5000_var",
+      "seed": 149,
+      "brief": true,
+      "axis": "a×b"
+    },
+    {
+      "id": "a2000_c200_full_intersection_s150",
+      "n_ctrl": 2000,
+      "cap": 200,
+      "panel": "full_intersection",
+      "seed": 150,
+      "brief": true,
+      "axis": "c"
+    },
+    {
+      "id": "a2000_c200_full_intersection_s151",
+      "n_ctrl": 2000,
+      "cap": 200,
+      "panel": "full_intersection",
+      "seed": 151,
+      "brief": true,
+      "axis": "c"
+    },
+    {
+      "id": "a2000_c200_top4000_var_s149",
+      "n_ctrl": 2000,
+      "cap": 200,
+      "panel": "top4000_var",
+      "seed": 149,
+      "brief": false,
+      "axis": "b-extra"
+    },
+    {
+      "id": "a2000_c200_top2000_var_s149",
+      "n_ctrl": 2000,
+      "cap": 200,
+      "panel": "top2000_var",
+      "seed": 149,
+      "brief": false,
+      "axis": "b-extra"
+    }
+  ],
+  "conclusion": "TTK 的 rank-1 在 (a)(b)(c) 全部 8/8 个 brief 配置的 GSE124715 四臂上保持",
+  "elapsed_sec": 161.0
+}

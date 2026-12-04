@@ -5,7 +5,7 @@
 检验：delta-R²（预测 delta vs 真实 delta，同 DE 基因集）下 random 是否塌缩、GEARS 是否保留。
 覆盖：GEARS（preds.pkl 重放，T3×9 / T1×6 / T2×6）+ mean（零 delta）/ random（donor 真实 delta）解析；
 linear 取自重跑基线 CSV（baselines.py 已加 delta_r2_deg）。
-输出：docs/appendix_delta_r2.md + results/runs/…（附录 CSV 直写 docs 旁路）。
+输出：supplementary/appendix_delta_r2.md + results_runs/…（附录 CSV 直写 supplementary 旁路）。
 """
 import json
 import pickle
@@ -20,10 +20,10 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 import metrics as M
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RUNS = ROOT / "results" / "runs"
-OUT_MD = ROOT / "docs" / "appendix_delta_r2.md"
-OUT_CSV = ROOT / "docs" / "appendix_delta_r2.csv"
+PKG = Path(__file__).resolve().parents[2]
+RUNS = PKG / "results_runs"
+OUT_MD = PKG / "supplementary" / "appendix_delta_r2.md"
+OUT_CSV = PKG / "supplementary" / "appendix_delta_r2.csv"
 SEEDS = [149, 150, 151]
 T3_DS = ["norman", "adamson", "replogle_k562_essential"]
 
@@ -60,7 +60,7 @@ def delta_r2(pred_mean, true_mean, ctrl_mean, de_idx):
 
 def load_contract(name, genes=None):
     import anndata as ad
-    a = ad.read_h5ad(ROOT / f"data/processed/{name}/{name}.h5ad")
+    a = ad.read_h5ad(PKG / f"data_contracts/{name}.h5ad")
     if genes is not None:
         gp = {g: i for i, g in enumerate(a.var["gene_name"].astype(str))}
         cols = [gp[g] for g in genes if g in gp]
@@ -170,7 +170,7 @@ def main():
             run = canon_run(f"gears_{ds}_", seed=seed)
             if run is None or not (run / "preds.pkl").exists():
                 continue
-            with open(ROOT / f"data/processed/{ds}/splits/split_T3-simulation_s{seed}.json", encoding="utf-8") as f:
+            with open(PKG / f"data_contracts/splits/{ds}/split_T3-simulation_s{seed}.json", encoding="utf-8") as f:
                 split = json.load(f)
             test_conds = list(split["test"]) if isinstance(split.get("test"), list) else \
                 [c for v in split.get("test", {}).values() for c in v]

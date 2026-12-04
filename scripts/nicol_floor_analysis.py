@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """nicol_floor_analysis.py：Nicol et al. (bioRxiv 2026.05.07.723486) 控制复用偏置的正面处理。
-输入：docs/appendix_delta_r2.csv（共享控制列 + 控制拆分列）。
-输出：docs/nicol_floor_analysis.md —— (a) 偏置量级（逐条件配对差）；(b) 噪声地板（拆分口径 mean 直通的真实 delta vs 控制噪声差）；
+输入：supplementary/appendix_delta_r2.csv（共享控制列 + 控制拆分列）。
+输出：supplementary/nicol_floor_analysis.md —— (a) 偏置量级（逐条件配对差）；(b) 噪声地板（拆分口径 mean 直通的真实 delta vs 控制噪声差）；
       (c) 超地板信号（各方法 split delta-Pearson 减去地板，含逐条件胜率）。
 """
 import sys
@@ -12,9 +12,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-CSV = ROOT / "docs" / "appendix_delta_r2.csv"
-OUT = ROOT / "docs" / "nicol_floor_analysis.md"
+PKG = Path(__file__).resolve().parents[2]
+CSV = PKG / "supplementary" / "appendix_delta_r2.csv"
+OUT = PKG / "supplementary" / "nicol_floor_analysis.md"
 
 
 def main():

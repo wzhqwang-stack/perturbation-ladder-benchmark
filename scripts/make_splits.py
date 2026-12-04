@@ -7,8 +7,8 @@ import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RAW = ROOT / "data" / "raw" / "gears"
+PKG = Path(__file__).resolve().parents[2]
+RAW = PKG / "data_raw" / "gears_pertdata"
 
 
 def main():

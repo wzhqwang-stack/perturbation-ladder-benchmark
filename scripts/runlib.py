@@ -8,7 +8,7 @@
                        task="论文② GEARS norman T3 网格", hours=4, inputs=[...])
     ... 训练/预测，产物写进 run.dir ...
     run.finish()
-begin() 会：claim GPU（被占则 SystemExit(1)）-> 建 results/runs/<run_id>/ -> 写 run_config.json。
+begin() 会：claim GPU（被占则 SystemExit(1)）-> 建 results_runs/<run_id>/ -> 写 run_config.json。
 finish() 会：回填 ended_at + 汇总 metrics.json（若脚本已写）-> release GPU。
 """
 import atexit
@@ -19,10 +19,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-GUARD = ROOT / "scripts" / "gpu_guard.py"
-RUNS = ROOT / "results" / "runs"
-REPRO = ROOT / "scripts" / "repro.py"
+PKG = Path(__file__).resolve().parents[2]
+GUARD = PKG / "code" / "scripts" / "gpu_guard.py"
+RUNS = PKG / "results_runs"
+REPRO = PKG / "code" / "scripts" / "repro.py"
 VENV_PY = sys.executable
 
 

@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 SEED = 149
 
 
@@ -46,7 +46,7 @@ def cpm_log1p(counts):
 def k562_global_delta(common_genes):
     """K562 essential 各条件均值 delta 的全局平均（公共基因空间），稀疏逐条件。"""
     import anndata as ad
-    a = ad.read_h5ad(ROOT / "data/processed/replogle_k562_essential/replogle_k562_essential.h5ad", backed="r")
+    a = ad.read_h5ad(PKG / "data_contracts/replogle_k562_essential.h5ad", backed="r")
     gpos = {g: i for i, g in enumerate(a.var["gene_name"].astype(str))}
     cols = [gpos[g] for g in common_genes if g in gpos]
     keep = [g for g in common_genes if g in gpos]
@@ -72,7 +72,7 @@ def k562_global_delta(common_genes):
     D = np.stack(deltas[:-1]) - 0.0
     ctrl_mean = None
     # 重新精确计算：delta_c = mean_c - mean_ctrl
-    a = ad.read_h5ad(ROOT / "data/processed/replogle_k562_essential/replogle_k562_essential.h5ad", backed="r")
+    a = ad.read_h5ad(PKG / "data_contracts/replogle_k562_essential.h5ad", backed="r")
     s = a.X[ctrl_idx][:, cols]
     m = s.toarray() if hasattr(s, "toarray") else np.asarray(s)
     ctrl_mean = m.mean(axis=0)
@@ -93,7 +93,7 @@ def k562_global_delta(common_genes):
 def k562_deltas(common_genes):
     """一次遍历：返回 (条件 delta 矩阵 [n_cond × G], 条件名列表, ctrl_mean)。"""
     import anndata as ad
-    a = ad.read_h5ad(ROOT / "data/processed/replogle_k562_essential/replogle_k562_essential.h5ad", backed="r")
+    a = ad.read_h5ad(PKG / "data_contracts/replogle_k562_essential.h5ad", backed="r")
     gpos = {g: i for i, g in enumerate(a.var["gene_name"].astype(str))}
     cols = np.array([gpos[g] for g in common_genes if g in gpos], dtype=int)
     keep = [g for g in common_genes if g in gpos]
@@ -124,19 +124,19 @@ def run_124715():
     import runlib
     run = runlib.begin(model="baselines", dataset="t4_gse124715", level="T4", seed=SEED,
                        task="论文② T4 CKI 锚点迁移 GSE124715（CPU）", hours=1, gpu=False,
-                       inputs=[str(ROOT / "data/external/GSE124715/GSE124715_Hep_G2_refGenes_raw_counts.csv.gz"),
-                               str(ROOT / "data/external/GSE124715/GSE124715_MDA-MB-231_refGenes_raw_counts.csv.gz"),
-                               str(ROOT / "data/external/ncbi/Homo_sapiens.gene_info.gz")],
+                       inputs=[str(PKG / "data_raw/geo/GSE124715_Hep_G2_refGenes_raw_counts.csv.gz"),
+                               str(PKG / "data_raw/geo/GSE124715_MDA-MB-231_refGenes_raw_counts.csv.gz"),
+                               str(PKG / "data_raw/geo/Homo_sapiens.gene_info.gz")],
                        extra={"protocol": "cross-system transfer demo; models mechanism-N/A for unseen drug",
                               "source_panel": "replogle_k562_essential"})
     run.log("Entrez→Symbol 映射 ...")
-    gi = pd.read_csv(ROOT / "data/external/ncbi/Homo_sapiens.gene_info.gz", sep="\t", compression="gzip",
+    gi = pd.read_csv(PKG / "data_raw/geo/Homo_sapiens.gene_info.gz", sep="\t", compression="gzip",
                      usecols=["GeneID", "Symbol"]).drop_duplicates("GeneID")
     e2s = dict(zip(gi["GeneID"].astype(str), gi["Symbol"].astype(str)))
     mats = {}
     for f, tag in [("GSE124715_Hep_G2_refGenes_raw_counts.csv.gz", "HEPG2"),
                    ("GSE124715_MDA-MB-231_refGenes_raw_counts.csv.gz", "MDA")]:
-        df = pd.read_csv(ROOT / f"data/external/GSE124715/{f}", index_col=0)
+        df = pd.read_csv(PKG / f"data_raw/geo/{f}", index_col=0)
         syms = [e2s.get(str(i)) for i in df.index]
         ok = [s is not None for s in syms]
         df = df.loc[ok]
@@ -227,12 +227,12 @@ def run_125933():
     import runlib
     run = runlib.begin(model="baselines", dataset="t4_gse125933", level="T4", seed=SEED,
                        task="论文② T4 CKI 锚点迁移 GSE125933（CPU）", hours=1, gpu=False,
-                       inputs=[str(ROOT / "data/external/GSE125933/GSE125933_refGenes_raw_count.txt.gz"),
-                               str(ROOT / "data/external/ncbi/Homo_sapiens.gene_info.gz")],
+                       inputs=[str(PKG / "data_raw/geo/GSE125933_refGenes_raw_count.txt.gz"),
+                               str(PKG / "data_raw/geo/Homo_sapiens.gene_info.gz")],
                        extra={"protocol": "cross-system transfer demo; YFSJ arm excluded per registry",
                               "source_panel": "replogle_k562_essential"})
     run.log("读取计数矩阵（符号直读）...")
-    df = pd.read_csv(ROOT / "data/external/GSE125933/GSE125933_refGenes_raw_count.txt.gz", sep="\t", index_col=0)
+    df = pd.read_csv(PKG / "data_raw/geo/GSE125933_refGenes_raw_count.txt.gz", sep="\t", index_col=0)
     df = df.groupby(level=0).mean()
     run.log(f"矩阵 {df.shape}")
     df = pd.DataFrame(cpm_log1p(df.to_numpy(dtype=np.float64)), index=df.index, columns=df.columns)

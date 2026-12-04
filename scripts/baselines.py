@@ -3,7 +3,7 @@
 """baselines.py：三基线（均值直通 / 线性回归 / 随机对照）+ 统一指标评测（论文②可信度支柱）。
 
 设计（docs/统一评测接口设计.md §3）：
-  输入：data/processed/<ds>/<ds>.h5ad + splits/split_T3-<split>_s<seed>.json（按扰动三元组划分）
+  输入：data_contracts/<ds>.h5ad + data_contracts/splits/<ds>/split_T3-<split>_s<seed>.json（按扰动三元组划分）
   对每个 test 条件 c：
     true_mean[c] = 该条件细胞在 log-normalized 空间的均值轮廓
     de_idx[c]    = de_top_genes(控制组子采样, 条件细胞, 20)（所有方法同一把尺）
@@ -27,8 +27,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-RUNS = ROOT / "results" / "runs"
+PKG = Path(__file__).resolve().parents[2]
+RUNS = PKG / "results_runs"
 
 
 def delta_r2(pred_mean, true_mean, ctrl_mean, de_idx):
@@ -71,12 +71,12 @@ def main():
 
     run = runlib.begin(model="baselines", dataset=a.dataset, level="T3-simulation", seed=a.seed,
                        task=f"论文② 基线三件套 {a.dataset} T3 s{a.seed}", hours=1, gpu=a.gpu,
-                       inputs=[str(ROOT / "data" / "processed" / a.dataset / f"{a.dataset}.h5ad"),
-                               str(ROOT / "data" / "processed" / a.dataset / "splits" / f"split_T3-simulation_s{a.seed}.json")],
+                       inputs=[str(PKG / "data_contracts" / f"{a.dataset}.h5ad"),
+                               str(PKG / "data_contracts" / "splits" / a.dataset / f"split_T3-simulation_s{a.seed}.json")],
                        extra={"baselines": ["mean_passthrough", "linear", "random"]})
     run.log("加载契约数据 ...")
-    adata = ad.read_h5ad(ROOT / "data" / "processed" / a.dataset / f"{a.dataset}.h5ad")
-    split = json.loads((ROOT / "data" / "processed" / a.dataset / "splits" / f"split_T3-simulation_s{a.seed}.json").read_text(encoding="utf-8"))
+    adata = ad.read_h5ad(PKG / "data_contracts" / f"{a.dataset}.h5ad")
+    split = json.loads((PKG / "data_contracts" / "splits" / a.dataset / f"split_T3-simulation_s{a.seed}.json").read_text(encoding="utf-8"))
     cond = adata.obs["condition"].astype(str).to_numpy()
     X = adata.X
     test_conds = list(split["test"])

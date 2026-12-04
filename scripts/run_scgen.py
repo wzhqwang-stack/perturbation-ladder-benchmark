@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import numpy as np
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 
 
 def main():
@@ -43,8 +43,8 @@ def main():
 
     scgen_compat.apply()
     device = a.device if (a.device != "cuda" or torch.cuda.is_available()) else "cpu"
-    split_json = ROOT / "data" / "processed" / a.dataset / "splits" / f"split_T3-simulation_s{a.seed}.json"
-    contract_h5ad = ROOT / "data" / "processed" / a.dataset / f"{a.dataset}.h5ad"
+    split_json = PKG / "data_contracts" / "splits" / a.dataset / f"split_T3-simulation_s{a.seed}.json"
+    contract_h5ad = PKG / "data_contracts" / f"{a.dataset}.h5ad"
     run = runlib.begin(model="scgen", dataset=a.dataset, level="T3-simulation", seed=a.seed,
                        task=f"论文② scGen {a.dataset} T3 s{a.seed} 网格格子",
                        hours=2, gpu=(device == "cuda"),

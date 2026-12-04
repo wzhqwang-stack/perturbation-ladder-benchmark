@@ -4,7 +4,7 @@
 协议（docs/数据与引用登记.md Tahoe 抽样协议 v1）：
   CRC 系=SW480/COLO 205/LoVo/HT-29/HCT15（HCT116 不在该数据集，如实记录）；
   分片顺序 seed=149 随机；逐片下载→过滤 CRC CVCL→按系配额 25k 累计；剂量经 sample_metadata 连接。
-输出: data/processed/tahoe/tahoe_crc.h5ad + checksums。
+输出: data_contracts/tahoe_crc.h5ad + checksums。
 """
 import ast
 import json
@@ -17,9 +17,10 @@ import pyarrow.parquet as pq
 import scipy.sparse as sp
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-TD = ROOT / "data" / "raw" / "tahoe"
-OUT = ROOT / "data" / "processed" / "tahoe"
+PKG = Path(__file__).resolve().parents[2]
+TD = PKG / "data_raw" / "tahoe_metadata"
+SHARDS = PKG / "data_raw" / "tahoe_shard_sample"
+OUT = PKG / "data_contracts"
 MIRROR = "https://hf-mirror.com/datasets/tahoebio/Tahoe-100M/resolve/main"
 SEED = 149
 QUOTA = 25000
@@ -85,11 +86,11 @@ def main():
             break
         shard_rel = shards[si]
         shard_name = shard_rel.split("/")[-1]
-        local = TD / shard_name
+        local = SHARDS / shard_name
         if not local.exists():
             log(f"下载 {shard_name} ...")
             import subprocess
-            p = subprocess.run([sys.executable, str(ROOT / "scripts" / "chunked_dl.py"),
+            p = subprocess.run([sys.executable, str(PKG / "code" / "scripts" / "chunked_dl.py"),
                                 f"{MIRROR}/{shard_rel}", str(local)], capture_output=True, text=True)
             if p.returncode != 0:
                 log(f"[WARN] 下载失败 {shard_name}: {p.stdout[-200:]}")
@@ -139,8 +140,8 @@ def main():
     adata.write_h5ad(out, compression="gzip")
     log(f"契约写出 {out} {adata.shape}（各系计数 {counts}）")
     import subprocess
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "repro.py"), "sha256", str(out),
-                    "--csv", str(ROOT / "checksums.csv"),
+    subprocess.run([sys.executable, str(PKG / "code" / "scripts" / "repro.py"), "sha256", str(out),
+                    "--csv", str(PKG / "code" / "checksums.csv"),
                     "--note", f"Tahoe-100M CRC subset ({n_downloaded} random shards seed {SEED})"], check=True)
     print("TAHOE_DONE", flush=True)
 

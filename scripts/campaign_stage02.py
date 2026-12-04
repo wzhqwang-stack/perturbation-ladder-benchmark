@@ -10,9 +10,9 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
-VENV = ROOT / "venv" / "Scripts" / "python.exe"
-RUNS = ROOT / "results" / "runs"
+PKG = Path(__file__).resolve().parents[2]
+VENV = PKG.parent / "venv" / "Scripts" / "python.exe"
+RUNS = PKG / "results_runs"
 DATASETS = ["norman", "adamson", "replogle_k562_essential"]
 SEEDS = [149, 150, 151]
 
@@ -42,7 +42,7 @@ def launch(script, args, prefix, expect_epochs=None, retries=8):
             except Exception:
                 pass
     for i in range(retries):
-        p = subprocess.run([str(VENV), str(ROOT / "scripts" / script), *args],
+        p = subprocess.run([str(VENV), str(PKG / "code" / "scripts" / script), *args],
                            capture_output=True, text=True)
         tail = (p.stdout or "").strip().splitlines()[-3:] if p.stdout else []
         etail = (p.stderr or "").strip().splitlines()[-3:] if p.stderr else []

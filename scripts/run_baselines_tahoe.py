@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-ROOT = Path(r"D:/资料/课题/虚拟细胞/论文②")
+PKG = Path(__file__).resolve().parents[2]
 
 
 def main():
@@ -33,12 +33,12 @@ def main():
 
     run = runlib.begin(model="baselines", dataset="tahoe_crc", level="T3-dose", seed=149,
                        task="论文② 基线 tahoe T3-剂量格（CPU）", hours=2, gpu=False,
-                       inputs=[str(ROOT / "data/processed/tahoe/tahoe_crc.h5ad"),
-                               str(ROOT / "data/processed/tahoe/tahoe_crc_splitobs.csv")],
+                       inputs=[str(PKG / "data_contracts/tahoe_crc.h5ad"),
+                               str(PKG / "data_contracts/splits/tahoe/tahoe_crc_splitobs.csv")],
                        extra={"protocol": "dose-extrapolation", "baselines": ["linear", "mean", "random"]})
     run.log("加载契约 + HVG 对齐（与 CPA 同一 5000 基因）...")
-    adata = ad.read_h5ad(ROOT / "data/processed/tahoe/tahoe_crc.h5ad")
-    so = pd.read_csv(ROOT / "data/processed/tahoe/tahoe_crc_splitobs.csv", index_col=0)
+    adata = ad.read_h5ad(PKG / "data_contracts/tahoe_crc.h5ad")
+    so = pd.read_csv(PKG / "data_contracts/splits/tahoe/tahoe_crc_splitobs.csv", index_col=0)
     adata.obs["split"] = so.loc[adata.obs_names, "split"].to_numpy()
     sc.pp.filter_genes(adata, min_cells=50)
     sc.pp.normalize_total(adata, target_sum=1e4)

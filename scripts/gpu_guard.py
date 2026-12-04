@@ -9,9 +9,10 @@
   python gpu_guard.py claim "<任务名>" [--hours 4]   # 冲突检查+登记，通过打印 run_id（rc=0），占用拒绝（rc=1）
   python gpu_guard.py release <run_id>              # 标记完成
   python gpu_guard.py check                         # 只查不登记，JSON 输出
-登记表: D:/资料/课题/虚拟细胞/GPU排队登记.md
+登记表: $GPU_LEDGER（默认 D:/资料/课题/虚拟细胞/GPU排队登记.md；包外运维文件，不随包分发）
 """
 import argparse
+import os
 import datetime
 import json
 import re
@@ -20,7 +21,9 @@ import sys
 import uuid
 from pathlib import Path
 
-LEDGER = Path(r"D:/资料/课题/虚拟细胞/GPU排队登记.md")
+# 台账是本地运维文件且会随运行变动，故不放进投稿包（否则每次运行都会让 MANIFEST 失效）；
+# 默认沿用原位置，可用环境变量 GPU_LEDGER 覆盖。
+LEDGER = Path(os.environ.get("GPU_LEDGER", r"D:/资料/课题/虚拟细胞/GPU排队登记.md"))
 
 
 def nvidia_compute_procs():
