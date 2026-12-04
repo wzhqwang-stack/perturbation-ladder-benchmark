@@ -69,7 +69,7 @@ This snapshot adds the revisions made during the submission-preparation review:
 - **`pfloors/`**: the three diagnostic instruments released as a dependency-light module with unit tests.
 - **New run records**: `results/runs/s28_*` (signed-cosine re-ranking of the T4 retrieval), `s29_*` (T4 three-seed
   replication), `s32_*` (TTK sampling/panel sensitivity), `s33_*` (panel x seed interaction).
-- **erify_package.py** complements the 12-check erify_repo.py: 59 assertions over run artifacts,
+- **verify_package.py** complements the 12-check verify_repo.py: 59 assertions over run artifacts,
   supplementary tables, figures and the data fingerprint list.
 
 Headline corrections relative to the November snapshot: reference style and table numbering were fixed, four
