@@ -19,7 +19,7 @@ results/            aggregated artifacts referenced by the manuscript (delta-Pea
 docs/               grid summary (BH-corrected significance table)
 figures/            P1–P6 (PNG 350 dpi + PDF vector)
 RUNBOOK.md          one-page reproduction guide (data download → runs → aggregation → figures)
-verify_repo.py      numeric self-check over the artifacts included in this repository (exit 0 = pass)
+verify_repo.py      numeric self-check over the artifacts included in this repository (12 checks, exit 0 = pass)
 verify_package.py   the 59-assertion check used for submission; it also inspects the data contracts and the
                     submission directory, so it runs in the full submission package, not in this clone
 checksums.csv       SHA-256 fingerprints of every source data file, with origin URLs
@@ -31,7 +31,7 @@ requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsyst
 ```powershell
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
-python verify_repo.py            # in-repo self-check, no GPU needed
+python verify_repo.py            # 12/12 PASS in this clone, no GPU needed
 # verify_package.py (59 assertions) runs in the full submission package, which also contains data_contracts/
 ```
 
