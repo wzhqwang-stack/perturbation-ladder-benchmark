@@ -19,8 +19,9 @@ results/            aggregated artifacts referenced by the manuscript (delta-Pea
 docs/               grid summary (BH-corrected significance table)
 figures/            P1–P6 (PNG 350 dpi + PDF vector)
 RUNBOOK.md          one-page reproduction guide (data download → runs → aggregation → figures)
-verify_package.py   numeric self-check over the packaged artifacts: 59 assertions (exit 0 = pass)
-verify_repo.py      earlier 19-assertion self-check against the original snapshot
+verify_repo.py      numeric self-check over the artifacts included in this repository (exit 0 = pass)
+verify_package.py   the 59-assertion check used for submission; it also inspects the data contracts and the
+                    submission directory, so it runs in the full submission package, not in this clone
 checksums.csv       SHA-256 fingerprints of every source data file, with origin URLs
 requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsystem)
 ```
@@ -30,7 +31,8 @@ requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsyst
 ```powershell
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
-python verify_package.py         # 59/59 PASS, no GPU needed
+python verify_repo.py            # in-repo self-check, no GPU needed
+# verify_package.py (59 assertions) runs in the full submission package, which also contains data_contracts/
 ```
 
 Full reproduction (data download → five levels → aggregation → figures) follows `RUNBOOK.md`; raw data are public (figshare / GEO / HuggingFace CC0 / NCBI) and every source file is fingerprinted in `checksums.csv`.
