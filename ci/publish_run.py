@@ -19,17 +19,22 @@ from pathlib import Path
 CI = Path(__file__).resolve().parent
 
 
-def load(name: str) -> dict | None:
-    p = CI / name
-    if not p.exists():
-        return None
+def load_json(path: Path) -> dict | None:
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:  # pragma: no cover - defensive
         return {"error": f"{type(exc).__name__}: {exc}"}
 
 
+def tail(path: Path, n: int = 3) -> list[str]:
+    if not path.exists():
+        return []
+    lines = [ln.rstrip() for ln in path.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
+    return lines[-n:]
+
+
 def main() -> int:
+    variants = {p.stem.replace("out_", ""): load_json(p) for p in sorted(CI.glob("out_*.json"))}
     rec = {
         "run": {
             "run_id": os.getenv("GITHUB_RUN_ID"),
@@ -43,15 +48,18 @@ def main() -> int:
             "machine": platform.machine(),
             "python": platform.python_version(),
         },
-        "pinned_kernel_1_thread": load("out_pinned.json"),
-        "default_dispatch": load("out_default.json"),
+        "pytest_tail": tail(CI / "pytest.txt"),
+        "verify_repo_tail": tail(CI / "verify.txt"),
+        "variants": variants,
     }
     out = CI / "last_ubuntu_run.json"
     out.write_text(json.dumps(rec, indent=2, sort_keys=True), encoding="utf-8")
-    for key in ("pinned_kernel_1_thread", "default_dispatch"):
-        node = rec[key] or {}
-        print(f"{key}: floor={node.get('floor_mean_hex')} "
+    for name, node in variants.items():
+        node = node or {}
+        print(f"{name:18s} floor={node.get('floor_mean_hex')} "
               f"split={node.get('split_pearson_hex')} cos={node.get('cos_sha256')}")
+    print(f"pytest: {rec['pytest_tail']}")
+    print(f"verify: {rec['verify_repo_tail']}")
     print(f"[OK] wrote {out}")
     return 0
 

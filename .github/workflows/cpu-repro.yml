@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # only to publish ci/last_ubuntu_run.json to the ci-fingerprints branch
+  contents: write   # only to publish ci/last_ubuntu_run.json to ci-fingerprints
 
 jobs:
   cpu-repro:
@@ -38,16 +38,21 @@ jobs:
           python -c "import numpy, scipy, pandas; print('numpy', numpy.__version__, '| scipy', scipy.__version__, '| pandas', pandas.__version__)"
           python -c "import numpy; numpy.show_config()"
 
-      - name: Unit tests 鈥?pfloors (19 tests)
-        run: python -m pytest pfloors/tests -q
+      - name: Unit tests - pfloors (19 tests)
+        run: |
+          set -o pipefail
+          python -m pytest pfloors/tests -q 2>&1 | tee ci/pytest.txt
 
-      - name: Repo self-check 鈥?verify_repo.py (12 assertions)
-        run: python verify_repo.py
+      - name: Repo self-check - verify_repo.py (12 assertions)
+        run: |
+          set -o pipefail
+          python verify_repo.py 2>&1 | tee ci/verify.txt
 
-      # Gated check: the same BLAS kernel (Haswell) as the recording machine and
-      # one thread, so the only variables left are OS, Python build and the NumPy
-      # / OpenBLAS build. Any bit difference fails the job.
-      - name: Numeric-kernel fingerprints (pinned kernel, 1 thread)
+      # Gated check.  OPENBLAS_CORETYPE=Haswell + one thread pins the BLAS kernel
+      # and the reduction order to the recording machine, so the only variables
+      # left are OS, Python build, NumPy build and OpenBLAS build.  Any bit
+      # difference in the three fingerprints fails the job.
+      - name: Fingerprints - gated (Haswell kernel, 1 thread)
         env:
           OPENBLAS_CORETYPE: Haswell
           OPENBLAS_NUM_THREADS: "1"
@@ -55,22 +60,30 @@ jobs:
           MKL_NUM_THREADS: "1"
         run: python ci/fingerprints.py --expect ci/expected_fingerprints.json --json ci/out_pinned.json
 
-      # Diagnostic only: default CPU dispatch and thread count on this runner.
-      # Records whether the CPU kernel / threading changes the last bits; does
-      # not gate the job.
-      - name: Diagnostic 鈥?default BLAS dispatch and threads
+      # Diagnostic only (does not gate): separates the two remaining variables.
+      #   out_default     - CPU dispatch + threads as the runner defaults to
+      #   out_default_1t  - default CPU dispatch, one thread  -> isolates kernel
+      #   out_haswell_mt  - Haswell kernel, default threads   -> isolates threads
+      - name: Diagnostic - BLAS kernel / thread matrix
         if: always()
         continue-on-error: true
         run: |
-          echo "diagnostic: varying CPU kernel and thread count"
-          python ci/fingerprints.py --expect ci/expected_fingerprints.json --json ci/out_default.json
+          echo "== default dispatch, default threads =="
+          python ci/fingerprints.py --json ci/out_default.json
+          echo "== default dispatch, 1 thread =="
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python ci/fingerprints.py --json ci/out_default_1t.json
+          echo "== Haswell kernel, default threads =="
+          OPENBLAS_CORETYPE=Haswell python ci/fingerprints.py --json ci/out_haswell_mt.json
 
       - name: Upload fingerprint records
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cpu-repro-fingerprints
-          path: ci/out_*.json
+          path: |
+            ci/out_*.json
+            ci/pytest.txt
+            ci/verify.txt
           if-no-files-found: warn
 
       # Publishes the numbers where they can be read without an authenticated
