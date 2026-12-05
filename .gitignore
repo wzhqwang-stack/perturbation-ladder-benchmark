@@ -10,3 +10,7 @@ venv/
 __pycache__/
 *.pyc
 .zwork/
+
+# CI-generated fingerprint records (published to the ci-fingerprints branch)
+ci/out_*.json
+ci/last_ubuntu_run.json

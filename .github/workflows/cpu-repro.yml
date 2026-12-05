@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # only to publish ci/last_ubuntu_run.json to the ci-fingerprints branch
 
 jobs:
   cpu-repro:
@@ -38,10 +38,10 @@ jobs:
           python -c "import numpy, scipy, pandas; print('numpy', numpy.__version__, '| scipy', scipy.__version__, '| pandas', pandas.__version__)"
           python -c "import numpy; numpy.show_config()"
 
-      - name: Unit tests — pfloors (19 tests)
+      - name: Unit tests 鈥?pfloors (19 tests)
         run: python -m pytest pfloors/tests -q
 
-      - name: Repo self-check — verify_repo.py (12 assertions)
+      - name: Repo self-check 鈥?verify_repo.py (12 assertions)
         run: python verify_repo.py
 
       # Gated check: the same BLAS kernel (Haswell) as the recording machine and
@@ -58,7 +58,7 @@ jobs:
       # Diagnostic only: default CPU dispatch and thread count on this runner.
       # Records whether the CPU kernel / threading changes the last bits; does
       # not gate the job.
-      - name: Diagnostic — default BLAS dispatch and threads
+      - name: Diagnostic 鈥?default BLAS dispatch and threads
         if: always()
         continue-on-error: true
         run: |
@@ -72,3 +72,18 @@ jobs:
           name: cpu-repro-fingerprints
           path: ci/out_*.json
           if-no-files-found: warn
+
+      # Publishes the numbers where they can be read without an authenticated
+      # token: a small JSON committed to the ci-fingerprints branch.  Pushing
+      # with GITHUB_TOKEN does not retrigger workflows, and the branch is not
+      # the default one, so this cannot loop.
+      - name: Publish measured fingerprints
+        if: always()
+        continue-on-error: true
+        run: |
+          python ci/publish_run.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ci/last_ubuntu_run.json
+          git commit -m "CI: record ubuntu fingerprint run [skip ci]"
+          git push --force origin HEAD:refs/heads/ci-fingerprints
