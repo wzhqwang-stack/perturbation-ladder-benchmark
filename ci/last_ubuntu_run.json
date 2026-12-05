@@ -1,0 +1,205 @@
+{
+  "pytest_tail": [
+    "...................                                                      [100%]",
+    "19 passed in 2.24s"
+  ],
+  "run": {
+    "recorded_utc": "2026-12-05T19:09:04+00:00",
+    "repository": "wzhqwang-stack/perturbation-ladder-benchmark",
+    "run_id": "47557837966",
+    "sha": "fe1dbe0f7671ec480566e3d34891bf14b2e6ecba",
+    "workflow": "cpu-repro"
+  },
+  "runner": {
+    "machine": "x86_64",
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16"
+  },
+  "variants": {
+    "default": {
+      "cos_len": 1092,
+      "cos_sha256": "b9c1e93b21a3c7a7f5b928f39597efc2b6c4b992a246d0a19de2b9ebd45928ec",
+      "cos_top1": 0.29847229107983186,
+      "cos_top1_hex": "0x1.31a2b863ccdf4p-2",
+      "env": {
+        "blas": "scipy-openblas 0.3.34.237.2 (OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)",
+        "machine": "x86_64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "fixture": {
+        "cos": {
+          "n_cond": 1092,
+          "n_gene": 5000
+        },
+        "floor": {
+          "de": 20,
+          "n_cond": 96,
+          "n_draws": 10,
+          "n_gene": 1024,
+          "seed": 149
+        },
+        "split": {
+          "de": 20,
+          "n_cells": 128,
+          "n_gene": 5000
+        }
+      },
+      "floor_mean": 0.6441342473548326,
+      "floor_mean_hex": "0x1.49cbf6cd3ec2ep-1",
+      "floor_sha256": "93d9c7d68b8e329095a74e25fdf1d4ffb881753e0e1f74780ea82ecae118ae02",
+      "split_pearson": 0.9930880602670296,
+      "split_pearson_hex": "0x1.fc7609c9ca396p-1"
+    },
+    "default_1t": {
+      "cos_len": 1092,
+      "cos_sha256": "e59b2f6a7530abdcabb587f36d0963eb61e4c12f9f50b6157f0ff4b08b9412cb",
+      "cos_top1": 0.29847229107983186,
+      "cos_top1_hex": "0x1.31a2b863ccdf4p-2",
+      "env": {
+        "blas": "scipy-openblas 0.3.34.237.2 (OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)",
+        "machine": "x86_64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "fixture": {
+        "cos": {
+          "n_cond": 1092,
+          "n_gene": 5000
+        },
+        "floor": {
+          "de": 20,
+          "n_cond": 96,
+          "n_draws": 10,
+          "n_gene": 1024,
+          "seed": 149
+        },
+        "split": {
+          "de": 20,
+          "n_cells": 128,
+          "n_gene": 5000
+        }
+      },
+      "floor_mean": 0.6441342473548326,
+      "floor_mean_hex": "0x1.49cbf6cd3ec2ep-1",
+      "floor_sha256": "93d9c7d68b8e329095a74e25fdf1d4ffb881753e0e1f74780ea82ecae118ae02",
+      "split_pearson": 0.9930880602670296,
+      "split_pearson_hex": "0x1.fc7609c9ca396p-1"
+    },
+    "gated": {
+      "cos_len": 1092,
+      "cos_sha256": "e59b2f6a7530abdcabb587f36d0963eb61e4c12f9f50b6157f0ff4b08b9412cb",
+      "cos_top1": 0.29847229107983186,
+      "cos_top1_hex": "0x1.31a2b863ccdf4p-2",
+      "env": {
+        "blas": "scipy-openblas 0.3.34.237.2 (OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)",
+        "machine": "x86_64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "fixture": {
+        "cos": {
+          "n_cond": 1092,
+          "n_gene": 5000
+        },
+        "floor": {
+          "de": 20,
+          "n_cond": 96,
+          "n_draws": 10,
+          "n_gene": 1024,
+          "seed": 149
+        },
+        "split": {
+          "de": 20,
+          "n_cells": 128,
+          "n_gene": 5000
+        }
+      },
+      "floor_mean": 0.6441342473548326,
+      "floor_mean_hex": "0x1.49cbf6cd3ec2ep-1",
+      "floor_sha256": "93d9c7d68b8e329095a74e25fdf1d4ffb881753e0e1f74780ea82ecae118ae02",
+      "split_pearson": 0.9930880602670296,
+      "split_pearson_hex": "0x1.fc7609c9ca396p-1"
+    },
+    "haswell_1t": {
+      "cos_len": 1092,
+      "cos_sha256": "e59b2f6a7530abdcabb587f36d0963eb61e4c12f9f50b6157f0ff4b08b9412cb",
+      "cos_top1": 0.29847229107983186,
+      "cos_top1_hex": "0x1.31a2b863ccdf4p-2",
+      "env": {
+        "blas": "scipy-openblas 0.3.34.237.2 (OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)",
+        "machine": "x86_64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "fixture": {
+        "cos": {
+          "n_cond": 1092,
+          "n_gene": 5000
+        },
+        "floor": {
+          "de": 20,
+          "n_cond": 96,
+          "n_draws": 10,
+          "n_gene": 1024,
+          "seed": 149
+        },
+        "split": {
+          "de": 20,
+          "n_cells": 128,
+          "n_gene": 5000
+        }
+      },
+      "floor_mean": 0.6441342473548326,
+      "floor_mean_hex": "0x1.49cbf6cd3ec2ep-1",
+      "floor_sha256": "93d9c7d68b8e329095a74e25fdf1d4ffb881753e0e1f74780ea82ecae118ae02",
+      "split_pearson": 0.9930880602670296,
+      "split_pearson_hex": "0x1.fc7609c9ca396p-1"
+    },
+    "haswell_mt": {
+      "cos_len": 1092,
+      "cos_sha256": "b9c1e93b21a3c7a7f5b928f39597efc2b6c4b992a246d0a19de2b9ebd45928ec",
+      "cos_top1": 0.29847229107983186,
+      "cos_top1_hex": "0x1.31a2b863ccdf4p-2",
+      "env": {
+        "blas": "scipy-openblas 0.3.34.237.2 (OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)",
+        "machine": "x86_64",
+        "numpy": "2.5.5",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16"
+      },
+      "fixture": {
+        "cos": {
+          "n_cond": 1092,
+          "n_gene": 5000
+        },
+        "floor": {
+          "de": 20,
+          "n_cond": 96,
+          "n_draws": 10,
+          "n_gene": 1024,
+          "seed": 149
+        },
+        "split": {
+          "de": 20,
+          "n_cells": 128,
+          "n_gene": 5000
+        }
+      },
+      "floor_mean": 0.6441342473548326,
+      "floor_mean_hex": "0x1.49cbf6cd3ec2ep-1",
+      "floor_sha256": "93d9c7d68b8e329095a74e25fdf1d4ffb881753e0e1f74780ea82ecae118ae02",
+      "split_pearson": 0.9930880602670296,
+      "split_pearson_hex": "0x1.fc7609c9ca396p-1"
+    }
+  },
+  "verify_repo_tail": [
+    "[PASS] BH correction: 12/18 significant (norman+K562)  (sig_BH rows 12)",
+    "============================================================",
+    "12/12 PASS"
+  ]
+}
