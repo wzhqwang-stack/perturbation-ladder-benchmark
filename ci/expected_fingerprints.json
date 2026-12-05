@@ -1,0 +1,36 @@
+{
+  "floor_mean": 0.6441342473548326,
+  "floor_mean_hex": "0x1.49cbf6cd3ec2ep-1",
+  "floor_sha256": "93d9c7d68b8e329095a74e25fdf1d4ffb881753e0e1f74780ea82ecae118ae02",
+  "split_pearson": 0.9930880602670296,
+  "split_pearson_hex": "0x1.fc7609c9ca396p-1",
+  "cos_top1": 0.29847229107983186,
+  "cos_top1_hex": "0x1.31a2b863ccdf4p-2",
+  "cos_sha256": "e59b2f6a7530abdcabb587f36d0963eb61e4c12f9f50b6157f0ff4b08b9412cb",
+  "cos_len": 1092,
+  "fixture": {
+    "floor": {
+      "n_cond": 96,
+      "n_gene": 1024,
+      "de": 20,
+      "seed": 149,
+      "n_draws": 10
+    },
+    "split": {
+      "n_cells": 128,
+      "n_gene": 5000,
+      "de": 20
+    },
+    "cos": {
+      "n_cond": 1092,
+      "n_gene": 5000
+    }
+  },
+  "env": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "blas": "scipy-openblas 0.3.34.106.0 (OpenBLAS 0.3.34.106.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24)"
+  }
+}
