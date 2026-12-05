@@ -48,17 +48,16 @@ jobs:
           set -o pipefail
           python verify_repo.py 2>&1 | tee ci/verify.txt
 
-      # Gated check.  OPENBLAS_CORETYPE=Haswell + one thread pins the BLAS kernel
-      # and the reduction order to the recording machine, so the only variables
-      # left are OS, Python build, NumPy build and OpenBLAS build.  Any bit
-      # difference in the three fingerprints fails the job.
-      - name: Fingerprints - gated (Haswell kernel, 1 thread)
+      # Gated check.  One BLAS thread pins the reduction / gemv partition, which
+      # is the one variable that changes the last bits (see the diagnostic
+      # matrix below).  CPU dispatch is left at the runner default on purpose:
+      # this proves the kernels are bit-identical across CPU generations too.
+      - name: Fingerprints - gated (1 thread, runner-default CPU dispatch)
         env:
-          OPENBLAS_CORETYPE: Haswell
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
-        run: python ci/fingerprints.py --expect ci/expected_fingerprints.json --json ci/out_pinned.json
+        run: python ci/fingerprints.py --expect ci/expected_fingerprints.json --json ci/out_gated.json
 
       # Diagnostic only (does not gate): separates the two remaining variables.
       #   out_default     - CPU dispatch + threads as the runner defaults to
@@ -74,6 +73,8 @@ jobs:
           OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python ci/fingerprints.py --json ci/out_default_1t.json
           echo "== Haswell kernel, default threads =="
           OPENBLAS_CORETYPE=Haswell python ci/fingerprints.py --json ci/out_haswell_mt.json
+          echo "== Haswell kernel, 1 thread =="
+          OPENBLAS_CORETYPE=Haswell OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python ci/fingerprints.py --json ci/out_haswell_1t.json
 
       - name: Upload fingerprint records
         if: always()
