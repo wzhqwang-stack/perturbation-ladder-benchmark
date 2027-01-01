@@ -1,11 +1,11 @@
-# Nicol 偏置的正面处理：偏置量级 · 噪声地板 · 超地板信号
+# Table S4. Explicit treatment of the Nicol bias: bias magnitude, noise floor, above-floor signal
 
-来源文献：Nicol PB, Shivakumar S, Irizarry RA. Spurious correlation inflates performance in single-cell perturbation prediction. bioRxiv 2026.05.07.723486（doi:10.64898/2026.05.07.723486）。
-方法：控制拆分（ctrl_A=真实 delta 中心，ctrl_B=预测 delta 中心；各 1,000 细胞，源 2,000 控制细胞等分）；地板=拆分口径下「控制组直通」的真实 delta 与控制噪声差之间的 delta-Pearson（无信息预测的期望水平）。
+Source: Nicol PB, Shivakumar S, Irizarry RA. Spurious correlation inflates performance in single-cell perturbation prediction. bioRxiv 2026.05.07.723486 (doi:10.64898/2026.05.07.723486).
+Method: control split (ctrl_A = center for true deltas, ctrl_B = center for predicted deltas; 1,000 cells each, split evenly from the source's 2,000 control cells); floor = the delta-Pearson, under the split protocol, between the true delta and the control-noise difference of "control passthrough" (the expected level of an uninformative prediction).
 
-## 1. 偏置量级（共享控制 − 控制拆分，逐条件配对）
+## 1. Bias magnitude (shared controls − control split, paired per condition)
 
-| 层 | 方向 | n | GEARS 中位偏置 [5%,95%] | random 中位偏置 [5%,95%] |
+| Level | Direction | n | GEARS median bias [5%,95%] | random median bias [5%,95%] |
 |---|---|---|---|---|
 | T1 | k562→rpe1 | 2016 | 0.0036 [-0.013,0.018] | 0.0013 [-0.018,0.028] |
 | T1 | rpe1→k562 | 2529 | 0.0004 [-0.015,0.014] | 0.0012 [-0.034,0.041] |
@@ -15,11 +15,11 @@
 | T3 | norman | 353 | 0.0007 [-0.028,0.042] | -0.0001 [-0.033,0.031] |
 | T3 | replogle_k562_essential | 816 | 0.0012 [-0.044,0.062] | 0.0001 [-0.034,0.033] |
 
-结论：在本基准（每层 2,000 控制细胞、每条件 ≤500 扰动细胞）下，控制复用偏置的中位量级为 0.0001–0.0036（90% 区间约 ±0.02–0.06），实际可忽略——与 Nicol 等报告的「控制细胞有限时偏置严重」一致，本数据不在其高危区间。
+Conclusion: under this benchmark (2,000 control cells per level, ≤500 perturbed cells per condition), the median magnitude of the control-reuse bias is 0.0001–0.0036 (90% intervals roughly ±0.02–0.06), practically negligible. This is consistent with the "bias becomes severe when control cells are limited" regime reported by Nicol et al.; this dataset does not fall in that high-risk interval.
 
-## 2. 噪声地板与超地板信号（拆分口径）
+## 2. Noise floor and above-floor signal (split protocol)
 
-| 层 | 方向 | 地板 mean±sd | GEARS split | 超地板 | 逐条件胜率 | random split | 超地板 | 逐条件胜率 |
+| Level | Direction | Floor mean±s.d. | GEARS split | Above floor | Per-condition win rate | random split | Above floor | Per-condition win rate |
 |---|---|---|---|---|---|---|---|---|
 | T1 | k562→rpe1 | 0.145±0.389 | 0.149 | 0.004 | 52% | 0.660 | 0.515 | 91% |
 | T1 | rpe1→k562 | 0.008±0.269 | 0.289 | 0.281 | 82% | 0.289 | 0.281 | 77% |
@@ -29,9 +29,9 @@
 | T3 | norman | -0.020±0.334 | 0.701 | 0.721 | 95% | 0.301 | 0.321 | 74% |
 | T3 | replogle_k562_essential | -0.003±0.280 | 0.591 | 0.594 | 92% | 0.222 | 0.225 | 71% |
 
-## 3. 判读
+## 3. Interpretation
 
-1. **T1 K→R：GEARS 的 delta 信号与噪声地板不可区分**（0.149 vs 地板 0.145，超地板 +0.004，逐条件胜率 52%）——跨系前向方向上 GEARS 无任何可迁移的方向信息；random（0.660，超地板 +0.515，胜率 91%）的强表现是真实的借用效应。
-2. **T1 R→K / T2 双向：两法皆超地板**（GEARS +0.22~+0.32，random +0.28~+0.67）——借用效应强于模型迁移，但 GEARS 亦非零信号（胜率 77–89%），负结果是「不够强」而非「完全没有」。
-3. **T3：GEARS 超地板 +0.59~+0.73、胜率 92–95%**——分布内条件特异信号真实且稳健（adamson 的 random 亦高，与该面板条件同质性一致，见正文 2.2）。
-4. 地板本身分层差异大（−0.07~+0.145）：T1 K→R 的 RPE1 控制结构贡献了高地板——报告「超地板量」比报告原始delta-Pearson 更严格，本文采用后者为主口径。
+1. **T1 K→R: the delta signal of GEARS is indistinguishable from the noise floor** (0.149 vs floor 0.145, +0.004 above floor, per-condition win rate 52%); in the cross-line forward direction GEARS carries no transferable directional information at all, and the strong performance of random (0.660, +0.515 above floor, win rate 91%) is a genuine borrowing effect.
+2. **T1 R→K / both T2 directions: both methods exceed the floor** (GEARS +0.22 to +0.32, random +0.28 to +0.67); borrowing effects outweigh model transfer, but GEARS is not at zero signal either (win rate 77–89%), and the negative result is "not strong enough" rather than "completely absent".
+3. **T3: GEARS exceeds the floor by +0.59 to +0.73, with win rates of 92–95%**; the in-distribution condition-specific signal is real and robust (random is also high on adamson, consistent with the condition homogeneity of that panel; see Section 2.2 of the main text).
+4. The floor itself varies strongly across levels (−0.07 to +0.145): the RPE1 control structure contributes the high floor of T1 K→R; reporting the "above-floor margin" is more stringent than reporting the raw delta-Pearson, and this paper adopts the latter as the primary protocol.

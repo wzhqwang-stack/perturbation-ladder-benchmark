@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "engine": "STATE (arc-state 0.11.1, `state tx`)",
+  "dataset": "replogle_rpe1_essential",
+  "split": "T3-simulation s149",
+  "generated_at": "2026-12-05T20:30:00+08:00",
+  "checkpoint_used": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_rpe1_t3s149\\checkpoints\\final.ckpt",
+  "checkpoint_step": 2000,
+  "train_steps_run": 2000,
+  "headline": {
+    "r2_deg": 0.4254,
+    "r2_deg_sd_across_conditions": 0.8281,
+    "pearson_deg": 0.8061,
+    "jaccard_top20": 0.2544,
+    "cosine_mean_profile": 0.9822,
+    "r2_deg_ctrlmimic": -0.1305,
+    "n_conditions": 384,
+    "gears_same_seed_r2_deg": 0.4964,
+    "delta_vs_gears": -0.071,
+    "n_conditions_gears_better": 243,
+    "n_conditions_state_better": 141,
+    "median_per_condition_delta": -0.0392,
+    "pearson_of_per_condition_r2": 0.9567
+  },
+  "step_history": [
+    {
+      "step": 1400,
+      "note": "host watchdog stopped the first attempt at log step 1499; last checkpoint written was 1400",
+      "r2_deg": 0.3634,
+      "pearson_deg": 0.7868,
+      "jaccard_top20": 0.2319,
+      "delta_vs_gears": -0.1305
+    },
+    {
+      "step": 2000,
+      "note": "resumed to the full budget after the torch weights_only resume defect was fixed",
+      "r2_deg": 0.4254,
+      "pearson_deg": 0.8061,
+      "jaccard_top20": 0.2544,
+      "delta_vs_gears": -0.071
+    }
+  ],
+  "protocol": "论文口径：逐条件真值均值 vs 预测均值；top-20 DE 由 |均值差| 选取(control 子样本 n=2000, condition 细胞 n<=500, rng seed 149)；R² 为对真值均值中心化的 r2_deg；Jaccard@20 在 delta 空间；与 code/scripts/run_gears.py T3 段完全同一实现(metrics.py)",
+  "n_cells_predicted": 50982,
+  "n_genes": 5000,
+  "resource_note": "resumed on the same GPU that an unrelated CellGemma job was using (about 10.7 GB of 16.3 GB); training peaked near 13.4 GB and did not OOM",
+  "artifacts": {
+    "per_condition": "state_rpe1_per_condition_step2000.csv",
+    "vs_gears": "state_vs_gears_rpe1_per_condition_step2000.csv",
+    "metrics": "state_rpe1_t3s149_metrics_step2000.json"
+  },
+  "unverified": [
+    "single training seed (149); no s150/s151 for this dataset"
+  ]
+}

@@ -1,10 +1,10 @@
-# 附录：delta 中心化 R²（审查行动 #2）
+# Table S3a. Appendix: delta-centered R² (review action #2)
 
-- 生成：2026-11-03T17:18:22；口径：pred delta vs true delta（同 top-20 DE 基因集，附录内统一协议重算，与正文 r2_deg 数值不可直接混排）。
-- 控制拆分列（*_split）：预测 delta 用控制子集 B、真实 delta 用子集 A 取中心，消除复用同一控制群体的统计偏置（Nicol, Shivakumar & Irizarry, bioRxiv 2026.05.07.723486）。
-- 检验逻辑（主口径 delta-Pearson，偏移/尺度不变）：若 random 在 delta 空间塌缩而 GEARS 保留 → 绝对 R² 的 random 高企确系天花板效应且模型有条件特异信号；若两者皆塌 → 天花板解释主导。delta-R²（无截距）受均值偏移支配，仅作参考。
+- Generated: 2026-11-03T17:18:22; protocol: pred delta vs true delta (same top-20 DE gene set, recomputed under one unified protocol within this appendix; not directly intermixable with the main-text r2_deg values).
+- Control-split columns (*_split): predicted deltas are centered on control subset B and true deltas on subset A, removing the statistical bias of reusing the same control population (Nicol, Shivakumar & Irizarry, bioRxiv 2026.05.07.723486).
+- Test logic (primary-protocol delta-Pearson, shift/scale-invariant): if random collapses in delta space while GEARS is retained → the elevated random value under absolute R² is indeed a ceiling effect and the model carries condition-specific signal; if both collapse → the ceiling explanation dominates. delta-R² (no intercept) is dominated by mean shifts and serves as a reference only.
 
-## 汇总（跨 seed/条件均值）
+## Summary (mean across seeds/conditions)
 
 | level   | direction               |   GEARS_dp |   GEARS_dp_std |   random_dp |   random_dp_std |   GEARS_r2 |   GEARS_dp_split |   random_dp_split |   mean_dp_split |    n |
 |:--------|:------------------------|-----------:|---------------:|------------:|----------------:|-----------:|-----------------:|------------------:|----------------:|-----:|
@@ -16,7 +16,7 @@
 | T3      | norman                  |     0.7032 |         0.3181 |      0.3013 |          0.4546 |     0.3389 |           0.7012 |            0.301  |         -0.0202 |  353 |
 | T3      | replogle_k562_essential |     0.596  |         0.3352 |      0.2221 |          0.3886 |    -0.0858 |           0.5907 |            0.2218 |         -0.0032 |  816 |
 
-## 明细
+## Detail
 
 | level   | dataset                                         | direction               |   seed | condition       |   n_de |   delta_pearson_GEARS |   delta_r2_GEARS |   delta_r2_mean |   delta_r2_random |   delta_pearson_random |   delta_pearson_GEARS_split |   delta_pearson_mean_split |   delta_pearson_random_split |
 |:--------|:------------------------------------------------|:------------------------|-------:|:----------------|-------:|----------------------:|-----------------:|----------------:|------------------:|-----------------------:|----------------------------:|---------------------------:|-----------------------------:|

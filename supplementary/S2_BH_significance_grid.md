@@ -1,8 +1,8 @@
-# T3 网格汇总（stage02，自动生成）
+# Table S2. T3 grid summary (stage02, auto-generated)
 
-生成时间：2026-11-02 23:28
+Generated: 2026-11-02 23:28
 
-## 全格矩阵（R²）
+## Full-grid matrix (R²)
 
 |                                                 |    149 |    150 |    151 |
 |:------------------------------------------------|-------:|-------:|-------:|
@@ -22,7 +22,7 @@
 | ('replogle_k562_essential', 'random')           | 0.4891 | 0.496  | 0.5468 |
 | ('replogle_k562_essential', 'scgen')            | 0.3622 | 0.3038 | 0.3261 |
 
-## 全格矩阵（Pearson）
+## Full-grid matrix (Pearson)
 
 |                                                 |    149 |    150 |    151 |
 |:------------------------------------------------|-------:|-------:|-------:|
@@ -42,7 +42,7 @@
 | ('replogle_k562_essential', 'random')           | 0.8419 | 0.839  | 0.8587 |
 | ('replogle_k562_essential', 'scgen')            | 0.8118 | 0.8133 | 0.8305 |
 
-## GEARS vs linear 配对 Wilcoxon（逐条件差值；p_BH=全表 BH 校正）
+## GEARS vs linear paired Wilcoxon (per-condition differences; p_BH = BH correction across the full table)
 
 | dataset                 |   seed | metric      |   n |   median_diff |   win_rate |      p |   p_BH | sig_BH<0.05   |
 |:------------------------|-------:|:------------|----:|--------------:|-----------:|-------:|-------:|:--------------|

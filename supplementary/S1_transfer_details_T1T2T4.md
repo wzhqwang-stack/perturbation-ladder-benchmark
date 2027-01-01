@@ -1,16 +1,16 @@
-# 转移层结果汇总（T1 跨细胞系 / T2 跨研究 / T4 跨体系 CKI）
+# Table S1. Transfer-layer result summary (T1 cross-cell-line / T2 cross-study / T4 cross-system CKI)
 
-- 生成时间：2026-11-02T22:16:23
-- 口径：每条件先算再平均（mean-of-conds），再跨 seed 平均±std；n=每 seed 条件数（跨 seed 均值，四舍五入）。
-- 正典 run：同 (模型,层级,方向,seed) 取 metrics 最新；转移层 run 按 meta.level 与 T3 网格隔离。
-- T1 协议：源系全条件训练 → 目标系 ctrl 施加源机制；上下文细胞型=源系（无目标上下文，诚实标注）。
-- T2 协议：零公共条件全未见扰动跨研究转移（norman∩adamson 扰动基因宇宙=∅）；scGen/CPA 机制性 N/A。
-- T4 协议：跨体系 sc→bulk 演示；GEARS/scGen/CPA 机制性 N/A；签名检索见 run 目录 t4_signature_retrieval.csv。
-- random=目标真值置换基线；mean=目标 ctrl 直通；linear_transfer=源系全局平均 delta 线性迁移。
+- Generated: 2026-11-02T22:16:23
+- Protocol: metrics are computed per condition and then averaged (mean-of-conds), then averaged across seeds (mean±s.d.); n = the number of conditions per seed (mean across seeds, rounded).
+- Canonical runs: for a given (model, level, direction, seed), the latest metrics is used; transfer-layer runs are separated from the T3 grid by meta.level.
+- T1 protocol: train on all source-line conditions → apply source mechanisms to target-line ctrl; the context cell type = source line (no target context, explicitly labeled).
+- T2 protocol: zero-shared-condition cross-study transfer with all perturbations unseen (norman∩adamson perturbation gene universe = ∅); scGen/CPA mechanically N/A.
+- T4 protocol: cross-system sc→bulk demonstration; GEARS/scGen/CPA mechanically N/A; signature retrieval in run directory t4_signature_retrieval.csv.
+- random = permutation baseline on target ground truth; mean = target ctrl passthrough; linear_transfer = linear transfer of the source-line global mean delta.
 
 ## T1
 
-| 方向 | 方法 | R²_deg (mean±std) | pearson_deg | Jaccard@20 | MSE_deg | seeds | n |
+| Direction | Method | R²_deg (mean±s.d.) | pearson_deg | Jaccard@20 | MSE_deg | seeds | n |
 |---|---|---|---|---|---|---|---|
 | replogle_k562_essential → replogle_rpe1_essential | cpa | 0.0333±0.279 | 0.5927±0.113 | 0.0306±0.006 | 0.7616±0.179 | 3 | 848 |
 | replogle_k562_essential → replogle_rpe1_essential | gears | -0.1816±0.033 | 0.6027±0.011 | 0.0242±0.001 | 0.9192±0.024 | 3 | 672 |
@@ -27,7 +27,7 @@
 
 ## T2
 
-| 方向 | 方法 | R²_deg (mean±std) | pearson_deg | Jaccard@20 | MSE_deg | seeds | n |
+| Direction | Method | R²_deg (mean±s.d.) | pearson_deg | Jaccard@20 | MSE_deg | seeds | n |
 |---|---|---|---|---|---|---|---|
 | adamson → norman | gears | -0.2379±0.095 | 0.6772±0.004 | 0.0823±0.006 | 0.9002±0.066 | 3 | 276 |
 | adamson → norman | linear_transfer | 0.4040±0.011 | 0.7947±0.003 | 0.0747±0.001 | 0.5117±0.003 | 3 | 283 |
@@ -40,29 +40,32 @@
 
 ## T4
 
-| 方向 | 方法 | R²_deg (mean±std) | pearson_deg | Jaccard@20 | MSE_deg | seeds | n |
+Three seeds (149/150/151), mean±s.d.; source `results_runs/s29_t4_seeds_20261201-065202/t4_seeds_metrics.csv` (backfilled 2026-12-22; the original table was seed-149 single-seed, predating the s29 three-seed run). mean_passthrough is invariant across seeds (s.d. = 0).
+
+| Direction | Method | R²_deg (mean±s.d.) | pearson_deg | Jaccard@20 | MSE_deg | seeds | n |
 |---|---|---|---|---|---|---|---|
-| K562-CRISPR → GSE124715 | linear_transfer | -0.3230 | 0.4721 | 0.0162 | 0.7371 | 1 | 8 |
-| K562-CRISPR → GSE124715 | mean_passthrough | -0.4090 | 0.4571 | 0.0000 | 0.7932 | 1 | 8 |
-| K562-CRISPR → GSE125933 | linear_transfer | -0.2001 | 0.5376 | 0.0043 | 0.6131 | 1 | 6 |
-| K562-CRISPR → GSE125933 | mean_passthrough | -0.2430 | 0.5311 | 0.0000 | 0.6417 | 1 | 6 |
+| K562-CRISPR → GSE124715 | linear_transfer | -0.3236±0.0007 | 0.4730±0.0011 | 0.0141±0.0038 | 0.7368±0.0004 | 3 | 8 |
+| K562-CRISPR → GSE124715 | mean_passthrough | -0.4090±0.0000 | 0.4571±0.0000 | 0.0000 | 0.7932±0.0000 | 3 | 8 |
+| K562-CRISPR → GSE125933 | linear_transfer | -0.2057±0.0055 | 0.5377±0.0014 | 0.0043±0.0000 | 0.6152±0.0023 | 3 | 6 |
+| K562-CRISPR → GSE125933 | mean_passthrough | -0.2430±0.0000 | 0.5311±0.0000 | 0.0000 | 0.6417±0.0000 | 3 | 6 |
 
-## T3-dose（Tahoe-CRC 剂量维度，seed 149）
+Original seed-149 single-seed values (archived for comparison): 124715 linear -0.3230 / mean -0.4090; 125933 linear -0.2001 / mean -0.2430.
 
-单种子演示（非三 seed 统计），因该层是契约级可行性验证而非引擎对比。基线条件集 1,082 是 CPA 条件集 1,135 的**严格子集**（交集 1,082、CPA 独有 53、基线独有 0），故同时列 full 与 matched-subset 两行；正文 §3.5 引用的是 matched-subset 值（like-for-like）。
+## T3-dose (Tahoe-CRC dose dimension, seed 149)
 
-| 协议 | 方法 | R²_deg | Jaccard@20 | n | 说明 |
+Single-seed demonstration (not three-seed statistics), because this level is a contract-level feasibility check rather than an engine comparison. The baseline condition set of 1,082 is a **strict subset** of the CPA condition set of 1,135 (intersection 1,082; CPA-only 53; baseline-only 0), so both the full and the matched-subset rows are listed; the main text (§3.5) cites the matched-subset values (like-for-like).
+
+| Protocol | Method | R²_deg | Jaccard@20 | n | Note |
 |---|---|---|---|---|---|
-| 外推 | CPA（log 空间流） | −4.285 | 0.076 | 1,135 | full set |
-| 外推 | CPA（log 空间流） | **−4.225** | 0.075 | 1,082 | **matched subset** |
-| 内插 | CPA（log 空间流） | −4.301 | 0.086 | 395 | — |
-| 外推 | CPA（raw counts） | −0.277 | 0.350 | 1,135 | full set |
-| 外推 | CPA（raw counts） | **−0.276** | 0.351 | 1,082 | **matched subset** |
-| 外推 | linear_transfer | 0.838 | 0.075 | 1,082 | — |
-| 外推 | mean_passthrough | 0.809 | 0.000 | 1,082 | — |
-| 外推 | random（permutation） | 0.754 | 0.039 | 1,082 | — |
+| Extrapolation | CPA (log-space stream) | −4.285 | 0.076 | 1,135 | full set |
+| Extrapolation | CPA (log-space stream) | **−4.225** | 0.075 | 1,082 | **matched subset** |
+| Interpolation | CPA (log-space stream) | −4.301 | 0.086 | 395 | – |
+| Extrapolation | CPA (raw counts) | −0.277 | 0.350 | 1,135 | full set |
+| Extrapolation | CPA (raw counts) | **−0.276** | 0.351 | 1,082 | **matched subset** |
+| Extrapolation | linear_transfer | 0.838 | 0.075 | 1,082 | – |
+| Extrapolation | mean_passthrough | 0.809 | 0.000 | 1,082 | – |
+| Extrapolation | random (permutation) | 0.754 | 0.039 | 1,082 | – |
 
-来源：
-esults_runs/cpa_tahoe_crc_T3-dose_s149_cpu20261031-162126-1ef8/metrics.json、cpa_tahoe_crc_T3-dose-interp_s149_cpu20261031-163250-a962/metrics.json、cpa_tahoe_crc_T3-dose-counts_s149_cpu20261031-182225-1404/metrics.json、aselines_tahoe_crc_T3-dose_s149_cpu20261031-130917-571c/metrics.json；matched-subset 值由各 run 的 per_condition_*.csv 按交集条件重算（逐条件均值）。
+Source: results_runs/cpa_tahoe_crc_T3-dose_s149_cpu20261031-162126-1ef8/metrics.json, cpa_tahoe_crc_T3-dose-interp_s149_cpu20261031-163250-a962/metrics.json, cpa_tahoe_crc_T3-dose-counts_s149_cpu20261031-182225-1404/metrics.json, baselines_tahoe_crc_T3-dose_s149_cpu20261031-130917-571c/metrics.json; matched-subset values recomputed from each run's per_condition_*.csv over the intersection conditions (per-condition means).
 
-插补与外推同时失败，排除「CPA 不会外推」这一解释，指向 setup–data-form 交互；raw-count 流把方向信息恢复（Jaccard 0.350）但量级仍不可用。
+Interpolation and extrapolation fail simultaneously, ruling out the explanation that CPA cannot extrapolate and pointing to a setup–data-form interaction; the raw-count stream recovers directional information (Jaccard 0.350) but the magnitudes remain unusable.

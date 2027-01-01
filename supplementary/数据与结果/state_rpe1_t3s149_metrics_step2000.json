@@ -1,0 +1,62 @@
+{
+  "engine": "STATE (arc-state 0.11.1, `state tx`)",
+  "dataset": "replogle_rpe1_essential",
+  "split": "T3-simulation s149",
+  "protocol": "论文口径：逐条件真值均值 vs 预测均值；top-20 DE 由 |均值差| 选取(control 子样本 n=2000, condition 细胞 n<=500, rng seed 149)；R² 为对真值均值中心化的 r2_deg；Jaccard@20 在 delta 空间；与 code/scripts/run_gears.py T3 段完全同一实现(metrics.py)",
+  "n_cells_predicted": 50982,
+  "n_genes": 5000,
+  "run_dir": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_rpe1_t3s149",
+  "checkpoint": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_rpe1_t3s149\\checkpoints\\final.ckpt",
+  "summary": {
+    "pearson_deg": {
+      "mean": 0.8060953813376376,
+      "std": 0.17952050909352987
+    },
+    "r2_deg": {
+      "mean": 0.42544897298625495,
+      "std": 0.8280690378800248
+    },
+    "mse_deg": {
+      "mean": 0.4057623439649943,
+      "std": 0.45865637439703505
+    },
+    "jaccard_top20": {
+      "mean": 0.25438997688044473,
+      "std": 0.17381189463445035
+    },
+    "cosine_mean_profile": {
+      "mean": 0.982155222290506,
+      "std": 0.013707034530047181
+    },
+    "r2_deg_ctrlmimic": {
+      "mean": -0.13048427336477178,
+      "std": 1.0660770040804806
+    },
+    "pearson_deg_ctrlmimic": {
+      "mean": 0.6555518864991136,
+      "std": 0.2486167807097631
+    },
+    "n_conditions": 384
+  },
+  "vs_gears_cap500": {
+    "gears_source": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\gears_rpe1_per_condition_cap500.csv",
+    "n_matched_conditions": 384,
+    "state_r2_deg_mean": 0.42544897298625495,
+    "gears_r2_deg_mean": 0.4964191572983703,
+    "delta_r2_state_minus_gears": -0.07097018431211526,
+    "pearson_of_per_condition_r2": 0.9567176962540456,
+    "state_pearson_mean": 0.8060953813376376,
+    "gears_pearson_mean": 0.8456377258017612,
+    "state_jaccard_mean": 0.25438997688044473,
+    "gears_jaccard_mean": 0.2461894741013307,
+    "n_state_worse": 243,
+    "n_state_better": 141,
+    "median_delta": -0.03918892698773857
+  },
+  "gears_reference": {
+    "this_split_s149_committed": 0.4956,
+    "three_seed_mean": 0.53,
+    "three_seed_sd": 0.044,
+    "source": "results_runs/gears_replogle_rpe1_essential_T3-simulation_s149_r20261031-202846-9d6f/metrics.json"
+  }
+}

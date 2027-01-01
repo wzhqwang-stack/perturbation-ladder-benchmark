@@ -1,0 +1,25 @@
+{
+  "dataset": "replogle_k562_essential",
+  "split": "T3-simulation s149 (fixed)",
+  "train_seeds": [
+    149,
+    150,
+    151
+  ],
+  "per_seed_r2_deg": [
+    0.5844,
+    0.5573,
+    0.5722
+  ],
+  "mean_r2_deg": 0.5713,
+  "sd_ddof1": 0.0135,
+  "range": 0.027,
+  "pearson_mean": 0.8649,
+  "jaccard_mean": 0.0657,
+  "ctrl_mimic_floor": 0.4733,
+  "gears_same_split_s149": 0.659,
+  "gears_three_seed_mean_across_splits": 0.6829,
+  "gears_three_seed_sd_across_splits": 0.0274,
+  "delta_vs_gears_same_split": -0.0877,
+  "note": "three seeds on the fixed s149 split; sd is training variance only"
+}

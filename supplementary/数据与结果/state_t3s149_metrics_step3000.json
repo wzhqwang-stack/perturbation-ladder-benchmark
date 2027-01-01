@@ -1,0 +1,71 @@
+{
+  "engine": "STATE (arc-state 0.11.1, `state tx`)",
+  "dataset": "norman",
+  "split": "T3-simulation s149",
+  "protocol": "论文口径：逐条件真值均值 vs 预测均值；top-20 DE 由 |均值差| 选取(control 子样本 n=2000, condition 细胞 n<=500, rng seed 149)；R² 为对真值均值中心化的 r2_deg；Jaccard@20 在 delta 空间；与 code/scripts/run_gears.py T3 段完全同一实现(metrics.py)",
+  "n_cells_predicted": 41167,
+  "n_genes": 5045,
+  "summary": {
+    "pearson_deg": {
+      "mean": 0.784195521460086,
+      "std": 0.25537872190343985
+    },
+    "r2_deg": {
+      "mean": 0.21073749855848564,
+      "std": 1.2359255269739975
+    },
+    "mse_deg": {
+      "mean": 0.47671385172922354,
+      "std": 0.4991848895881708
+    },
+    "jaccard_top20": {
+      "mean": 0.21766360374899207,
+      "std": 0.11023339247093367
+    },
+    "cosine_mean_profile": {
+      "mean": 0.9842777668402113,
+      "std": 0.01681261124815622
+    },
+    "r2_deg_ctrlmimic": {
+      "mean": 0.16559081498609016,
+      "std": 0.9965634740032964
+    },
+    "pearson_deg_ctrlmimic": {
+      "mean": 0.7430821883938733,
+      "std": 0.22762141043390594
+    },
+    "n_conditions": 116
+  },
+  "vs_gears": {
+    "run": "gears_norman_T3-simulation_s149_r20261030-232742-82a2",
+    "n_matched_conditions": 116,
+    "state_r2_deg_mean": 0.21073749855848564,
+    "gears_r2_deg_mean": 0.5910994094940122,
+    "delta_r2_state_minus_gears": -0.38036191093552635,
+    "pearson_of_per_condition_r2": 0.8872069603130844,
+    "state_pearson_mean": 0.784195521460086,
+    "gears_pearson_mean": 0.8530409669064657,
+    "state_jaccard_mean": 0.21766360374899207,
+    "gears_jaccard_mean": 0.22006505191859624
+  },
+  "gears_reference": {
+    "this_split_s149": 0.5932,
+    "three_seed_mean": 0.667,
+    "three_seed_sd": 0.091,
+    "source": "results_runs/gears_norman_T3-simulation_s149_r20261030-232742-82a2"
+  },
+  "training_config": {
+    "cell_set_len": 256,
+    "batch_size": 4,
+    "cells_per_step": 1024,
+    "lr": 0.0001,
+    "max_steps": 3000,
+    "train_cells": 48289,
+    "val_cells": 16455,
+    "test_cells": 41167,
+    "output_space": "all",
+    "embed_key": null,
+    "gene_space": "contract log1p (5045 genes, 与 GEARS 同空间)",
+    "final_val_loss": 0.543
+  }
+}

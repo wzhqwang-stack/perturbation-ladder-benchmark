@@ -1,0 +1,277 @@
+{
+  "task": "同 checkpoint 重复推理+评测的方差分解（σ_eval）",
+  "protocol": {
+    "repeats": {
+      "v20000": 5,
+      "v8000": 3
+    },
+    "what_is_fixed": "同一 ckpt 文件、同一测试细胞集合（split T3-simulation s149）、同一评测脚本、同一 basal 配对种子（dm.random_seed=42，脚本默认）",
+    "what_varies": "进程级全局 np.random 状态：PerturbationBatchSampler 用 np.random.shuffle 打乱句子/批次顺序，s33 未 seed 全局 numpy，故每个进程的细胞→句子→控制细胞对应关系不同",
+    "eval_determinism": "s34 的 rng 固定为 149；同一 npz 复评两次结果逐位相同",
+    "eval_protocol": "ctrl 子样本 n=2000、逐条件 n<=500、top-20 DE（|均值差|）、中心化 R²"
+  },
+  "per_ckpt": {
+    "v20000": {
+      "n": 5,
+      "r2_each": [
+        0.0809,
+        0.084,
+        0.0681,
+        0.0725,
+        0.1048
+      ],
+      "mean": 0.0821,
+      "sd": 0.01422,
+      "min": 0.0681,
+      "max": 0.1048,
+      "range": 0.0367,
+      "pearson_each": [
+        0.7599,
+        0.7612,
+        0.7567,
+        0.7578,
+        0.7627
+      ],
+      "jaccard_each": [
+        0.138,
+        0.1419,
+        0.1407,
+        0.1354,
+        0.1372
+      ],
+      "pearson_sd": 0.00242,
+      "jaccard_sd": 0.00261,
+      "pair_seeds": [
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "pred_sha_unique": 5,
+      "pred_sha": [
+        "73e1f956ffd40901",
+        "769e52a23e527ab3",
+        "b441c1d994158f28",
+        "3b2447ecfa6411c5",
+        "6e7b721cafc699ec"
+      ],
+      "n_cells": [
+        41167
+      ],
+      "n_conditions": [
+        116
+      ]
+    },
+    "v8000": {
+      "n": 3,
+      "r2_each": [
+        0.3072,
+        0.3053,
+        0.3068
+      ],
+      "mean": 0.3065,
+      "sd": 0.00101,
+      "min": 0.3053,
+      "max": 0.3072,
+      "range": 0.0019,
+      "pearson_each": [
+        0.7903,
+        0.7879,
+        0.7883
+      ],
+      "jaccard_each": [
+        0.1492,
+        0.1467,
+        0.1469
+      ],
+      "pearson_sd": 0.00129,
+      "jaccard_sd": 0.00141,
+      "pair_seeds": [
+        42,
+        42,
+        42
+      ],
+      "pred_sha_unique": 3,
+      "pred_sha": [
+        "3d9350687a862728",
+        "f93f9204da1a43c5",
+        "0d913cd651fcee22"
+      ],
+      "n_cells": [
+        41167
+      ],
+      "n_conditions": [
+        116
+      ]
+    }
+  },
+  "sigma_eval": {
+    "pooled_sd": 0.01163,
+    "max_of_ckpt_sd": 0.01422,
+    "df_total": 6,
+    "ci95_pooled": [
+      0.00749,
+      0.0256
+    ],
+    "note": "n=3..5 的 sd 自身不确定度大（相对 SE≈1/sqrt(2(n-1))），故并列逐 ckpt sd；σ 随曲线位置强烈变化（见 sigma_heteroscedasticity）"
+  },
+  "drop_4k_to_20k": {
+    "delta_r2": -0.1547,
+    "paired_se": 0.0301,
+    "t_paired": -5.14,
+    "times_sigma_eval_pooled": 13.3,
+    "times_sigma_eval_by_ckpt": {
+      "v20000": 10.9,
+      "v8000": 153.2
+    },
+    "ratio_ci95_pooled": [
+      6.0,
+      20.7
+    ],
+    "source": "state_norman_budget_paired.json: 4000->20000",
+    "recomputed_with_20k_replicate_mean": 0.13,
+    "recomputed_delta_20k_minus_4k": -0.13,
+    "recomputed_over_sigma_pooled": 11.2
+  },
+  "csv_point_z": {
+    "20000": {
+      "csv_r2": 0.0574,
+      "replicate_mean": 0.0821,
+      "z_csv_vs_replicates": -1.74
+    },
+    "8000": {
+      "csv_r2": 0.305,
+      "replicate_mean": 0.3065,
+      "z_csv_vs_replicates": -1.49
+    }
+  },
+  "adjacent_delta_over_sigma": [
+    {
+      "from": 2000,
+      "to": 3000,
+      "delta": -0.07,
+      "abs_over_sigma": 6.0
+    },
+    {
+      "from": 3000,
+      "to": 4000,
+      "delta": 0.0014,
+      "abs_over_sigma": 0.1
+    },
+    {
+      "from": 4000,
+      "to": 6000,
+      "delta": -0.0418,
+      "abs_over_sigma": 3.6
+    },
+    {
+      "from": 6000,
+      "to": 8000,
+      "delta": 0.1347,
+      "abs_over_sigma": 11.6
+    },
+    {
+      "from": 8000,
+      "to": 10000,
+      "delta": -0.1058,
+      "abs_over_sigma": 9.1
+    },
+    {
+      "from": 10000,
+      "to": 12000,
+      "delta": 0.0732,
+      "abs_over_sigma": 6.3
+    },
+    {
+      "from": 12000,
+      "to": 14000,
+      "delta": -0.0011,
+      "abs_over_sigma": 0.1
+    },
+    {
+      "from": 14000,
+      "to": 16000,
+      "delta": -0.0182,
+      "abs_over_sigma": 1.6
+    },
+    {
+      "from": 16000,
+      "to": 18000,
+      "delta": -0.0532,
+      "abs_over_sigma": 4.6
+    },
+    {
+      "from": 18000,
+      "to": 20000,
+      "delta": -0.1425,
+      "abs_over_sigma": 12.3
+    }
+  ],
+  "adjacent_delta_over_sigma_note": "σ 只在 step8000/step20000 实测；把同一 σ 套到其余相邻对是近似，只用于判断拐点真假",
+  "curve_anchor": {
+    "2000": {
+      "r2_deg": 0.2807,
+      "val_loss": 0.5513
+    },
+    "3000": {
+      "r2_deg": 0.2107,
+      "val_loss": 0.543
+    },
+    "4000": {
+      "r2_deg": 0.2121,
+      "val_loss": 0.5980831384658813
+    },
+    "6000": {
+      "r2_deg": 0.1703,
+      "val_loss": 0.5523658394813538
+    },
+    "8000": {
+      "r2_deg": 0.305,
+      "val_loss": 0.5448616743087769
+    },
+    "10000": {
+      "r2_deg": 0.1991,
+      "val_loss": 0.550823986530304
+    },
+    "12000": {
+      "r2_deg": 0.2724,
+      "val_loss": 0.819514811038971
+    },
+    "14000": {
+      "r2_deg": 0.2713,
+      "val_loss": 0.5537551045417786
+    },
+    "16000": {
+      "r2_deg": 0.2532,
+      "val_loss": 0.5860413312911987
+    },
+    "18000": {
+      "r2_deg": 0.1999,
+      "val_loss": 0.5682873129844666
+    },
+    "20000": {
+      "r2_deg": 0.0574,
+      "val_loss": 0.8260560035705566
+    }
+  },
+  "repro_check": {
+    "csv_r2_20000": 0.0574,
+    "first_replicate_r2": 0.0809,
+    "eval_of_old_npz_again": 0.0574,
+    "per_condition_mean_absdiff_orig_vs_r1": 0.0084,
+    "per_condition_mean_absdiff_r1_vs_r2": 0.0082,
+    "loader_order_digest_run1": "6b42c2b4c380",
+    "loader_order_digest_run2": "018e1577e458",
+    "loader_first_cond_run1": "FOXF1+FOXL2",
+    "loader_first_cond_run2": "PTPN12+PTPN9"
+  },
+  "sigma_heteroscedasticity": {
+    "sd_at_8000": 0.00101,
+    "sd_at_20000": 0.01422,
+    "ratio_20k_over_8k": 14.1,
+    "cv_at_8000": 0.003,
+    "cv_at_20000": 0.173,
+    "note": "峰值附近几乎可复现，末点跌到信号≈0 后重复性差一个量级"
+  }
+}

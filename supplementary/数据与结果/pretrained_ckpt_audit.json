@@ -1,0 +1,21 @@
+{
+  "question": "is the State shortfall on norman a compute artefact or an architectural one?",
+  "approach": "run Arc's released pretrained ST checkpoints on our norman T3-s149 split",
+  "outcome": "the released weights cannot answer it",
+  "why": {
+    "checkpoints_are_per_dataset_finetunes": "the six HF repos are 36 canonical models organised by dataset x input representation x fewshot/zeroshot; not a general-purpose base model",
+    "closed_vocabulary": "ST-HVG-Replogle has a 2,024-gene perturbation vocabulary and a 2,000-HVG output space, so gene perturbations outside that list have no representable embedding",
+    "no_norman": "norman appears in none of the training sets (171-row benchmark table contains only Parse/Replogle/Tahoe)",
+    "residual_overlap": "Replogle training cells include K562 (norman is K562) and Replogle is CRISPRi knockdown while norman is CRISPRa activation, so the direction of effect can be opposite"
+  },
+  "only_executable_subset": {
+    "genes": 410,
+    "conditions": 9,
+    "arc_pretrained_r2_deg": 0.1717,
+    "our_2k_pilot_r2_deg": 0.874,
+    "gears_r2_deg": 0.956,
+    "ctrl_mimic_r2_deg": 0.784,
+    "reading": "on this tiny mismatched subset the released model falls below the control baseline, so the number cannot be read as a full-budget score; it does not support the compute explanation but it is not a substitute for a proper test"
+  },
+  "conclusion": "we did not find a way to settle the compute question with public weights; the honest position is the one already in the manuscript - the pilot bounds neither the architecture nor the ladder"
+}

@@ -1,0 +1,38 @@
+{
+  "purpose": "separate evaluation noise from budget effects on the norman budget curve",
+  "step20000": {
+    "replicates": 5,
+    "r2_deg": [
+      0.0809,
+      0.084,
+      0.0681,
+      0.0725,
+      0.1048
+    ],
+    "mean": 0.0821,
+    "sd": 0.0142,
+    "range": 0.0367
+  },
+  "step8000": {
+    "replicates": 3,
+    "r2_deg": [
+      0.3072,
+      0.3053,
+      0.3068
+    ],
+    "mean": 0.3065,
+    "sd": 0.001,
+    "range": 0.0019
+  },
+  "pooled_sigma_eval": {
+    "value": 0.0116,
+    "df": 6,
+    "ci95": [
+      0.0075,
+      0.0256
+    ]
+  },
+  "finding_1": "evaluation noise is checkpoint-dependent, not constant: 0.0010 at the peak and 0.0142 at the collapsed end (14x), so single-draw values near the end carry about +/-0.03 of uncertainty",
+  "finding_2": "the earlier single draw of 0.0574 for step 20000 cannot be reproduced: five fresh inferences give 0.0821 +/- 0.0142, so the endpoint should be quoted as that mean",
+  "finding_3": "the 4k->20k paired drop of -0.1547 is 13.3x the pooled sigma_eval (10.9x using the local sigma at 20k), so the verdict does not depend on evaluation noise"
+}

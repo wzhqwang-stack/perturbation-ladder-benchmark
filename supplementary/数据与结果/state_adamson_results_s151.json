@@ -1,0 +1,113 @@
+{
+  "engine": "STATE (arc-state 0.11.1, `state tx`)",
+  "dataset": "adamson",
+  "split": "T3-simulation s149",
+  "train_seed": 151,
+  "split_seed": 149,
+  "protocol": "论文口径：逐条件真值均值 vs 预测均值；top-20 DE 由 |均值差| 选取(control 子样本 n=2000, 条件细胞 n<=500, rng seed 149)；R² 为对真值均值中心化的 r2_deg；Jaccard@20 在 delta 空间；与 code/scripts/run_gears.py T3 段同一实现(metrics.py)",
+  "n_cells_predicted": 37066,
+  "n_genes": 5060,
+  "run_dir": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_adamson_t3s151",
+  "checkpoint": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_adamson_t3s151\\checkpoints\\final.ckpt",
+  "ckpt_global_step": 2000,
+  "actual_steps": 2000,
+  "pred_file": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_adamson_t3s151_pred.npz",
+  "summary_cap500": {
+    "pearson_deg": {
+      "mean": 0.9072895387378972,
+      "std": 0.10275018847760109
+    },
+    "r2_deg": {
+      "mean": 0.7033085981936068,
+      "std": 0.3739528108389207
+    },
+    "mse_deg": {
+      "mean": 0.244252038591975,
+      "std": 0.34662952002935254
+    },
+    "jaccard_top20": {
+      "mean": 0.26092505323064713,
+      "std": 0.10897427276501483
+    },
+    "cosine_mean_profile": {
+      "mean": 0.9905908192907061,
+      "std": 0.007928208687149782
+    },
+    "r2_deg_ctrlmimic": {
+      "mean": 0.3142820119519457,
+      "std": 0.6209002136642073
+    },
+    "pearson_deg_ctrlmimic": {
+      "mean": 0.8072124567979755,
+      "std": 0.11507403355338254
+    },
+    "n_conditions": 21
+  },
+  "summary_capall": {
+    "pearson_deg": {
+      "mean": 0.9083618102127966,
+      "std": 0.10323305071688688
+    },
+    "r2_deg": {
+      "mean": 0.7094467075622563,
+      "std": 0.3671589019604431
+    },
+    "mse_deg": {
+      "mean": 0.242071721206932,
+      "std": 0.34442884955102765
+    },
+    "jaccard_top20": {
+      "mean": 0.26860210524267447,
+      "std": 0.11005820794901437
+    },
+    "cosine_mean_profile": {
+      "mean": 0.9906506169409979,
+      "std": 0.007936215869480918
+    },
+    "r2_deg_ctrlmimic": {
+      "mean": 0.3216852284925781,
+      "std": 0.619639258376499
+    },
+    "pearson_deg_ctrlmimic": {
+      "mean": 0.8111399720119514,
+      "std": 0.11617440503041031
+    },
+    "n_conditions": 21
+  },
+  "vs_gears_committed": {
+    "gears_source": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\per_condition_gears.csv",
+    "n_matched_conditions": 21,
+    "state_r2_deg_mean": 0.7033085981936068,
+    "gears_r2_deg_mean": 0.6914832579334644,
+    "delta_r2_state_minus_gears": 0.01182534026014237,
+    "median_delta": -0.012190958235384297,
+    "state_pearson_mean": 0.9072895387378972,
+    "gears_pearson_mean": 0.9059896775044637,
+    "state_jaccard_mean": 0.26092505323064713,
+    "gears_jaccard_mean": 0.3485774492330173,
+    "n_state_better": 8,
+    "n_state_worse": 13,
+    "r2_of_per_condition": 0.9346503390961698
+  },
+  "vs_gears_recomputed": {
+    "gears_preds": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\preds.pkl",
+    "cap500": {
+      "n_conditions": 21,
+      "gears_r2_deg_mean": 0.6873676300339882,
+      "state_r2_deg_mean_samecells": 0.7033085981936068,
+      "delta_state_minus_gears": 0.0159409681596187,
+      "n_state_better": 9,
+      "n_state_worse": 12
+    }
+  },
+  "gears_reference": {
+    "this_split_s149_committed": 0.6914832579334644,
+    "three_seed": [
+      0.6915,
+      0.7606,
+      0.7025
+    ],
+    "source": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\metrics.json",
+    "note": "GEARS 的三个值分别对应 split s149/s150/s151；STATE 这三个 seed 共用 s149 划分"
+  }
+}

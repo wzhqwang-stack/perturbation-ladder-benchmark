@@ -1,0 +1,113 @@
+{
+  "n": 272,
+  "state_r2_negative": 24,
+  "gears_r2_negative": 19,
+  "state_above_floor": 232,
+  "gears_above_floor": 240,
+  "median_n_cells": 116.0,
+  "corr_ncells_vs_diff": -0.0611721220855127,
+  "by_n": {
+    ">=0": {
+      "n": 272,
+      "state": 0.5844,
+      "gears": 0.659,
+      "delta": -0.0746,
+      "state_win": 97
+    },
+    ">=50": {
+      "n": 250,
+      "state": 0.6002,
+      "gears": 0.6709,
+      "delta": -0.0707,
+      "state_win": 96
+    },
+    ">=100": {
+      "n": 171,
+      "state": 0.6164,
+      "gears": 0.6869,
+      "delta": -0.0706,
+      "state_win": 67
+    },
+    ">=150": {
+      "n": 92,
+      "state": 0.5706,
+      "gears": 0.6574,
+      "delta": -0.0869,
+      "state_win": 33
+    }
+  },
+  "worst5": [
+    {
+      "condition": "EIF2B3+ctrl",
+      "n_true_cells_used": 96,
+      "r2_deg_s": -1.0671,
+      "r2_deg_g": 0.2866,
+      "diff": -1.3538
+    },
+    {
+      "condition": "DDX41+ctrl",
+      "n_true_cells_used": 259,
+      "r2_deg_s": -0.3219,
+      "r2_deg_g": 0.5958,
+      "diff": -0.9177
+    },
+    {
+      "condition": "EIF2B2+ctrl",
+      "n_true_cells_used": 307,
+      "r2_deg_s": -0.3598,
+      "r2_deg_g": 0.513,
+      "diff": -0.8728
+    },
+    {
+      "condition": "IARS+ctrl",
+      "n_true_cells_used": 45,
+      "r2_deg_s": -0.4354,
+      "r2_deg_g": 0.4361,
+      "diff": -0.8715
+    },
+    {
+      "condition": "INTS5+ctrl",
+      "n_true_cells_used": 62,
+      "r2_deg_s": -0.8594,
+      "r2_deg_g": -0.0723,
+      "diff": -0.7871
+    }
+  ],
+  "best5": [
+    {
+      "condition": "TARS+ctrl",
+      "n_true_cells_used": 124,
+      "r2_deg_s": -0.5946,
+      "r2_deg_g": -1.0115,
+      "diff": 0.4169
+    },
+    {
+      "condition": "OXA1L+ctrl",
+      "n_true_cells_used": 305,
+      "r2_deg_s": 0.1981,
+      "r2_deg_g": -0.1401,
+      "diff": 0.3382
+    },
+    {
+      "condition": "BAP1+ctrl",
+      "n_true_cells_used": 190,
+      "r2_deg_s": 0.4115,
+      "r2_deg_g": 0.1531,
+      "diff": 0.2584
+    },
+    {
+      "condition": "RBBP4+ctrl",
+      "n_true_cells_used": 69,
+      "r2_deg_s": 0.6696,
+      "r2_deg_g": 0.432,
+      "diff": 0.2376
+    },
+    {
+      "condition": "MTPAP+ctrl",
+      "n_true_cells_used": 86,
+      "r2_deg_s": -0.2416,
+      "r2_deg_g": -0.4598,
+      "diff": 0.2182
+    }
+  ]
+}

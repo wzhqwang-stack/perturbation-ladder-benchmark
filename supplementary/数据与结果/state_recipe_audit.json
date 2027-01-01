@@ -1,0 +1,19 @@
+{
+  "claim_removed": [
+    "the published recipe uses roughly 3.3 B samples",
+    "at roughly 1,600x less compute"
+  ],
+  "reason": "no primary source: the State preprint (bioRxiv 10.1101/2025.06.26.661135v2, 186,266 characters) contains no '3.3 B'; the only matched '3.3' is section number 4.3.3",
+  "what_the_paper_actually_says": {
+    "abstract": "trained using gene expression data from over 100 million perturbed cells",
+    "introduction": "167 million cells of observational data (embedding model) and over 100 million cells of perturbation data (transition model)",
+    "methods_SE_4.6.4": "167 million human cells across Arc scBaseCount, CZ CELLxGENE and Tahoe-100M, 4 epochs, 4 nodes x 8 H100, effective batch 3,072",
+    "methods_ST_4.6.2": "no step count, no epoch count, no total sample count reported"
+  },
+  "replacement_claim": {
+    "our_budget": "2.05 M cell-visits (2,000 steps x batch 4 x cell_set_len 256)",
+    "ratio_lower_bound": "about 1/49 of the 100 M perturbed cells",
+    "exact_ratio": "not computable, because ST's epoch count is undisclosed"
+  },
+  "how_to_recheck": "fetch https://www.biorxiv.org/content/10.1101/2025.06.26.661135v2.full and search '3.3' / 'billion'"
+}

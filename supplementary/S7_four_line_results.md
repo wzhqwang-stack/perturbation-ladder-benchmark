@@ -1,6 +1,6 @@
 # Table S7. Four-line leave-one-line-out results (638 shared conditions per fold)
 
-Companion to Section 3.8; design, sampling and protocol alignment in Table S6. All values are reproducible from the frozen delta cache (`s25_gate_loo4.py`, 60/60 checks, maximum deviation 0.0000); the earlier duplicate archive `loo4_results.json` differs from both by ≤ 0.007 in 9 of 60 cells (Table S6.5).
+Companion to Section 3.8; design, sampling and protocol alignment in Table S6. All values are reproducible from the frozen delta cache (`s25_gate_loo4.py`, 60/60 checks, maximum deviation 0.0000); the earlier duplicate archive `loo4_results.json` differs from both in 9 of 60 cells beyond the 0.002 tolerance (max ≤ 0.007; Table S6.5).
 
 ## S7A. R² on top-20 DE genes, full 6,546-gene panel
 

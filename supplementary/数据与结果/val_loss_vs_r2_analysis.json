@@ -1,0 +1,385 @@
+{
+  "input": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\norman_budget_curve.csv",
+  "n_points": 11,
+  "points": [
+    {
+      "step": 2000,
+      "r2_deg": 0.2807,
+      "pearson_deg": 0.7792,
+      "jaccard_top20": 0.1468,
+      "val_loss": 0.5513,
+      "source": "historical:state_t3s149_metrics_step2000.json"
+    },
+    {
+      "step": 3000,
+      "r2_deg": 0.2107,
+      "pearson_deg": 0.7842,
+      "jaccard_top20": 0.2177,
+      "val_loss": 0.543,
+      "source": "historical:state_t3s149_metrics_step3000.json"
+    },
+    {
+      "step": 4000,
+      "r2_deg": 0.2121,
+      "pearson_deg": 0.7749,
+      "jaccard_top20": 0.1722,
+      "val_loss": 0.5980831384658813,
+      "source": "measured"
+    },
+    {
+      "step": 6000,
+      "r2_deg": 0.1703,
+      "pearson_deg": 0.7545,
+      "jaccard_top20": 0.0869,
+      "val_loss": 0.5523658394813538,
+      "source": "measured"
+    },
+    {
+      "step": 8000,
+      "r2_deg": 0.305,
+      "pearson_deg": 0.7892,
+      "jaccard_top20": 0.1483,
+      "val_loss": 0.5448616743087769,
+      "source": "measured"
+    },
+    {
+      "step": 10000,
+      "r2_deg": 0.1991,
+      "pearson_deg": 0.774,
+      "jaccard_top20": 0.131,
+      "val_loss": 0.550823986530304,
+      "source": "measured"
+    },
+    {
+      "step": 12000,
+      "r2_deg": 0.2724,
+      "pearson_deg": 0.7871,
+      "jaccard_top20": 0.1306,
+      "val_loss": 0.819514811038971,
+      "source": "measured"
+    },
+    {
+      "step": 14000,
+      "r2_deg": 0.2713,
+      "pearson_deg": 0.7811,
+      "jaccard_top20": 0.1032,
+      "val_loss": 0.5537551045417786,
+      "source": "measured"
+    },
+    {
+      "step": 16000,
+      "r2_deg": 0.2532,
+      "pearson_deg": 0.7878,
+      "jaccard_top20": 0.1918,
+      "val_loss": 0.5860413312911987,
+      "source": "measured"
+    },
+    {
+      "step": 18000,
+      "r2_deg": 0.1999,
+      "pearson_deg": 0.7723,
+      "jaccard_top20": 0.1262,
+      "val_loss": 0.5682873129844666,
+      "source": "measured"
+    },
+    {
+      "step": 20000,
+      "r2_deg": 0.0574,
+      "pearson_deg": 0.7532,
+      "jaccard_top20": 0.1408,
+      "val_loss": 0.8260560035705566,
+      "source": "measured"
+    }
+  ],
+  "corr_val_loss_vs_r2": {
+    "all_11": {
+      "pearson_r": -0.4236,
+      "pearson_p": 0.1942,
+      "spearman_rho": -0.2091,
+      "spearman_p": 0.5372,
+      "n": 11
+    },
+    "measured_9": {
+      "pearson_r": -0.4111,
+      "pearson_p": 0.2717,
+      "spearman_rho": -0.2,
+      "spearman_p": 0.6059,
+      "n": 9
+    },
+    "exclude_step20000": {
+      "pearson_r": 0.2359,
+      "pearson_p": 0.5118,
+      "spearman_rho": 0.0545,
+      "spearman_p": 0.881,
+      "n": 10
+    }
+  },
+  "corr_val_loss_vs_step": {
+    "all_11": {
+      "pearson_r": 0.4864,
+      "pearson_p": 0.1292,
+      "spearman_rho": 0.6,
+      "spearman_p": 0.051,
+      "n": 11
+    },
+    "measured_9": {
+      "pearson_r": 0.4145,
+      "pearson_p": 0.2673,
+      "spearman_rho": 0.4333,
+      "spearman_p": 0.244,
+      "n": 9
+    }
+  },
+  "corr_r2_vs_step": {
+    "all_11": {
+      "pearson_r": -0.3794,
+      "pearson_p": 0.2498,
+      "spearman_rho": -0.3273,
+      "spearman_p": 0.3259,
+      "n": 11
+    },
+    "measured_9": {
+      "pearson_r": -0.3481,
+      "pearson_p": 0.3586,
+      "spearman_rho": -0.2,
+      "spearman_p": 0.6059,
+      "n": 9
+    }
+  },
+  "u_shape_quadratic": {
+    "all_11": {
+      "form": "val_loss = a + b*(step/1000) + c*(step/1000)^2",
+      "coef_a": 0.5682,
+      "coef_b": -0.004,
+      "coef_c": 0.00058,
+      "se_c": 0.00107,
+      "t_c": 0.537,
+      "p_c": 0.6056,
+      "r2_fit": 0.2632,
+      "vertex_step": 3454.0,
+      "convex": true,
+      "dof": 8
+    },
+    "measured_9": {
+      "form": "val_loss = a + b*(step/1000) + c*(step/1000)^2",
+      "coef_a": 0.629,
+      "coef_b": -0.0141,
+      "coef_c": 0.00095,
+      "se_c": 0.00168,
+      "t_c": 0.565,
+      "p_c": 0.5925,
+      "r2_fit": 0.2137,
+      "vertex_step": 7409.0,
+      "convex": true,
+      "dof": 6
+    }
+  },
+  "flat_zone": {
+    "steps": [
+      2000,
+      3000,
+      4000,
+      6000,
+      8000,
+      10000
+    ],
+    "val_loss_min": 0.543,
+    "val_loss_max": 0.5981,
+    "val_loss_spread": 0.0551,
+    "r2_spread": 0.1347,
+    "note": "2k-10k 的 val_loss 挤在 spread 内，但同区间 R²(DE) 摆幅是它的数十倍 -> argmin val_loss 在这段里基本等于掷骰子"
+  },
+  "per_point_diagnostics": [
+    {
+      "step": 2000,
+      "val_loss": 0.5513,
+      "r2_deg": 0.2807,
+      "vl_z": -0.5335,
+      "r2_z": 0.8668,
+      "vl_rank_pct": 0.3636,
+      "r2_rank_pct": 0.9091,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": false,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 3000,
+      "val_loss": 0.543,
+      "r2_deg": 0.2107,
+      "vl_z": -0.6108,
+      "r2_z": -0.1513,
+      "vl_rank_pct": 0.0909,
+      "r2_rank_pct": 0.4545,
+      "decoupled_lowloss_lowr2": true,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": true,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 4000,
+      "val_loss": 0.5981,
+      "r2_deg": 0.2121,
+      "vl_z": -0.0976,
+      "r2_z": -0.1309,
+      "vl_rank_pct": 0.8182,
+      "r2_rank_pct": 0.5455,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": true,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 6000,
+      "val_loss": 0.5524,
+      "r2_deg": 0.1703,
+      "vl_z": -0.5236,
+      "r2_z": -0.7388,
+      "vl_rank_pct": 0.4545,
+      "r2_rank_pct": 0.1818,
+      "decoupled_lowloss_lowr2": true,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": true,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 8000,
+      "val_loss": 0.5449,
+      "r2_deg": 0.305,
+      "vl_z": -0.5935,
+      "r2_z": 1.2202,
+      "vl_rank_pct": 0.1818,
+      "r2_rank_pct": 1.0,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": false,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 10000,
+      "val_loss": 0.5508,
+      "r2_deg": 0.1991,
+      "vl_z": -0.5379,
+      "r2_z": -0.32,
+      "vl_rank_pct": 0.2727,
+      "r2_rank_pct": 0.2727,
+      "decoupled_lowloss_lowr2": true,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": true,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 12000,
+      "val_loss": 0.8195,
+      "r2_deg": 0.2724,
+      "vl_z": 1.9657,
+      "r2_z": 0.7461,
+      "vl_rank_pct": 0.9091,
+      "r2_rank_pct": 0.8182,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": true,
+      "decoupled_z_low": false,
+      "decoupled_z_high": true
+    },
+    {
+      "step": 14000,
+      "val_loss": 0.5538,
+      "r2_deg": 0.2713,
+      "vl_z": -0.5106,
+      "r2_z": 0.7301,
+      "vl_rank_pct": 0.5455,
+      "r2_rank_pct": 0.7273,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": false,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 16000,
+      "val_loss": 0.586,
+      "r2_deg": 0.2532,
+      "vl_z": -0.2098,
+      "r2_z": 0.4669,
+      "vl_rank_pct": 0.7273,
+      "r2_rank_pct": 0.6364,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": true,
+      "decoupled_z_low": false,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 18000,
+      "val_loss": 0.5683,
+      "r2_deg": 0.1999,
+      "vl_z": -0.3752,
+      "r2_z": -0.3083,
+      "vl_rank_pct": 0.6364,
+      "r2_rank_pct": 0.3636,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": true,
+      "decoupled_z_high": false
+    },
+    {
+      "step": 20000,
+      "val_loss": 0.8261,
+      "r2_deg": 0.0574,
+      "vl_z": 2.0267,
+      "r2_z": -2.3809,
+      "vl_rank_pct": 1.0,
+      "r2_rank_pct": 0.0909,
+      "decoupled_lowloss_lowr2": false,
+      "decoupled_highloss_highr2": false,
+      "decoupled_z_low": false,
+      "decoupled_z_high": false
+    }
+  ],
+  "decoupled_lowloss_lowr2_steps": [
+    3000,
+    6000,
+    10000
+  ],
+  "decoupled_highloss_highr2_steps": [
+    12000,
+    16000
+  ],
+  "decoupled_z_low_steps": [
+    3000,
+    4000,
+    6000,
+    10000,
+    18000
+  ],
+  "decoupled_z_high_steps": [
+    12000
+  ],
+  "model_selection": {
+    "by_val_loss": {
+      "step": 3000,
+      "val_loss": 0.543,
+      "r2_deg_at_that_step": 0.2107,
+      "measured_only_step": 8000,
+      "measured_only_val_loss": 0.5449,
+      "run_selector_rule": "argmin val_loss over the 11 curve points"
+    },
+    "by_r2_deg": {
+      "step": 8000,
+      "r2_deg": 0.305,
+      "val_loss_at_that_step": 0.5449,
+      "run_selector_rule": "argmax R2(DE) over the 11 curve points"
+    },
+    "agreement": false,
+    "cost_of_val_loss_selection_r2": 0.0943
+  },
+  "tail_checks": {
+    "val_loss_8000": 0.5449,
+    "val_loss_20000": 0.8261,
+    "val_loss_20000_minus_8000": 0.2812,
+    "argmin_step_after_8000": 8000,
+    "n_points_val_loss_above_0_6": 2,
+    "steps_val_loss_above_0_6": [
+      12000,
+      20000
+    ]
+  }
+}

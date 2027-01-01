@@ -1,0 +1,47 @@
+{
+ "grid": "9 steps (4k..20k, every 2k) x 3 training seeds = 27 points",
+ "per_seed_20k": {
+  "42": 0.0574,
+  "150": 0.3219,
+  "151": 0.2116
+ },
+ "per_seed_20k_fixed_protocol": {
+  "42": 0.0977
+ },
+ "seed_mean_20k": {
+  "mean": 0.197,
+  "sd": 0.1329
+ },
+ "seed_mean_peak": {
+  "step": 14000,
+  "mean": 0.2679
+ },
+ "slopes_per_1k": {
+  "42": {
+   "slope": -0.00468,
+   "t": -0.98,
+   "p": 0.359
+  },
+  "150": {
+   "slope": 0.00691,
+   "t": 2.05,
+   "p": 0.08
+  },
+  "151": {
+   "slope": 0.00854,
+   "t": 1.64,
+   "p": 0.145
+  }
+ },
+ "best_in_grid": 0.3219,
+ "gears_same_split": 0.5911,
+ "best_minus_gears": -0.269,
+ "cosine_20k": 0.2374,
+ "cosine_verdict": "lr_does_not_explain_collapse",
+ "reading": "no seed improves significantly with budget; the best of 27 points is 0.322 (seed 150 @ 20k) versus GEARS 0.591; the seed-42 collapse at 20k is not reproduced at the other two seeds and cosine annealing does not restore it, so it is treated as a run-level instability rather than evidence that more budget hurts",
+ "caveats": [
+  "seed 42's 4k-18k points are archived values taken before the inference seed was fixed; they differ from the 150/151 points by 0.02-0.04 in the cross-sampling sense",
+  "30k+ budgets, warmup and other learning rates untested"
+ ],
+ "correction_2026_12_22": "best_in_grid corrected from 0.3169 (8k) to 0.3219 (seed150@20k); all 27 points share np-seed=149 protocol"
+}

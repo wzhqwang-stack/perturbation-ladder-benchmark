@@ -1,7 +1,7 @@
-# Baseline-disciplined stress-testing of perturbation-response engines
+# Benchmarking single-cell perturbation-response prediction against permutation baselines across four levels of generalization
 
 Code, run-level evidence and verification for the manuscript
-*"Baseline-disciplined stress-testing of perturbation-response engines: a four-level generalization ladder from combinatorial CRISPR screens to a cross-system drug anchor"*.
+*"Benchmarking single-cell perturbation-response prediction against permutation baselines across four levels of generalization"*.
 
 The ladder changes one factor at a time — combinatorial hold-out within a study (T3), cross-cell-line transfer (T1), cross-study transfer (T2), a dose dimension, and cross-system/cross-modality transfer anchored on a real drug formulation (T4, Compound Kushen Injection) — and arms every level with permutation, control-passthrough and linear baselines, three seeds, and delta-centred diagnostics.
 
@@ -11,16 +11,16 @@ The ladder changes one factor at a time — combinatorial hold-out within a stud
 scripts/            full pipeline (contracts, splits, level runs, aggregation, figures, T4 retrieval)
 pfloors/            standalone diagnostic instruments (permutation floor, control-split delta-Pearson,
                     vocabulary audit) with 19 unit tests and a CLI; NumPy/SciPy only
-supplementary/      Tables S1-S13 as Markdown, plus the four_line/ JSON artifacts
+supplementary/      Tables S1-S14 as Markdown, plus the four_line/ JSON artifacts
 manuscript/         manuscript and cover letter (Markdown + docx)
 scripts/patches/    upstream compatibility patches (GEARS x scipy)
 results/runs/       per-run evidence: metrics.json + per-condition CSVs for all runs (models/predictions excluded; regenerable per RUNBOOK)
 results/            aggregated artifacts referenced by the manuscript (delta-Pearson appendix, retrieval null)
 docs/               grid summary (BH-corrected significance table)
-figures/            P1–P6 (PNG 350 dpi + PDF vector)
+figures/            P1–P7 (PNG 350 dpi + PDF vector)
 RUNBOOK.md          one-page reproduction guide (data download → runs → aggregation → figures)
 verify_repo.py      numeric self-check over the artifacts included in this repository (12 checks, exit 0 = pass)
-verify_package.py   the 59-assertion check used for submission; it also inspects the data contracts and the
+verify_package.py   the 71-assertion check used for submission; it also inspects the data contracts and the
                     submission directory, so it runs in the full submission package, not in this clone
 checksums.csv       SHA-256 fingerprints of every source data file, with origin URLs
 requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsystem)
@@ -32,7 +32,7 @@ requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsyst
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
 python verify_repo.py            # 12/12 PASS in this clone, no GPU needed
-# verify_package.py (59 assertions) runs in the full submission package, which also contains data_contracts/
+# verify_package.py (71 assertions) runs in the full submission package, which also contains data_contracts/
 ```
 
 Full reproduction (data download → five levels → aggregation → figures) follows `RUNBOOK.md`; raw data are public (figshare / GEO / HuggingFace CC0 / NCBI) and every source file is fingerprinted in `checksums.csv`.
@@ -69,7 +69,7 @@ This snapshot adds the revisions made during the submission-preparation review:
 - **`pfloors/`**: the three diagnostic instruments released as a dependency-light module with unit tests.
 - **New run records**: `results/runs/s28_*` (signed-cosine re-ranking of the T4 retrieval), `s29_*` (T4 three-seed
   replication), `s32_*` (TTK sampling/panel sensitivity), `s33_*` (panel x seed interaction).
-- **verify_package.py** complements the 12-check verify_repo.py: 59 assertions over run artifacts,
+- **verify_package.py** complements the 12-check verify_repo.py: 71 assertions over run artifacts,
   supplementary tables, figures and the data fingerprint list.
 
 Headline corrections relative to the November snapshot: reference style and table numbering were fixed, four

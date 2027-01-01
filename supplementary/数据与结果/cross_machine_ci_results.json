@@ -1,0 +1,32 @@
+{
+  "platform": "GitHub-hosted ubuntu-latest (Linux 7.0.0-1020-azure, glibc 2.43, Python 3.12.16, numpy 2.5.5, scipy-openblas 0.3.34.237.2, SkylakeX dispatch)",
+  "local": "Windows 11, Python 3.12.10, numpy 2.5.4, OpenBLAS 0.3.34.106.0, Haswell",
+  "run_url": "https://github.com/wzhqwang-stack/perturbation-ladder-benchmark/actions/runs/47557837966",
+  "commit": "fe1dbe0",
+  "job_status": "success",
+  "job_seconds": 35,
+  "fingerprints_at_one_thread": {
+    "permutation_floor_mean": {
+      "local": "0.6441342473548326",
+      "ubuntu": "0.6441342473548326",
+      "diff_bits": 0
+    },
+    "split_delta_pearson": {
+      "local": "0.9930880602670296",
+      "ubuntu": "0.9930880602670296",
+      "diff_bits": 0
+    },
+    "cosine_1092_sha256": {
+      "local": "e59b2f6a7530abdcabb587f36d0963eb61e4c12f9f50b6157f0ff4b08b9412cb",
+      "ubuntu": "e59b2f6a7530abdcabb587f36d0963eb61e4c12f9f50b6157f0ff4b08b9412cb",
+      "diff_bits": 0
+    }
+  },
+  "unit_tests_on_ubuntu": "19 passed in 2.24s (pytest pfloors/tests)",
+  "finding": "thread count is the only variable that flips bits (parallel gemv splits rows, changing summation order); CPU kernel dispatch Haswell versus SkylakeX/AVX-512 changes nothing in this workload",
+  "not_covered": [
+    "GPU training",
+    "any GPU-side inference",
+    "the 7.28 GB data contracts (not in the repo)"
+  ]
+}

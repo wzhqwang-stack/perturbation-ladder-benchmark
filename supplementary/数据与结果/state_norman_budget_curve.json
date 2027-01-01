@@ -1,0 +1,124 @@
+{
+  "dataset": "norman",
+  "split": "T3-simulation s149",
+  "train_seed": 42,
+  "start_step": 3000,
+  "end_step": 20000,
+  "new_steps": 17000,
+  "wall_clock_s": 30255.8,
+  "wall_clock_h": 8.41,
+  "s_per_step": 1.78,
+  "points": [
+    {
+      "step": 2000,
+      "r2_deg": 0.2807,
+      "pearson_deg": 0.7792,
+      "jaccard_top20": 0.1468,
+      "source": "final.ckpt"
+    },
+    {
+      "step": 3000,
+      "r2_deg": 0.2107,
+      "pearson_deg": 0.7842,
+      "jaccard_top20": 0.2177,
+      "source": "last.ckpt@3000"
+    },
+    {
+      "step": 4000,
+      "r2_deg": 0.2121,
+      "pearson_deg": 0.7749,
+      "jaccard_top20": 0.1722,
+      "source": "step4000.ckpt"
+    },
+    {
+      "step": 6000,
+      "r2_deg": 0.1703,
+      "pearson_deg": 0.7545,
+      "jaccard_top20": 0.0869,
+      "source": "step6000.ckpt"
+    },
+    {
+      "step": 8000,
+      "r2_deg": 0.305,
+      "pearson_deg": 0.7892,
+      "jaccard_top20": 0.1483,
+      "source": "step8000.ckpt"
+    },
+    {
+      "step": 10000,
+      "r2_deg": 0.1991,
+      "pearson_deg": 0.774,
+      "jaccard_top20": 0.131,
+      "source": "step10000.ckpt"
+    },
+    {
+      "step": 12000,
+      "r2_deg": 0.2724,
+      "pearson_deg": 0.7871,
+      "jaccard_top20": 0.1306,
+      "source": "step12000.ckpt"
+    },
+    {
+      "step": 14000,
+      "r2_deg": 0.2713,
+      "pearson_deg": 0.7811,
+      "jaccard_top20": 0.1032,
+      "source": "step14000.ckpt"
+    },
+    {
+      "step": 16000,
+      "r2_deg": 0.2532,
+      "pearson_deg": 0.7878,
+      "jaccard_top20": 0.1918,
+      "source": "step16000.ckpt"
+    },
+    {
+      "step": 18000,
+      "r2_deg": 0.1999,
+      "pearson_deg": 0.7723,
+      "jaccard_top20": 0.1262,
+      "source": "step18000.ckpt"
+    },
+    {
+      "step": 20000,
+      "r2_deg": 0.0574,
+      "pearson_deg": 0.7532,
+      "jaccard_top20": 0.1408,
+      "source": "step20000.ckpt"
+    }
+  ],
+  "ctrl_mimic_floor": 0.1656,
+  "gears_same_split": 0.5911,
+  "statistics": {
+    "paired_4k_to_20k": {
+      "delta": -0.1547,
+      "t": -5.14,
+      "ci95": [
+        -0.215,
+        -0.098
+      ]
+    },
+    "trend_after_4k": {
+      "ols_per_1k_steps": -0.0047,
+      "t": -0.98,
+      "spearman_rho": -0.2,
+      "p": 0.61
+    },
+    "peak_8k_vs_2k": {
+      "delta": 0.0242,
+      "t": 0.99,
+      "significant": false
+    },
+    "drop_16k_to_20k": {
+      "delta": -0.1957,
+      "t": -6.63
+    }
+  },
+  "verdict": "continues to decline; the gap to GEARS is not a compute artefact. Ten times the compute moves R2(DE) from 0.281 to 0.057, the best point in the sweep (0.305 at 8,000 steps) is statistically indistinguishable from the 2,000-step value, and the endpoint falls below the ctrl-mimic floor",
+  "caveats": [
+    "single seed, single split",
+    "no repeat-inference variance decomposition",
+    "val_loss is decoupled from R2(DE) and must not be used for model selection",
+    "mechanism of the late collapse (lr 1e-4 with no decay) is a hypothesis, untested"
+  ]
+}

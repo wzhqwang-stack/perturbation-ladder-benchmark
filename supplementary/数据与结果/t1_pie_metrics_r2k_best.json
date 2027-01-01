@@ -1,0 +1,118 @@
+{
+  "tag": "r2k_best",
+  "direction": "R2K",
+  "pred_file": "D:\\AI本地部署\\cell-eval2-VCC\\_pie_ladder\\runs\\t1_r2k_pie\\infer\\test_pred_best.parquet",
+  "pred_dataset": "t1_k562",
+  "n_common_genes": 2832,
+  "n_shared_conditions": 848,
+  "n_conditions_scored": 848,
+  "n_missing_pred": 0,
+  "missing_pred_sample": [],
+  "seed": 149,
+  "cap": 500,
+  "n_ctrl": 2000,
+  "summary": {
+    "dep_r2_deg": {
+      "mean": 0.7001876095026794,
+      "std": 0.32120898934946207
+    },
+    "dep_pearson_deg": {
+      "mean": 0.8953084590342824,
+      "std": 0.08958611150843947
+    },
+    "dep_mse_deg": {
+      "mean": 0.1892826860726609,
+      "std": 0.14264253377665737
+    },
+    "dep_jaccard_top20": {
+      "mean": 0.055289953106782974,
+      "std": 0.05142791787225558
+    },
+    "dep_delta_r2_deg": {
+      "mean": -0.7549796362372009,
+      "std": 3.623292076740189
+    },
+    "dep_cosine_delta": {
+      "mean": 0.28753644754419977,
+      "std": 0.16013771309874228
+    },
+    "dep_cosine_profile": {
+      "mean": 0.9542558688468149,
+      "std": 0.025164855007892416
+    },
+    "orc_r2_deg": {
+      "mean": 0.7005198068260112,
+      "std": 0.3219875377091983
+    },
+    "orc_pearson_deg": {
+      "mean": 0.8955629122891119,
+      "std": 0.0891355313873642
+    },
+    "orc_mse_deg": {
+      "mean": 0.18936696602851544,
+      "std": 0.1429714680600605
+    },
+    "orc_jaccard_top20": {
+      "mean": 0.053944279590120416,
+      "std": 0.055501717307613836
+    },
+    "orc_delta_r2_deg": {
+      "mean": -0.7457597882925882,
+      "std": 3.5894206495847087
+    },
+    "orc_cosine_delta": {
+      "mean": 0.28229639789168853,
+      "std": 0.16203048128137756
+    },
+    "orc_cosine_profile": {
+      "mean": 0.9542342833703414,
+      "std": 0.025167976995715914
+    },
+    "lfc_r2_deg": {
+      "mean": -6.786508017339715,
+      "std": 4.758251325548353
+    },
+    "lfc_pearson_deg": {
+      "mean": 0.11956377887736301,
+      "std": 0.25342874342693367
+    },
+    "lfc_mse_deg": {
+      "mean": 5.200033474993476,
+      "std": 2.087997090509946
+    },
+    "lfc_jaccard_top20": {
+      "mean": 0.04009665887641383,
+      "std": 0.04419558316689267
+    },
+    "lfc_delta_r2_deg": {
+      "mean": -84.15184745596957,
+      "std": 518.4195227727542
+    },
+    "lfc_cosine_delta": {
+      "mean": 0.1942125111955176,
+      "std": 0.14796267966377713
+    },
+    "lfc_cosine_profile": {
+      "mean": -0.31063170056986655,
+      "std": 0.08027085641621617
+    },
+    "ctrlmimic_r2_deg": {
+      "mean": 0.6063821244477162,
+      "std": 0.43491612084187947
+    },
+    "ctrlmimic_pearson_deg": {
+      "mean": 0.8767153294078229,
+      "std": 0.11636219063583546
+    },
+    "ctrlmimic_jaccard_top20": {
+      "mean": 0.0005140299951620706,
+      "std": 0.003596008704045718
+    },
+    "delta_scale_ratio": {
+      "mean": 2.4857407982610207,
+      "std": 0.8669578971853518
+    },
+    "n_conditions": 848
+  },
+  "lfc_vs_ctrl_plus_delta_max_abs": 50.429604013450955
+}

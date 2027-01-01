@@ -1,0 +1,29 @@
+{
+  "dataset": "replogle_rpe1_essential",
+  "split": "T3-simulation s149 (fixed for all train seeds)",
+  "train_seeds": [
+    149,
+    150,
+    151
+  ],
+  "per_seed_r2_deg": [
+    0.4254,
+    0.4506,
+    0.4456
+  ],
+  "mean_r2_deg": 0.4406,
+  "sd_ddof1": 0.0133,
+  "range": 0.0252,
+  "pearson_mean": 0.8105,
+  "jaccard_mean": 0.2585,
+  "ctrl_mimic_floor": -0.1305,
+  "gears_same_split_s149": 0.4956,
+  "gears_three_seed_mean_across_splits": 0.53,
+  "gears_three_seed_sd_across_splits": 0.0436,
+  "delta_vs_gears_same_split": -0.055,
+  "caveat": "GEARS s150/s151 were run on split_T3-simulation_s150/151, whose condition set overlaps s149 in only 117 conditions, so GEARS' 0.044 sd contains split variance as well as training variance; STATE's 0.0133 sd is training variance only on the fixed s149 split. The like-for-like comparison is STATE-versus-GEARS on the same split.",
+  "training_minutes_per_seed": {
+    "s150": 194,
+    "s151": 189
+  }
+}

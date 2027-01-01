@@ -11,7 +11,7 @@ Companion to Section 3.8. **This table is a provenance-documented external refer
 | `matched_context_metrics.csv` | matched-context variant of the aggregate table |
 | `model_index.json` | index of the released evaluations: 36 canonical checkpoints, repository and revision per run (snapshot dated 2026-11-12) |
 
-The two numeric columns are **input representations of the same model family**, as recorded in `model_index.json` (`representation: X_state` for the indexed checkpoints): `X_hvg` = HVG-expression input, `X_state` = State-embedding input. They are not "baseline versus model" columns, and we do not read them that way.
+The two numeric columns are **input representations of the same model family**, as recorded in `model_index.json` (the 36 indexed checkpoints carry `representation: X_state` or `X_hvg`, 18 each): `X_hvg` = HVG-expression input, `X_state` = State-embedding input. They are not "baseline versus model" columns, and we do not read them that way.
 
 ## S8.2 Replogle, zero-shot (no held-out-context data)
 

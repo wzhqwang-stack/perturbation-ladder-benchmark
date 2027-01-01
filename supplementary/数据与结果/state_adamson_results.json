@@ -1,0 +1,191 @@
+{
+  "engine": "STATE (arc-state 0.11.1, `state tx`)",
+  "dataset": "adamson",
+  "split": "T3-simulation s149",
+  "protocol": "论文口径：逐条件真值均值 vs 预测均值；top-20 DE 由 |均值差| 选取(control 子样本 n=2000, 条件细胞 n<=500, rng seed 149)；R² 为对真值均值中心化的 r2_deg；Jaccard@20 在 delta 空间；与 code/scripts/run_gears.py T3 段同一实现(metrics.py)",
+  "n_cells_predicted": 37066,
+  "n_genes": 5060,
+  "run_dir": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_adamson_t3s149",
+  "checkpoint": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\runs\\state_adamson_t3s149\\checkpoints\\final.ckpt",
+  "actual_steps": 2000,
+  "summary_cap500": {
+    "pearson_deg": {
+      "mean": 0.9067253480109512,
+      "std": 0.11501039123938125
+    },
+    "r2_deg": {
+      "mean": 0.6768245160940725,
+      "std": 0.4783292055307778
+    },
+    "mse_deg": {
+      "mean": 0.25300470668495617,
+      "std": 0.3542053664298354
+    },
+    "jaccard_top20": {
+      "mean": 0.3012000523698371,
+      "std": 0.14177947785592748
+    },
+    "cosine_mean_profile": {
+      "mean": 0.9927908153761,
+      "std": 0.008227127483476135
+    },
+    "r2_deg_ctrlmimic": {
+      "mean": 0.3142820119519457,
+      "std": 0.6209002136642073
+    },
+    "pearson_deg_ctrlmimic": {
+      "mean": 0.8072124567979755,
+      "std": 0.11507403355338254
+    },
+    "n_conditions": 21
+  },
+  "summary_capall": {
+    "pearson_deg": {
+      "mean": 0.9078464004086984,
+      "std": 0.11514418381299678
+    },
+    "r2_deg": {
+      "mean": 0.6819419760304529,
+      "std": 0.4740179531236134
+    },
+    "mse_deg": {
+      "mean": 0.25164743264179257,
+      "std": 0.3532256242022087
+    },
+    "jaccard_top20": {
+      "mean": 0.3087860779824282,
+      "std": 0.13948216379048217
+    },
+    "cosine_mean_profile": {
+      "mean": 0.9928355642727443,
+      "std": 0.008237859506751927
+    },
+    "r2_deg_ctrlmimic": {
+      "mean": 0.3216852284925781,
+      "std": 0.619639258376499
+    },
+    "pearson_deg_ctrlmimic": {
+      "mean": 0.8111399720119514,
+      "std": 0.11617440503041031
+    },
+    "n_conditions": 21
+  },
+  "vs_gears_committed": {
+    "gears_source": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\per_condition_gears.csv",
+    "gears_metrics_json": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\metrics.json",
+    "n_matched_conditions": 21,
+    "state_r2_deg_mean": 0.6768245160940725,
+    "gears_r2_deg_mean": 0.6914832579334644,
+    "delta_r2_state_minus_gears": -0.014658741839392055,
+    "median_delta": -0.000965626515088025,
+    "state_pearson_mean": 0.9067253480109512,
+    "gears_pearson_mean": 0.9059896775044637,
+    "state_jaccard_mean": 0.3012000523698371,
+    "gears_jaccard_mean": 0.3485774492330173,
+    "n_state_better": 10,
+    "n_state_worse": 11,
+    "r2_of_per_condition": 0.981840491665478
+  },
+  "vs_gears_recomputed": {
+    "gears_preds": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\preds.pkl",
+    "note": "preds.pkl 为逐条件全细胞均值轮廓；cap500 版真值用 500 细胞子样本，capall 版用全部细胞",
+    "cap500": {
+      "n_conditions": 21,
+      "gears_r2_deg_mean": 0.6873676300339882,
+      "gears_pearson_mean": 0.904760585784833,
+      "gears_jaccard_mean": 0.34584561600963265,
+      "state_r2_deg_mean_samecells": 0.6768245160940725,
+      "delta_state_minus_gears": -0.010543113939915725,
+      "n_state_better": 12,
+      "n_state_worse": 9
+    },
+    "capall": {
+      "n_conditions": 21,
+      "gears_r2_deg_mean": 0.6921991219499304,
+      "gears_pearson_mean": 0.9060303182116767,
+      "gears_jaccard_mean": 0.3503812010367691,
+      "state_r2_deg_mean_samecells": 0.6819419760304529,
+      "delta_state_minus_gears": -0.01025714591947744,
+      "n_state_better": 12,
+      "n_state_worse": 9
+    }
+  },
+  "gears_reference": {
+    "this_split_s149_committed": 0.6914832579334644,
+    "three_seed": [
+      0.6915,
+      0.7606,
+      0.7025
+    ],
+    "source": "D:\\资料\\课题\\虚拟细胞\\cki\\论文②\\论文②投稿包\\results_runs\\gears_adamson_T3-simulation_s149_r20261031-015218-2319\\metrics.json"
+  },
+  "run_facts": {
+    "gpu_lock": {
+      "first_attempt": "2026-12-05T15:31:21+08:00",
+      "acquired": "2026-12-05T15:33:35+08:00",
+      "holder_pid": 3528,
+      "stale_locks_archived": [
+        "_gpu.lock.stale_44160",
+        "_gpu.lock.stale_37456"
+      ],
+      "real_queue_wait_s": 0,
+      "note": "两次遇到的锁内 pid 均已死亡（tasklist 无此进程），按协议归档后立即取得；无与存活任务并跑"
+    },
+    "training": {
+      "start": "2026-12-05T16:41:38+08:00",
+      "final_ckpt_written": "2026-12-05T17:29:24+08:00",
+      "wall_min": 47.8,
+      "max_steps": 2000,
+      "actual_steps": 2000,
+      "timeout_s": 9000,
+      "timed_out": false,
+      "cell_set_len": 256,
+      "batch_size": 4,
+      "cells_per_step": 1024,
+      "num_workers": 0,
+      "pin_memory": false,
+      "train_seed": 149,
+      "seed_evidence": "train_adamson_s149.err: 'Seed set to 149'"
+    },
+    "aborted_first_attempt": {
+      "reason": "CSR 稀疏 h5ad 逐行读开销 9.71 ms/细胞 -> 16 s/step，9000 s 只能到 ~560 步",
+      "steps_recorded": 49,
+      "run_dir": "runs/state_adamson_t3s149_aborted_sparse"
+    },
+    "storage": {
+      "canonical_export": "data/adamson_t3s149_state.h5ad (sparse, 579.1 MB)",
+      "training_input": "data/adamson_t3s149_state_dense.h5ad (dense, 1355.0 MB)",
+      "equivalence_check": "708 sampled rows max|abs diff| = 0.0; obs identical; X sum 87656848 vs 87656840 (float32 accumulation order)",
+      "loader_speed": {
+        "sparse_s_per_batch": 2.461,
+        "dense_s_per_batch": 0.286,
+        "speedup_x": 8.6
+      }
+    },
+    "predict_eval": {
+      "predict_s": 54,
+      "eval_s": 8,
+      "n_cells_predicted": 37066,
+      "n_genes": 5060
+    },
+    "gpu_co_tenant": {
+      "process": "CellGemma s43_full_gen.py (pid 48352/40512)",
+      "vram_used_gb": 11.5,
+      "note": "不遵守 _gpu.lock；本任务训练峰值使整卡 15.4/16.3 GB，未 OOM；非独占 GPU"
+    },
+    "headline": {
+      "state_r2_deg_cap500": 0.6768245160940725,
+      "gears_committed_r2_deg": 0.6914832579334644,
+      "delta": -0.014658741839392055,
+      "gears_recomputed_samecells_r2_deg": 0.6873676300339882,
+      "delta_vs_recomputed": -0.010543113939915725,
+      "ctrl_mimic_floor_r2_deg": 0.3142820119519457,
+      "paired_wilcoxon_W": 115.0,
+      "paired_wilcoxon_p": 1.0,
+      "paired_t": -0.734,
+      "paired_t_p": 0.4713,
+      "mean_diff": -0.014658741839392055,
+      "sd_diff": 0.0915
+    }
+  }
+}

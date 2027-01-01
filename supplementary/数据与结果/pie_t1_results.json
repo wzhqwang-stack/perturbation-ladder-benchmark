@@ -1,0 +1,484 @@
+{
+  "task": "PIE T1 cross-cell-line (Replogle K562 <-> RPE1)",
+  "eval_protocol": {
+    "seed": 149,
+    "n_conditions": 848,
+    "n_common_genes": 2832,
+    "ctrl_subsample": 2000,
+    "cap_cells_per_condition": 500,
+    "de_top": 20,
+    "de_rule": "|mean diff| on common genes",
+    "r2": "centered R² on top-20 DE genes",
+    "jaccard": "Jaccard@20 on delta vs ctrl"
+  },
+  "train_protocol": {
+    "run": "t1_k2r_pie",
+    "seed": 149,
+    "max_steps": 2000,
+    "batch_size": 4,
+    "accumulate": 4,
+    "effective_batch": 16,
+    "precision": "bf16-mixed",
+    "start": "2026-12-05T16:55:57",
+    "end": "2026-12-05T19:09:47",
+    "minutes": 133.8,
+    "sec_per_step": 4.0,
+    "ckpt_steps": {
+      "last": 2000,
+      "best_auprc": 1763
+    },
+    "attempts": [
+      {
+        "config": "batch 16, num_workers 0",
+        "sec_per_step": 100,
+        "outcome": "杀掉"
+      },
+      {
+        "config": "batch 16, num_workers 4",
+        "sec_per_step": 32,
+        "outcome": "杀掉（显存分页）"
+      },
+      {
+        "config": "batch 8, accum 2, num_workers 4",
+        "sec_per_step": 7.1,
+        "outcome": "杀掉"
+      },
+      {
+        "config": "batch 4, accum 4, num_workers 4",
+        "sec_per_step": 4.0,
+        "outcome": "采用"
+      }
+    ]
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "total_mib": 16311,
+    "co_tenant": "CellGemma s43_full_gen.py (pid 40512) 常驻约 10.5 GiB，不参与本批次的锁协议；进度 8/128 条件、预计还需 ~20 h",
+    "observed_peak_mib": 15400,
+    "note": "batch 16 时本作业需 ~6 GiB，与 CellGemma 合计越过 16.3 GiB → WDDM 分页，32 s/步；batch 4×累积 4 约 4.5 GiB，不触发分页。"
+  },
+  "lock": {
+    "path": "D:\\AI本地部署\\cell-eval2-VCC\\_gpu.lock",
+    "waited_s": 0,
+    "status": "首次取锁即得（等待 0 s）；15:32 被另一批次作业按「pid 已死」归档为 _gpu.lock.stale_44160 并占用，18:06 用训练进程 pid 52040 重新建锁；结束删除。",
+    "history": [
+      {
+        "t": "2026-12-05T15:29:27",
+        "event": "acquired",
+        "pid": 44160,
+        "waited_s": 0
+      },
+      {
+        "t": "2026-12-05T15:32:03",
+        "event": "archived_by_other_task",
+        "by_pid": 37456,
+        "task": "state_rpe1_step2000"
+      },
+      {
+        "t": "2026-12-05T18:06:36",
+        "event": "reacquired",
+        "pid": 52040,
+        "note": "锁文件已被前一个作业归档，无人持有"
+      }
+    ]
+  },
+  "directions": {
+    "K2R": {
+      "k2r_last": {
+        "n_conditions": 848,
+        "r2_deg": 0.1971135431394963,
+        "r2_deg_sd": 0.6639563429444848,
+        "pearson_deg": 0.8060006737877844,
+        "mse_deg": 0.6279778691832274,
+        "jaccard_top20": 0.08924908389148205,
+        "delta_r2_deg": -2.210668507291457,
+        "cosine_delta": 0.36741776021651235,
+        "ctrl_mimic_r2": -0.17512304341490662,
+        "delta_scale_ratio": 0.5876952186631204,
+        "lfc_r2": -3.038026193695559,
+        "pred_file": "runs/t1_k2r_pie/infer/test_pred_last.parquet"
+      },
+      "k2r_best": {
+        "n_conditions": 848,
+        "r2_deg": 0.1987475820336776,
+        "r2_deg_sd": 0.6866661830677222,
+        "pearson_deg": 0.8131425999470893,
+        "mse_deg": 0.6200495185682914,
+        "jaccard_top20": 0.08011420907182644,
+        "delta_r2_deg": -2.1947012159546953,
+        "cosine_delta": 0.3765881030829279,
+        "ctrl_mimic_r2": -0.17512304341490662,
+        "delta_scale_ratio": 0.6246589489238278,
+        "lfc_r2": -2.9438819595789254,
+        "pred_file": "runs/t1_k2r_pie/infer/test_pred_best.parquet"
+      }
+    }
+  },
+  "baselines_published": {
+    "gears": {
+      "K2R": [
+        -0.182,
+        0.033
+      ],
+      "R2K": [
+        -0.061,
+        0.041
+      ],
+      "n": "3 seeds"
+    },
+    "permutation": {
+      "K2R": [
+        0.481,
+        0.006
+      ],
+      "R2K": [
+        0.637,
+        0.01
+      ],
+      "n": "3 seeds"
+    },
+    "cpa": {
+      "K2R": [
+        0.033,
+        0.279
+      ],
+      "R2K": [
+        0.226,
+        0.05
+      ],
+      "n": "3 seeds"
+    },
+    "scgen": {
+      "K2R": [
+        -0.006,
+        0.084
+      ],
+      "R2K": [
+        0.005,
+        0.048
+      ],
+      "n": "3 seeds"
+    },
+    "linear": {
+      "K2R": [
+        -0.023,
+        0.092
+      ],
+      "R2K": [
+        -0.055,
+        0.043
+      ],
+      "n": "3 seeds"
+    },
+    "passthrough": {
+      "K2R": [
+        -0.18,
+        0.034
+      ],
+      "R2K": [
+        0.607,
+        0.001
+      ],
+      "n": "3 seeds"
+    }
+  },
+  "source_coverage": {
+    "n_genes_union": 7168,
+    "n_perts_union": 1787,
+    "contexts": [
+      "K562",
+      "RPE1"
+    ],
+    "gene_text": {
+      "n_genes": 7168,
+      "covered": 7121,
+      "zero_filled": 47,
+      "dim": 3072
+    },
+    "context_text": {
+      "keys": [
+        "K562",
+        "RPE1"
+      ],
+      "dim": 3072
+    },
+    "pert_sources": {
+      "esm2": {
+        "dim": 1280,
+        "n_keys": 1741,
+        "n_tokens": 1741,
+        "k562_covered": 1061,
+        "k562_total": 1092,
+        "rpe1_covered": 1502,
+        "rpe1_total": 1543,
+        "shared_covered": 822,
+        "shared_total": 848,
+        "missing_sample": [
+          "AARS",
+          "AC118549.1",
+          "ALG1L",
+          "C12orf45",
+          "C14orf178",
+          "C5orf30",
+          "C7orf26",
+          "C9orf16",
+          "CARS",
+          "CCDC115"
+        ]
+      },
+      "string_space": {
+        "dim": 512,
+        "n_keys": 1766,
+        "n_tokens": 1766,
+        "k562_covered": 1077,
+        "k562_total": 1092,
+        "rpe1_covered": 1523,
+        "rpe1_total": 1543,
+        "shared_covered": 834,
+        "shared_total": 848,
+        "missing_sample": [
+          "AARS",
+          "AC118549.1",
+          "CARS",
+          "DARS",
+          "EPRS",
+          "GARS",
+          "H2AFZ",
+          "HARS",
+          "IARS",
+          "KARS"
+        ]
+      },
+      "depmap_gene_effect": {
+        "dim": 1186,
+        "n_keys": 1731,
+        "n_tokens": 1731,
+        "k562_covered": 1056,
+        "k562_total": 1092,
+        "rpe1_covered": 1493,
+        "rpe1_total": 1543,
+        "shared_covered": 818,
+        "shared_total": 848,
+        "missing_sample": [
+          "AARS",
+          "AC118549.1",
+          "ALG1L",
+          "C12orf45",
+          "C14orf178",
+          "C5orf30",
+          "C7orf26",
+          "C9orf16",
+          "CARS",
+          "CASP8AP2"
+        ]
+      },
+      "perturbation_text": {
+        "dim": 3072,
+        "n_keys": 1593,
+        "n_tokens": 1593,
+        "k562_covered": 983,
+        "k562_total": 1092,
+        "rpe1_covered": 1381,
+        "rpe1_total": 1543,
+        "shared_covered": 771,
+        "shared_total": 848,
+        "missing_sample": [
+          "ABCF1",
+          "ACTR5",
+          "ALG1L",
+          "ALYREF",
+          "ANAPC2",
+          "ANKRD17",
+          "ARCN1",
+          "ARHGAP6",
+          "ARMC7",
+          "ARPC2"
+        ]
+      }
+    },
+    "n_shared_perts": 848
+  },
+  "splits": {
+    "n_shared_conditions": 848,
+    "n_val_holdout": 25,
+    "val_holdout": [
+      "AARS",
+      "BMS1",
+      "CENPC",
+      "CPSF1",
+      "DDX56",
+      "EFTUD2",
+      "EXOSC5",
+      "GTF2E1",
+      "INTS3",
+      "MARS",
+      "MRPL19",
+      "NELFCD",
+      "NVL",
+      "PNISR",
+      "PPRC1",
+      "PSMD4",
+      "RIOK1",
+      "RPL35A",
+      "RPS27A",
+      "SF1",
+      "SNRPB",
+      "TAF1D",
+      "TPX2",
+      "USP39",
+      "ZFC3H1"
+    ],
+    "k562": {
+      "n_perts_dir": 1092,
+      "n_train": 1067
+    },
+    "rpe1": {
+      "n_perts_dir": 1543,
+      "n_train": 1518
+    },
+    "k2r": {
+      "train_key": "t1_k562.K562",
+      "test_key": "t1_rpe1.RPE1"
+    },
+    "r2k": {
+      "train_key": "t1_rpe1.RPE1",
+      "test_key": "t1_k562.K562"
+    },
+    "note": "holdout 只从源系 train 里扣；目标系 848 条件全部保留在 test。"
+  },
+  "data_build": {
+    "k562": null,
+    "rpe1": null
+  },
+  "gears_selfcheck": {
+    "seed": 149,
+    "n_common_genes": 2832,
+    "n_shared_cond": 848,
+    "directions": {
+      "K2R": {
+        "target": "replogle_rpe1_essential",
+        "seeds": {
+          "149": {
+            "run": "gears_replogle_k562_essential_T3-simulation_s149_cpu20261031-194846-bcdc",
+            "n_conditions": 330,
+            "r2_deg_mean": -0.14321279047540805,
+            "r2_deg_sd": 0.7823266970727966,
+            "pearson_deg_mean": 0.615116775488225,
+            "jaccard_top20_mean": 0.023327114658384007,
+            "max_abs_diff_vs_committed": {
+              "r2_deg": 0.0,
+              "pearson_deg": 0.0,
+              "mse_deg": 0.0,
+              "jaccard_top20": 0.0
+            },
+            "n_matched": 330
+          },
+          "150": {
+            "run": "gears_replogle_k562_essential_T3-simulation_s150_cpu20261102-185847-845c",
+            "n_conditions": 843,
+            "r2_deg_mean": -0.2033537178446009,
+            "r2_deg_sd": 0.7910597483644075,
+            "pearson_deg_mean": 0.5960790705357852,
+            "jaccard_top20_mean": 0.024013169325686538,
+            "max_abs_diff_vs_committed": {
+              "r2_deg": 0.0,
+              "pearson_deg": 0.0,
+              "mse_deg": 0.0,
+              "jaccard_top20": 0.0
+            },
+            "n_matched": 843
+          },
+          "151": {
+            "run": "gears_replogle_k562_essential_T3-simulation_s151_cpu20261102-193114-432b",
+            "n_conditions": 843,
+            "r2_deg_mean": -0.19818938816622397,
+            "r2_deg_sd": 0.9056090564288015,
+            "pearson_deg_mean": 0.5968333210959338,
+            "jaccard_top20_mean": 0.025304114051731472,
+            "max_abs_diff_vs_committed": {
+              "r2_deg": 0.0,
+              "pearson_deg": 0.0,
+              "mse_deg": 0.0,
+              "jaccard_top20": 0.0
+            },
+            "n_matched": 843
+          }
+        },
+        "checks": {},
+        "mean_over_seeds": {
+          "mean": -0.1815852988287443,
+          "sd": 0.03333173597717177,
+          "values": [
+            -0.14321279047540805,
+            -0.2033537178446009,
+            -0.19818938816622397
+          ]
+        },
+        "max_abs_diff_all": 0.0
+      },
+      "R2K": {
+        "target": "replogle_k562_essential",
+        "seeds": {
+          "149": {
+            "run": "gears_replogle_rpe1_essential_T3-simulation_s149_cpu20261031-212545-2eee",
+            "n_conditions": 843,
+            "r2_deg_mean": -0.10248606102973669,
+            "r2_deg_sd": 0.9430968462863255,
+            "pearson_deg_mean": 0.6966783197040155,
+            "jaccard_top20_mean": 0.04592959444606041,
+            "max_abs_diff_vs_committed": {
+              "r2_deg": 0.0,
+              "pearson_deg": 0.0,
+              "mse_deg": 0.0,
+              "jaccard_top20": 0.0
+            },
+            "n_matched": 843
+          },
+          "150": {
+            "run": "gears_replogle_rpe1_essential_T3-simulation_s150_cpu20261102-202428-2e49",
+            "n_conditions": 843,
+            "r2_deg_mean": -0.0603874823092887,
+            "r2_deg_sd": 0.9366489287745893,
+            "pearson_deg_mean": 0.707854241540044,
+            "jaccard_top20_mean": 0.04024140895993964,
+            "max_abs_diff_vs_committed": {
+              "r2_deg": 0.0,
+              "pearson_deg": 0.0,
+              "mse_deg": 0.0,
+              "jaccard_top20": 0.0
+            },
+            "n_matched": 843
+          },
+          "151": {
+            "run": "gears_replogle_rpe1_essential_T3-simulation_s151_cpu20261102-204748-af09",
+            "n_conditions": 843,
+            "r2_deg_mean": -0.020545608537675748,
+            "r2_deg_sd": 0.9034080210284835,
+            "pearson_deg_mean": 0.7146456150905816,
+            "jaccard_top20_mean": 0.042175259202021205,
+            "max_abs_diff_vs_committed": {
+              "r2_deg": 0.0,
+              "pearson_deg": 0.0,
+              "mse_deg": 0.0,
+              "jaccard_top20": 0.0
+            },
+            "n_matched": 843
+          }
+        },
+        "checks": {},
+        "mean_over_seeds": {
+          "mean": -0.06113971729223371,
+          "sd": 0.040975405205477815,
+          "values": [
+            -0.10248606102973669,
+            -0.0603874823092887,
+            -0.020545608537675748
+          ]
+        },
+        "max_abs_diff_all": 0.0
+      }
+    }
+  },
+  "verified": [],
+  "unverified": []
+}

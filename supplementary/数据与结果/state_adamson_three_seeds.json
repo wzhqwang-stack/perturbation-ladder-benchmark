@@ -1,0 +1,13 @@
+{
+  "seeds": {
+    "149": 0.6768,
+    "150": 0.7309,
+    "151": 0.7033
+  },
+  "mean": 0.7037,
+  "sd": 0.027,
+  "range": 0.054,
+  "gears_three_seed_mean": 0.7182,
+  "gears_three_seed_sd": 0.0369,
+  "delta_vs_gears": -0.0145
+}

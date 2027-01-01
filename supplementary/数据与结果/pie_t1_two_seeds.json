@@ -1,0 +1,22 @@
+{
+  "forward_K2R": {
+    "s149": 0.1971,
+    "s150": 0.1665,
+    "mean": 0.1818,
+    "permutation": 0.481,
+    "gears": -0.182,
+    "both_below_permutation": true
+  },
+  "reverse_R2K": {
+    "s149": 0.6918,
+    "s150": 0.7045,
+    "mean": 0.6982,
+    "sd_two_seeds": 0.009,
+    "permutation": 0.637,
+    "ctrl_passthrough": 0.607,
+    "gears": -0.061,
+    "both_above_permutation": true,
+    "min_margin_over_permutation": 0.0548
+  },
+  "caveat": "two seeds only (sd has 1 degree of freedom); s151 not run, so no confidence interval"
+}

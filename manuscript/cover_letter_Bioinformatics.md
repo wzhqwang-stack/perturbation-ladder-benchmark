@@ -1,31 +1,46 @@
 # Cover Letter — Bioinformatics (Oxford Academic)
 
-30 November 2026
+1 January 2027
 
 Dear Editors,
 
-We submit our manuscript "Baseline-disciplined stress-testing of perturbation-response engines: a four-level generalization ladder from combinatorial CRISPR screens to a cross-system drug anchor" for consideration as an original paper in Bioinformatics.
+We submit our manuscript **"Benchmarking single-cell perturbation-response prediction against permutation baselines across four levels of generalization"** for consideration as an Original Paper in *Bioinformatics*.
 
-Single-cell perturbation-response engines are routinely evaluated within the distribution of their training data. What happens when they are asked to cross a cell line, a study, a vocabulary, or a measurement modality is precisely the question a "virtual cell" must answer, and it has not been measured under baseline discipline. Our manuscript supplies that measurement.
+Perturbation-response engines are almost always evaluated inside the distribution of their training data. Whether they
+survive a change of cell line, of study, of gene vocabulary or of measurement modality is exactly the question a
+"virtual cell" has to answer, and it has not been measured under baseline discipline. This manuscript supplies that
+measurement.
 
-We built a ladder in which transfer distance increases monotonically across four levels—combinatorial hold-out within a study (T3), cross-cell-line transfer (T1), cross-study transfer (T2), and cross-system/cross-modality transfer (T4)—and armed every level with permutation, control-passthrough and linear baselines, three seeds, absolute- and delta-centred metrics, and full reproducibility instrumentation (98 complete run records, each with seed/library/input-fingerprint configs; a same-seed rerun reproduced 12/12 stored statistics bit-identically).
+We built a ladder in which transfer distance increases monotonically across four levels — combinatorial hold-out
+within a study (T3), cross-cell-line transfer (T1), cross-study transfer (T2) and cross-system/cross-modality transfer
+(T4) — and gave every level permutation, control-passthrough and linear baselines, three seeds, both absolute- and
+delta-centered metrics, and a full reproducibility chain (98 complete run records with seed, library and input
+fingerprints; a same-seed rerun reproduced 12/12 stored statistics bit-identically).
 
-Three findings we believe are of direct interest to Bioinformatics readers:
+Three results we think will interest your readers:
 
-1. In-distribution advantage does not travel. GEARS beats linear baselines significantly on two of four T3 datasets (P_BH<0.001 on norman; P_BH<0.001 on K562; not significant on adamson), yet at T1/T2 no engine beats a random-permutation baseline that merely borrows another real condition's profile.
+1. **In-distribution advantage does not travel.** GEARS beats linear baselines on T3 (P_BH<0.001 on norman and on
+   K562), yet at T1/T2 no engine beats a perturbation-permutation baseline that simply borrows another real
+   condition's profile on perturbation-specific (delta-centered) signal.
 
-2. The reason is geometric, not a metric artifact. Delta-centred evaluation shows that borrowing any real perturbation already yields moderate response-direction correlation (delta-Pearson up to 0.66) that survives the control-splitting correction recently proposed for exactly this class of metrics (Nicol et al., bioRxiv 2026.05.07.723486): perturbation deltas share a dominant response axis, and the condition-specific component engines learn in-distribution does not transfer.
+2. **The reason is geometric, not a metric artifact.** Under delta-centered evaluation, borrowing any real
+   perturbation already yields moderate response-direction agreement (delta-Pearson up to 0.66), and this survives
+   the control-splitting correction proposed for exactly this class of metrics (Nicol et al., bioRxiv 2026).
 
-3. A zero-training retrieval route works where transfer fails. Anchoring on the TCM formulation CKI, direct transfer fails (R²=-0.20 to -0.41), but signature retrieval aligns CKI responses with mitotic-checkpoint perturbations (TTK/MPS1 top-1 across both cell lines and time points; gene-label permutation P_perm = 1/1001, B=1000), independently reproducing the published cell-cycle-arrest mechanism while remaining near-orthogonal to 5FU.
+3. **A zero-training retrieval route works where transfer fails.** Direct transfer of the CKI formulation fails
+   (R² = −0.20 to −0.41), but signature retrieval aligns it with mitotic-checkpoint perturbations (TTK/MPS1 rank 1 in
+   both cell lines and all time points; P_perm = 1/1001), reproducing the published cell-cycle-arrest mechanism while
+   staying near-orthogonal to 5FU.
 
-We believe this diagnostic, baseline-disciplined style—rather than another census of methods—fits Bioinformatics' methodological scope, and the CKI anchor demonstrates a concrete route for real-world pharmacology that the virtual-cell community is actively pursuing.
+We believe this diagnostic, baseline-disciplined style — rather than another census of methods — fits the journal's
+methodological scope, and the CKI anchor shows a concrete route for real-world pharmacology.
 
-The manuscript has since been strengthened by an independent four-line leave-one-line-out replication on a harmonized panel (HepG2, Jurkat, K562 and RPE1; 643,413 cells; 638 shared conditions): multi-source identity remains the strongest zero-information baseline in three of four folds, a four-parameter calibration fitted on ten target conditions recovers the weakest line (+0.246 R²(DE)), and the released State evaluations on the same four lines fall in the same delta-correlation band (new Section 3.8; Tables S6–S8).
-
-This manuscript is not under consideration elsewhere; the sole author has approved the submission; all data analyzed are public (GEO, figshare, HuggingFace CC0, NCBI), and the complete run-level evidence chain (98 complete run records with input fingerprints) and a one-click reproduction path are publicly available at https://github.com/wzhqwang-stack/perturbation-ladder-benchmark.
+The manuscript is not under consideration elsewhere; the authors have approved this submission; all analysed
+data are public (GEO, figshare, HuggingFace CC0, NCBI); the full run-level evidence chain and a one-command
+reproduction path are at https://github.com/wzhqwang-stack/perturbation-ladder-benchmark.
 
 Sincerely,
 
-Zhiqiang Wang
+Zhiqiang Wang (corresponding author)
 Department of General Surgery, Tongren Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, China
 Email: wzhqwang@qq.com | ORCID: 0000-0001-9783-9766

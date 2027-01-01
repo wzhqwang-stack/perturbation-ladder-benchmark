@@ -1,0 +1,39 @@
+{
+  "engine": "STATE (arc-state 0.11.1, state tx)",
+  "dataset": "replogle_k562_essential",
+  "split": "T3-simulation s149",
+  "train_seed": 149,
+  "split_seed": 149,
+  "actual_steps": 2000,
+  "checkpoint_step": 2000,
+  "n_conditions": 272,
+  "n_cells_predicted": 48864,
+  "state": {
+    "r2_deg": 0.5844,
+    "r2_deg_sd": 0.4644,
+    "pearson_deg": 0.8654,
+    "jaccard_top20": 0.0718,
+    "mse_deg": 0.2526,
+    "cosine_profile": 0.9909
+  },
+  "ctrl_mimic": {
+    "r2_deg": 0.4733,
+    "pearson_deg": 0.8419
+  },
+  "gears": {
+    "r2_deg_committed": 0.659,
+    "r2_deg_recomputed_same_cells": 0.659,
+    "pearson_deg": 0.8907,
+    "jaccard_top20": 0.1235
+  },
+  "delta_vs_gears": -0.0746,
+  "per_condition": {
+    "state_wins": 97,
+    "state_loses": 175
+  },
+  "delta_space_diagnostic": {
+    "magnitude_ratio_mean": 0.255,
+    "cos_delta_mean": 0.0313
+  },
+  "reading": "STATE clears the ctrl-mimic floor (0.473) but sits 0.075 below GEARS, and its predicted deltas carry only 26% of the true magnitude with near-zero directional agreement (cos 0.03), the same under-amplitude failure mode seen on norman"
+}

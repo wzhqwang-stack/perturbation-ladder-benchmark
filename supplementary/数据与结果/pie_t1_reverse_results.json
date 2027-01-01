@@ -1,0 +1,31 @@
+{
+  "engine": "PIE (arc-pie 1.0.1)",
+  "direction": "RPE1->K562",
+  "split": "T1 cross-cell-line, 848 shared conditions, 2,832 common genes",
+  "seed": 149,
+  "checkpoint": "last",
+  "n_conditions_scored": 848,
+  "n_shared_conditions": 848,
+  "n_common_genes": 2832,
+  "absolute_space": {
+    "r2_deg": 0.6918,
+    "pearson_deg": 0.8924,
+    "jaccard_top20": 0.062,
+    "cosine_profile": 0.958
+  },
+  "delta_space": {
+    "r2_deg": -0.8705,
+    "cosine_delta": 0.296,
+    "delta_scale_ratio": 2.4275
+  },
+  "ctrl_mimic_absolute_r2_deg": 0.6064,
+  "reference_values": {
+    "permutation": 0.637,
+    "ctrl_passthrough_paper": 0.607,
+    "cpa": 0.226,
+    "scgen": 0.005,
+    "linear": -0.055,
+    "gears": -0.061
+  },
+  "reading": "absolute-space R2 exceeds the oracle permutation reference in the reverse direction, but delta-space R2 is negative and Jaccard@20 is low, so the gain lies in reproducing the target line's baseline profile (ctrl passthrough alone reaches 0.61) rather than the perturbation-specific direction"
+}

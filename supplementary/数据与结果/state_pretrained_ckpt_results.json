@@ -1,0 +1,169 @@
+{
+  "task": "state_pretrained_ckpt_on_norman_T3-s149",
+  "generated_at": "2026-12-06",
+  "question": "State 在 norman 上落后 GEARS 0.34，是算力不足还是架构/训练目标问题？",
+  "verdict": {
+    "short": "不是算力不足；但公开预训练 ckpt 无法作为该问题的决定性证据。",
+    "confidence": "medium-high（对“算力不是充分解释”这一结论）；low（对“架构是唯一原因”这一更强主张）",
+    "evidence": [
+      "同数据同 split 下，GEARS（hidden 64，约 0.97M cell-visits）R²(DE)=0.593，比我们给 State 的 2.05M cell-visits（0.281）高 +0.31：算力更少的模型赢，说明缺口不是算力造成的。",
+      "我们自己的步数曲线无单调收益：2000 步 R²(DE)=0.2807、3000 步 0.2107，val loss 0.5513→0.543。",
+      "我们的 State 是 h768/8 层，而 Arc 公开的 Replogle k562 ckpt 只有 h128/8 层；‘State 架构太小’在本对比里不成立。",
+      "Arc 公开 ckpt 无法迁移到 norman：扰动词表只覆盖 norman 68 个 test 靶基因中的 4 个（116 个条件中 9 个可表达、2 个双靶可表达），基因空间只交集 410/2000。"
+    ],
+    "what_would_be_decisive": "用 Arc ckpt 做 warm start 在 norman 上训练到与 GEARS 同量级或更多 cell-visits，再同口径评测；但该 ckpt 的输入/输出空间被锁在 2,000 基因、扰动表锁在 2,024 个 Replogle 基因上，warm start 只能迁移 transformer 主干，需重建 basal_encoder/project_out/pert_encoder，属另一项实验。"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "state_package": "arc-state 0.11.1",
+    "torch_env_note": "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 已按要求设置",
+    "gpu": "RTX 5060 Ti 16GB",
+    "gpu_lock": "D:\\AI本地部署\\cell-eval2-VCC\\_gpu.lock（推理前原子取锁，结束后已释放）",
+    "hf_access": "huggingface.co 直连超时（DNS 污染），改用 hf-mirror.com"
+  },
+  "ckpt_used": {
+    "repo": "arcinstitute/ST-HVG-Replogle",
+    "run_dir": "zeroshot/k562",
+    "checkpoint": "checkpoints/final.ckpt",
+    "local_path": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\data\\arc_hf\\ST-HVG-Replogle\\zeroshot__k562\\checkpoints\\final_v2.ckpt",
+    "sha256": "ECF809BF3DBA313A48B13F7C0146526889901037DEF01C7751DC71811973B702",
+    "bytes": 164071711,
+    "repo_head_sha_at_listing": "60c3810286eb3ac36387b6eeb0b5b921cc3576e0",
+    "hparams_from_ckpt": {
+      "input_dim": 2000,
+      "hidden_dim": 128,
+      "output_dim": 2000,
+      "pert_dim": 2024,
+      "batch_dim": 56,
+      "cell_set_len": 32,
+      "embed_key": "X_hvg",
+      "output_space": "gene",
+      "predict_residual": true,
+      "distributional_loss": "energy",
+      "transformer_backbone_key": "llama",
+      "n_layers": 8,
+      "max_steps": 120000,
+      "batch_size": 64,
+      "control_pert": "non-targeting"
+    },
+    "why_this_one": "6 个公开仓库中唯一‘扰动词表是基因符号’且能在 norman 上机械执行的 ckpt；Tahoe 是药物×剂量（1,138）、Parse 是细胞因子（91），都无法表示基因 CRISPRa。"
+  },
+  "checkpoint_inventory": {
+    "n_canonical_models": 36,
+    "datasets": {
+      "Tahoe": {"repos": ["ST-HVG-Tahoe", "ST-SE-Tahoe"], "pert_vocab": "1,138 个 drug×dose 组合", "pert_col": "drugname_drugconc", "control_pert": "DMSO_TF", "cell_type_key": "cell_name（50 个癌细胞系）", "gene_dim": 62710, "output_dim": 2000, "arch": "h768 / cell_set_len 256", "models": 4},
+      "Parse": {"repos": ["ST-HVG-Parse", "ST-SE-Parse"], "pert_vocab": "91 个细胞因子（4-1BBL/APRIL/BAFF/...）", "pert_col": "cytokine", "control_pert": "PBS", "cell_type_key": "cell_type_clean", "gene_dim": 18308, "output_dim": 2000, "arch": "h384 / cell_set_len 512", "models": 16},
+      "Replogle": {"repos": ["ST-HVG-Replogle", "ST-SE-Replogle"], "pert_vocab": "2,024 个基因符号（含 non-targeting）", "pert_col": "gene", "control_pert": "non-targeting", "cell_type_key": "cell_line", "gene_dim": 6546, "output_dim": 2000, "arch": "h128 / cell_set_len 32", "models": 16}
+    },
+    "key_finding": "这些 ckpt 不是通用基础模型，而是每个数据集各自微调、词表封闭（closed-vocabulary）的迁移模型；输入/输出空间绑定各自数据集的 2,000 HVG；三个仓库的宽度/序列长度不同（768/256、384/512、128/32），必须读 ckpt 自身 hparams。"
+  },
+  "leakage_audit": {
+    "norman_in_any_training_set": false,
+    "evidence": [
+      "三个仓库的 README/benchmark 只覆盖 Parse / Replogle / Tahoe；benchmark/dataset_metrics.csv 171 行仅含这三者，0 行提及 norman。",
+      "benchmark/model_index.json 不含 norman 字段。",
+      "各 run 的 config.yaml 指向 /data/tahoe_se/、/data/replogle_llm/、/data/parse*，无 norman 数据路径。",
+      "扰动词表分别是药物/细胞因子/基因三套，均不含 norman 的组合扰动标签（如 KLF1+MAP2K6）。"
+    ],
+    "residual_risk": {
+      "cell_line_overlap": "Replogle ckpt 的训练细胞系含 K562，正是 norman 的细胞系；zeroshot/k562 虽把 K562 整列留出，但 RPE1/HepG2/Jurkat 上学到的 CRISPRi 基因效应被直接用于 K562。",
+      "modality_mismatch": "Replogle = CRISPRi 敲低；norman = CRISPRa 激活。同一基因的效应方向常常相反。",
+      "conclusion": "无样本级泄漏（norman 细胞/条件从未参与训练），但存在细胞系与基因身份重叠，不能当作‘与 norman 无重叠’的干净迁移。"
+    }
+  },
+  "interface_feasibility": {
+    "gene_space": {"contract_genes": 5045, "ckpt_hvg": 2000, "intersection": 410, "zero_filled_in_input": 1590},
+    "condition_space": {"test_conditions": 116, "distinct_target_genes": 68, "targets_in_pert_vocab": 4, "conditions_any_target": 9, "conditions_both_targets": 2},
+    "blocking_issues": [
+      "1,590/2,000 个输入基因在契约中不存在，只能置 0（输入空间 79.5% 缺失）。",
+      "116 个 test 条件中只有 9 个至少含一个词表内靶基因，其余 107 个靶基因全部在词表外，无法表示该扰动；这些条件退化为 control 预测。",
+      "ckpt 只见过单基因 one-hot；norman 全部 test 条件是双基因组合。"
+    ]
+  },
+  "inference": {
+    "script": "code/s98_arc_infer.py",
+    "basal": "norman ctrl 子样本 n=2000（rng 149），按 ckpt 的 2,000 HVG 顺序构造，缺失基因置 0",
+    "pert_repr": "词表内靶基因 one-hot 的算术平均；词表外靶基因丢弃；无可用靶基因时用 non-targeting one-hot",
+    "batch_index": "0（ckpt batch_dim=56，norman 无对应 batch，固定 0）",
+    "chunk": "cell_set_len=32（与 ckpt hparams 一致）",
+    "input_space_diagnostic": {
+      "pearson_pred_ctrl_vs_obs_ctrl_410genes": 0.8688,
+      "pearson_2000genes": 0.5611,
+      "slope_obs_on_pred": 0.9762,
+      "intercept": 0.0691,
+      "mean_pred": 0.6375,
+      "mean_obs": 0.6915,
+      "reading": "在真实存在的 410 个基因上，尺度基本对齐（斜率≈1），说明推理管线没有把输入喂错；0.56 的低相关主要是 1,590 个置零基因造成。"
+    },
+    "pert_repr_sensitivity": {
+      "variants": ["mean", "sum", "first", "last"],
+      "r2_deg_range": [0.1567, 0.1766],
+      "note": "四种编码的 R²(DE) 都在 0.157–0.177，结论不是编码选择造成的。"
+    }
+  },
+  "results": {
+    "frame": "metrics.py 同口径：逐条件真值均值 vs 预测均值；ctrl 子样本 n=2000 rng149；条件细胞<=500；top-20 DE 由 |均值差|；中心化 r2_deg；Jaccard@20 在 delta 空间",
+    "paper_frame_5045genes_116conds": {
+      "state_2k_steps_s149": {"r2_deg": 0.2807, "pearson_deg": 0.7792, "jaccard_top20": 0.1468},
+      "state_3k_steps_s149": {"r2_deg": 0.2107, "pearson_deg": 0.7842, "jaccard_top20": 0.2177},
+      "state_3seed_mean": 0.252,
+      "gears_s149": {"r2_deg": 0.5932, "pearson_deg": 0.8535, "jaccard_top20": 0.2198},
+      "gears_3seed_mean": 0.667,
+      "arc_ckpt": "不可测（词表/基因空间不覆盖，无法在该口径下产出有意义的数）"
+    },
+    "executable_subset_410genes": {
+      "n_conditions_all_116": {
+        "arc": {"r2_deg": 0.0263, "pearson_deg": 0.5969, "jaccard_top20": 0.0796},
+        "state2k": {"r2_deg": 0.7964, "pearson_deg": 0.9282, "jaccard_top20": 0.2047},
+        "gears_n81": {"r2_deg": 0.8959, "pearson_deg": 0.9647, "jaccard_top20": 0.3068},
+        "ctrlmimic": {"r2_deg": 0.7183, "pearson_deg": 0.9039, "jaccard_top20": 0.0387}
+      },
+      "n_conditions_pert_vocab_9": {
+        "arc": {"r2_deg": 0.1717, "pearson_deg": 0.5645, "jaccard_top20": 0.1018},
+        "state2k": {"r2_deg": 0.8736, "pearson_deg": 0.9421, "jaccard_top20": 0.2857},
+        "gears_n8": {"r2_deg": 0.9563, "pearson_deg": 0.9818, "jaccard_top20": 0.3760},
+        "ctrlmimic": {"r2_deg": 0.7839, "pearson_deg": 0.9069, "jaccard_top20": 0.0316}
+      },
+      "n_conditions_pert_vocab_both_2": {
+        "arc": {"r2_deg": 0.3894, "pearson_deg": 0.7055, "jaccard_top20": 0.1270},
+        "state2k": {"r2_deg": 0.9457, "pearson_deg": 0.9803, "jaccard_top20": 0.2702},
+        "gears_n1": {"r2_deg": 0.9418, "pearson_deg": 0.9792, "jaccard_top20": 0.3333},
+        "ctrlmimic": {"r2_deg": 0.8862, "pearson_deg": 0.9637, "jaccard_top20": 0.0391}
+      }
+    },
+    "arc_own_saved_eval_k562_zeroshot": {
+      "n_perturbations": 1383,
+      "pearson_delta": 0.1833,
+      "jaccard_at_N": 0.1750,
+      "de_direction_match": 0.5887,
+      "de_spearman_sig": 0.6891,
+      "source": "ST-HVG-Replogle/zeroshot/k562/eval_final.ckpt/k562_agg_results.csv（CellEval v1）",
+      "reading": "该 ckpt 在其自身跨细胞系基准上 Pearson delta 也只有 0.18，‘满预算权重’并不等于强通用模型。"
+    },
+    "subset_caveat": "410 基因子集的 R² 明显高于 5,045 基因全空间（我们 2k 从 0.281 升到 0.796），因为这些基因是两套 HVG/契约基因的交集，动态范围更大、更易拟合；因此子集内只能做臂间比较，绝对不能与 0.252/0.593 直接比。"
+  },
+  "compute_accounting": {
+    "arc_replogle_k562_zeroshot": {"steps": 120000, "batch": 64, "cell_set_len": 32, "cell_visits": 245760000, "hidden": 128, "layers": 8},
+    "our_state_pilot": {"steps": 2000, "batch": 4, "cell_set_len": 256, "cell_visits": 2048000, "hidden": 768, "layers": 8},
+    "ratio_cell_visits": 120,
+    "gears_reference": {"epochs": 20, "train_cells": 48289, "cell_visits_approx": 965780, "hidden": 64, "wall_clock_h": 1.05, "r2_deg": 0.5932},
+    "note": "GEARS 用约 0.39× 于我们 State 的 cell-visits、约 1/2 的隐藏维度，取得 +0.31 R²(DE)；这是‘算力不是瓶颈’最直接的证据。"
+  },
+  "artifacts": {
+    "report": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\STATE_pretrained_ckpt_report.md",
+    "results_json": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_pretrained_ckpt_results.json",
+    "pred_mean_npz": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_arc_replogle_norman_s149_pred.npz",
+    "pred_meta_json": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_arc_replogle_norman_s149_pred.json",
+    "subset_eval_json": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_arc_replogle_norman_s149_subset_eval.json",
+    "per_condition_csv": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_arc_replogle_norman_s149_per_condition.csv",
+    "pert_repr_sensitivity_json": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\state_arc_pert_repr_sensitivity.json",
+    "overlap_json": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\data\\arc_hf\\norman_arc_overlap.json",
+    "inference_log": "D:\\AI本地部署\\cell-eval2-VCC\\_state_ladder\\arc_infer_gpu.log"
+  },
+  "not_verified": [
+    "未做 warm start / 继续训练：ckpt 的输入输出空间锁在 2,000 基因，warm start 必须重建 basal_encoder/project_out/pert_encoder，只剩 8 层 transformer 主干可迁移；本轮时盒内未执行。",
+    "未在 5,045 基因 / 116 条件全口径下评测 Arc ckpt：词表与基因空间不覆盖，强行评测得到的数不可解释。",
+    "未下载 ST-SE-* 系列（需 SE-600M checkpoint 与解码器）——X_state 路线在 2058 维隐空间输出，转基因空间还需额外 decoder，成本更高且不改变本结论。",
+    "未覆盖 other 5 个 ckpt 族（Tahoe 4 个、Parse 16 个、Replogle 其余 15 个）的逐一下载推理：其扰动词表（药物/细胞因子）无法表示 norman 的基因 CRISPRa。"
+  ]
+}

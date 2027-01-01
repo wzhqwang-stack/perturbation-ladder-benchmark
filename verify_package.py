@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """verify_package.py：论文②投稿包三段校验。
 A 结构：关键目录与文件在位；B 数字断言：正典 run 指标与 14 项冻结值一致；C 指纹：MANIFEST 全量 SHA256 复核。
@@ -22,7 +22,7 @@ def canon_summary(prefix, level=None, seed=None, src=None, tgt=None, gse=None, m
     """正典 run：同键取 metrics 最新。src 匹配 meta.source 或 meta.dataset（T3 用 dataset 键）；
     T4 用 meta.gse；T1 的基线在 scgen run 的 summary 方法键内（method_model 指定）。"""
     best = None
-    for d in (PKG / "results_runs").iterdir():
+    for d in (PKG / "06_复现数据" / "results_runs").iterdir():
         mj = d / "metrics.json"
         if not (d.is_dir() and mj.exists() and d.name.startswith(prefix)):
             continue
@@ -88,20 +88,24 @@ def main():
     ok_all = True
 
     # ---- A 结构 ----
-    ms = PKG / "manuscript"
-    figs = PKG / "figures"
-    supp = PKG / "supplementary"
-    dc = PKG / "data_contracts"
-    check("A1 手稿（EN v1.1 md+docx；中文初稿归档 _non_submission）",
-          all((ms / f).exists() for f in ["论文②_EN_v1.1.md", "论文②_EN_v1.1.docx", "_non_submission/论文②初稿_v0.3.md", "_non_submission/论文②初稿_v0.3.docx"]))
-    check("A2 封面信（md+docx）", all((ms / f).exists() for f in ["cover_letter_Bioinformatics.md", "cover_letter_Bioinformatics.docx"]))
+    ms = PKG / "00_投稿包" / "正本" / "02_正文"
+    cl = PKG / "00_投稿包" / "正本" / "05_封面信"
+    figs = PKG / "00_投稿包" / "正本" / "03_图"
+    supp = PKG / "00_投稿包" / "正本" / "04_补充材料"
+    SDATA = supp / "数据与结果"
+    dc = PKG / "06_复现数据" / "data_contracts"
+    drafts = PKG / "05_记录与存档" / "历史草稿" / "初稿_v0.3"
+    check("A1 手稿（EN v1.1 md+docx；中文初稿已归档 04_记录与存档）",
+          all((ms / f).exists() for f in ["论文②_EN_v1.1.md", "论文②_EN_v1.1.docx"])
+          and (drafts / "论文②初稿_v0.3.md").exists())
+    check("A2 封面信（md+docx，位于 00_投稿包/正本/05_封面信）", all((cl / f).exists() for f in ["cover_letter_Bioinformatics.md", "cover_letter_Bioinformatics.docx"]))
     png = len(list(figs.glob("P*.png"))); pdf = len(list(figs.glob("P*.pdf")))
     check("A3 图件 P1-P7（7 PNG + 7 PDF）", png == 7 and pdf == 7, f"png={png} pdf={pdf}")
     check("A4 补充表 ≥7", len(list(supp.glob("*.md"))) >= 7)
     h5 = list(dc.glob("*.h5ad"))
     js = list((dc / "splits").rglob("*.json"))
     check("A5 契约 5 h5ad + split JSON ≥12（按数据集子目录）", len(h5) == 5 and len(js) >= 12, f"h5ad={len(h5)} json={len(js)}")
-    zips = list((PKG / "data_raw" / "gears_pertdata").glob("*.zip"))
+    zips = list((PKG / "06_复现数据" / "data_raw" / "gears_pertdata").glob("*.zip"))
     check("A6 GEARS PertData zip ×4", len(zips) == 4, f"zips={len(zips)}")
 
     # ---- B 数字断言 ----
@@ -128,8 +132,8 @@ def main():
     l2 = mean_metric("baselines", "T2", [149, 150, 151], src="adamson", tgt="norman", method="linear_transfer", metric="r2_deg")
     check("B5 T2 linear 0.399/0.404", l1 is not None and 0.37 <= l1 <= 0.43 and l2 is not None and 0.37 <= l2 <= 0.43, f"实际 {l1}/{l2}")
 
-    csv = PKG / "docs" / ".." / "supplementary" / "S3b_delta_appendix_full.csv"
-    csv = PKG / "supplementary" / "S3b_delta_appendix_full.csv"
+    csv = SDATA / "S3b_delta_appendix_full.csv"
+    csv = SDATA / "S3b_delta_appendix_full.csv"
     import pandas as pd
     adf = pd.read_csv(csv)
     kk = adf[(adf.level == "T1") & (adf.direction.str.contains("k562→rpe1"))]["delta_pearson_random_split"].dropna()
@@ -145,7 +149,7 @@ def main():
     check("B7 T4 linear -0.323/-0.200", la is not None and -0.37 <= la <= -0.28 and lb is not None and -0.25 <= lb <= -0.15, f"实际 {la}/{lb}")
 
     frames = []
-    for d in (PKG / "results_runs").iterdir():
+    for d in (PKG / "06_复现数据" / "results_runs").iterdir():
         mj = d / "t4_retrieval_null.csv"
         if d.is_dir() and mj.exists():
             try:
@@ -154,7 +158,7 @@ def main():
                 pass
     # 兜底：部分历史 T4 run 的 null 仅落 metrics.meta.retrieval_null_CKI（未落 CSV），一并并入
     meta_rows = []
-    for d in (PKG / "results_runs").iterdir():
+    for d in (PKG / "06_复现数据" / "results_runs").iterdir():
         mj = d / "metrics.json"
         if not (d.is_dir() and mj.exists()):
             continue
@@ -178,7 +182,7 @@ def main():
     else:
         check("B8 T4 置换零假设文件缺失", False)
 
-    grid = PKG / "supplementary" / "S2_BH_significance_grid.md"
+    grid = PKG / "00_投稿包" / "正本" / "04_补充材料" / "S2_BH_significance_grid.md"
     gtxt = grid.read_text(encoding="utf-8") if grid.exists() else ""
     sig12 = len(re.findall(r"\| yes\s+\|", gtxt))
     check("B9 BH 校正 norman+K562 显著 12/18", sig12 == 12, f"sig_BH=yes 行 {sig12}")
@@ -196,26 +200,28 @@ def main():
           "0.394" in s8t and "0.489" in s8t and "X_hvg" in s8t)
 
     # ---- A7-A8 上传件与合并补充材料 ----
-    up = PKG / "upload_2026-11-30"
-    need = [up / "01_Manuscript_论文②_EN_v1.1.docx", up / "02_Cover_Letter_Bioinformatics.docx",
-            up / "04_Supplementary" / "tables_md" / "00_索引.md"]
-    figp = sorted((up / "03_Figures").glob("Fig*.png")) if (up / "03_Figures").exists() else []
-    check("A7 上传目录（稿件+封面信+7 图+索引）", all(p.exists() for p in need) and len(figp) == 7,
-          f"figs={len(figp)}")
-    comp = supp / "Supplementary_Tables_S1-S8_v1.0.docx"
+    need = [ms / "论文②_EN_v1.1.docx", ms / "论文②_EN_v1.1.pdf", cl / "cover_letter_Bioinformatics.docx",
+            supp / "Supplementary_Tables_S1-S14_v1.1.docx", SDATA / "S3b_delta_appendix_full.csv"]
+    figp = sorted((figs).glob("P*.png")) if (figs).exists() else []
+    figpdf = sorted((figs).glob("P*.pdf")) if (figs).exists() else []
+    check("A7 投稿件齐备（正文 docx+pdf、封面信、7 图 png+pdf、S1-S14 合并本、S3b）",
+          all(p.exists() for p in need) and len(figp) == 7 and len(figpdf) == 7,
+          f"png={len(figp)} pdf={len(figpdf)}")
+    comp = supp / "Supplementary_Tables_S1-S14_v1.1.docx"
     ct = ""
     if comp.exists():
         import zipfile as _zf
         with _zf.ZipFile(comp) as z:
             ct = z.read("word/document.xml").decode("utf-8")
-    check("A8 合并补充材料 docx（含 S6/S7/S8 与 6,791 行指针）", comp.exists() and "S8" in ct and "6,791" in ct)
+    check("A8 合并补充材料 docx（S1-S14 齐全）", comp.exists() and "S14" in ct and "S9" in ct and "Table S10" in ct)
 
     # ---- D 2026-11-30 审查修正项锁死 ----
-    ms_txt = (PKG / "manuscript" / "论文②_EN_v1.1.md").read_text(encoding="utf-8")
-    cl_txt = (PKG / "manuscript" / "cover_letter_Bioinformatics.md").read_text(encoding="utf-8")
-    body_txt, refs_txt = ms_txt.split("## References")
+    ms_txt = (PKG / "00_投稿包" / "正本" / "02_正文" / "论文②_EN_v1.1.md").read_text(encoding="utf-8")
+    cl_txt = (cl / "cover_letter_Bioinformatics.md").read_text(encoding="utf-8")
+    body_txt, _tail = ms_txt.split("## References", 1)
+    refs_txt = _tail.split("\n## ")[0]
 
-    s28 = sorted((PKG / "results_runs").glob("s28_t4_signed_*"))
+    s28 = sorted((PKG / "06_复现数据" / "results_runs").glob("s28_t4_signed_*"))
     check("D1 T4 有符号重算产物存在", len(s28) == 1 and (s28[0] / "t4_signed_retrieval.csv").exists(),
           f"目录={[x.name for x in s28]}")
     check("D2 3.7 不再把 CHEK1 作为检索命中", "CHEK1" not in body_txt)
@@ -224,7 +230,9 @@ def main():
     check("D5 交集口径修正 105 vs 86", "105 vs 86" in body_txt and "106∩87" not in ms_txt)
     check("D6 封面信 run 数一致", "130 runs" not in cl_txt and "98 complete run records" in cl_txt)
     front = body_txt.split("## Figure legends")[0]
-    check("D7 正文无 Figure N 写法（图题除外）", "Figure 1" not in front and "Figure 2" not in front)
+    check("D7 正文无 Figure N 写法（图题除外）且 Figure legends 在 References 之后",
+          "Figure 1" not in front and "Figure 2" not in front
+          and 0 < ms_txt.find("## References") < ms_txt.find("## Figure legends"))
     n_ref = len([l for l in refs_txt.strip().splitlines() if l.strip()])
     check("D8 参考文献 20 条且字母序首末正确",
           n_ref == 20 and refs_txt.strip().startswith("Adamson B") and refs_txt.strip().endswith("."),
@@ -240,7 +248,7 @@ def main():
     # 豁免：环境/下载/排版类工具脚本，不参与结果复现；其外部引用已记入 RUNBOOK 已知项
     EXEMPT = {"prefetch_wheels.py", "chunked_pip_fetch.py", "chunked_dl.py", "gpu_guard.py",
               "md2docx.py", "_dl10_模板_curl.py"}
-    for sp in (PKG / "code" / "scripts").glob("*.py"):
+    for sp in (PKG / "04_代码与复现" / "scripts").glob("*.py"):
         if sp.name in EXEMPT or sp.name.startswith("_probe") or sp.name.startswith("_tahoe"):
             continue
         txt = sp.read_text(encoding="utf-8", errors="ignore")
@@ -268,7 +276,7 @@ def main():
     check("D20 2.5 地板偏差方向为 upward-biased",
           "biased upward" in ms_txt and "negatively biased" not in ms_txt)
 
-    pf = PKG / "code" / "pfloors"
+    pf = PKG / "04_代码与复现" / "pfloors"
     pf_files = ["__init__.py", "core.py", "cli.py", "smoke.py", "README.md", "tests/test_pfloors.py"]
     check("D21 pfloors 独立模块齐备（含 README 与测试）",
           all((pf / f).exists() for f in pf_files),
@@ -286,17 +294,17 @@ def main():
           and (supp / "four_line" / "holdout_results.json").exists())
 
     check("D26 TTK 敏感性口径已写入（32/32 + 面板依赖 + 余量区间）",
-          "32 of 32" in ms_txt and "rank 3–5" in ms_txt and "0.0004–0.0101" in ms_txt)
+          "32 of 32" in ms_txt and "rank 2–9" in ms_txt and "0.0004–0.0107" in ms_txt)
     fc = supp / "four_line" / "fit_conditions.json"
     check("D27 拟合条件已具名可追溯（fit_conditions.json + S9.9）",
           fc.exists() and "S9.9" in (supp / "four_line" / "S9_holdout.md").read_text(encoding="utf-8")
           and "fit_conditions.json" in ms_txt,
           f"size={fc.stat().st_size if fc.exists() else 0}")
     check("D28 State 试点入包且口径写明（S10 + 预算 + GEARS 复现零差）",
-          (supp / "S10_state_pilot.md").exists() and (supp / "state_pilot_results.json").exists()
+          (supp / "S10_state_pilot.md").exists() and (SDATA / "state_pilot_results.json").exists()
           and "budget-limited pilot" in ms_txt and "Table S10" in ms_txt)
     check("D29 PIE 三种子入包且 delta 反转已写明",
-          (supp / "S11_pie_pilot.md").exists() and (supp / "pie_pilot_results.json").exists()
+          (supp / "S11_pie_pilot.md").exists() and (SDATA / "pie_pilot_results.json").exists()
           and "0.663±0.021" in ms_txt and "0.199±0.061" in ms_txt and "Table S11" in ms_txt)
     check("D30 3.9 反转小节与 Table 1 三 seed 表在位、旧表已改为 Table 2",
           "### 3.9 The metric decides the ranking" in ms_txt
@@ -304,18 +312,69 @@ def main():
           and "**Table 2. Relation to existing benchmark efforts.**" in ms_txt
           and "after our Table 2 snapshot" in ms_txt)
     check("D31 Figure 7 已接入（文件 + 正文引用 + 图注）",
-          (PKG / "figures" / "P7_metric_reversal.png").exists()
-          and (up / "03_Figures" / "Fig7_metric_reversal.png").exists()
+          (figs / "P7_metric_reversal.png").exists()
+          and (figs / "P7_metric_reversal.pdf").exists()
           and "Fig. 7 shows the same reversal" in ms_txt
           and "**Figure 7. The metric decides the ranking" in ms_txt)
     check("D32 PIE T2 锚点效应入包并写明",
-          (supp / "S12_pie_T2_anchor.md").exists() and (supp / "pie_t2_results.json").exists()
+          (supp / "S12_pie_T2_anchor.md").exists() and (SDATA / "pie_t2_results.json").exists()
           and "+0.375" in ms_txt and "−1.11" in ms_txt and "Table S12" in ms_txt)
     check("D33 PIE T2 反向入包且方向不对称已写明",
-          (supp / "S13_pie_T2_reverse.md").exists() and (supp / "pie_t2_reverse_results.json").exists()
-          and "+0.388" in ms_txt and "0.026 margin" in ms_txt and "Table S13" in ms_txt)
+          (supp / "S13_pie_T2_reverse.md").exists() and (SDATA / "pie_t2_reverse_results.json").exists()
+          and "+0.387" in ms_txt and "0.026 margin" in ms_txt and "Table S13" in ms_txt)
+    check("D34 State 在 RPE1 跑满 2000 步并写明（0.425 vs GEARS 0.496）",
+          (SDATA / "state_rpe1_results.json").exists()
+          and "against GEARS' 0.496 on the identical split" in ms_txt and "1,400" in ms_txt
+          and json.loads((SDATA / "state_rpe1_results.json").read_text(encoding="utf-8"))["headline"]["r2_deg"] == 0.4254
+          and json.loads((SDATA / "state_rpe1_results.json").read_text(encoding="utf-8"))["checkpoint_step"] == 2000)
+    check("D35 State 的 adamson 面板与三数据集梯度已写明",
+          (SDATA / "state_adamson_results.json").exists()
+          and "0.704±0.027" in ms_txt and "21 evaluable conditions" in ms_txt\
+          and json.loads((SDATA / "state_adamson_three_seeds.json").read_text(encoding="utf-8"))["sd"] == 0.027)
+    check("D36 PIE 在 T1 已测且判定为未打破地板",
+          (SDATA / "pie_t1_results.json").exists()
+          and "PIE therefore does not break the T1 floor" in ms_txt
+          and "0.0e+00" in (supp / "S11_pie_pilot.md").read_text(encoding="utf-8"))
+    check("D37 PIE 的 T1 反向已测且绝对/Delta 双空间并列",
+          (SDATA / "pie_t1_reverse_results.json").exists()
+          and "0.692 and 0.704 at the two training seeds" in ms_txt
+          and "R² = −0.871" in ms_txt
+          and json.loads((SDATA / "pie_t1_reverse_results.json").read_text(encoding="utf-8"))["delta_space"]["r2_deg"] < -0.5)
+    check("D38 State 的 K562 面板已写入（0.584 vs GEARS 0.659）",
+          (SDATA / "state_k562_results.json").exists()
+          and "0.571±0.014 over three training seeds against GEARS' 0.659" in ms_txt
+          and json.loads((SDATA / "state_k562_results.json").read_text(encoding="utf-8"))["actual_steps"] == 2000)
+    check("D39 跨机 CPU 复现已写入且 S14 在包",
+          (supp / "S14_cross_machine_CI.md").exists()
+          and "GitHub-hosted Ubuntu runner" in ms_txt
+          and json.loads((SDATA / "cross_machine_ci_results.json").read_text(encoding="utf-8"))["job_status"] == "success")
+    check("D40 State 的 RPE1 三 seed 已写入（0.441±0.013）",
+          (SDATA / "state_rpe1_three_seeds.json").exists()
+          and "0.441±0.013" in ms_txt
+          and json.loads((SDATA / "state_rpe1_three_seeds.json").read_text(encoding="utf-8"))["mean_r2_deg"] == 0.4406)
+    check("D41 无出处的 3.3 B / 1,600x 已从正文移除",
+          "3.3 B" not in ms_txt and "1,600×" not in ms_txt and "1,600x" not in ms_txt
+          and "over 100 million chemically or genetically perturbed cells" in ms_txt
+          and (SDATA / "state_recipe_audit.json").exists())
+    check("D42 PIE 两个方向都已有第二个 seed",
+          (SDATA / "pie_t1_two_seeds.json").exists()
+          and "0.692 and 0.704 at the two training seeds" in ms_txt
+          and json.loads((SDATA / "pie_t1_two_seeds.json").read_text(encoding="utf-8"))["reverse_R2K"]["both_above_permutation"] is True)
+    check("D43 State 的 K562 三 seed 已写入（0.571±0.014）",
+          (SDATA / "state_k562_three_seeds.json").exists()
+          and "0.571±0.014 over three training seeds" in ms_txt
+          and json.loads((SDATA / "state_k562_three_seeds.json").read_text(encoding="utf-8"))["mean_r2_deg"] == 0.5713)
+    check("D44 预训练 ckpt 的否定结果已如实写入",
+          (SDATA / "pretrained_ckpt_audit.json").exists()
+          and "closed-vocabulary per-dataset fine-tunes with no norman representation" in ms_txt
+          and json.loads((SDATA / "pretrained_ckpt_audit.json").read_text(encoding="utf-8"))["only_executable_subset"]["arc_pretrained_r2_deg"] < 0.5)
+    check("D45 norman 预算曲线（2k→20k）已写且末点低于地板",
+          (SDATA / "state_norman_budget_curve.json").exists()
+          and "best of the 27 grid points is 0.322" in ms_txt and "0.082±0.014 over five independent inferences" in ms_txt
+          and len(json.loads((SDATA / "state_norman_budget_curve.json").read_text(encoding="utf-8"))["points"]) >= 10
+          and json.loads((SDATA / "state_norman_budget_curve_3seeds.json").read_text(encoding="utf-8"))["best_in_grid"] == 0.3219)
     import csv as _csv2
-    cs_rows = list(_csv2.DictReader(open(PKG / "code" / "checksums.csv", encoding="utf-8")))
+    cs_rows = list(_csv2.DictReader(open(PKG / "04_代码与复现" / "checksums.csv", encoding="utf-8")))
     bad_path = [r["path"] for r in cs_rows
                 if r["path"].startswith("D:") or r["path"].startswith("/") or not (PKG / r["path"]).exists()]
     no_note = [r["path"] for r in cs_rows if not r["note"].strip()]
@@ -324,9 +383,9 @@ def main():
           f"行数={len(cs_rows)} 坏路径={len(bad_path)} 无note={len(no_note)}")
 
     import re as _re
-    mf = (PKG / "code" / "scripts" / "make_figures.py").read_text(encoding="utf-8")
+    mf = (PKG / "04_代码与复现" / "scripts" / "make_figures.py").read_text(encoding="utf-8")
     script_figs = sorted(set(_re.findall(r"(P[1-7]_[a-z0-9_]+)\.\{ext\}", mf)))
-    pkg_figs = sorted(x.stem for x in (PKG / "figures").glob("P*.png"))
+    pkg_figs = sorted(x.stem for x in (PKG / "00_投稿包" / "正本" / "03_图").glob("P*.png"))
     check("D13 make_figures 产出名与 figures/ 一致", script_figs == pkg_figs,
           f"脚本={script_figs} 包内={pkg_figs}")
 

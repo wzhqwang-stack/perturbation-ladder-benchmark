@@ -1,0 +1,346 @@
+{
+  "task": "PIE T1 forward (K562 -> RPE1) second training seed",
+  "eval_protocol": {
+    "eval_seed": 149,
+    "n_conditions": 848,
+    "n_common_genes": 2832,
+    "ctrl_subsample": 2000,
+    "cap_cells_per_condition": 500,
+    "de_top": 20,
+    "identical_to_s149_frame": true
+  },
+  "train_protocol": {
+    "s149": {
+      "run": "t1_k2r_pie",
+      "seed": 149,
+      "evidence_seed": 149,
+      "max_steps": 2000,
+      "batch_size": 4,
+      "accumulate": 4,
+      "effective_batch": 16,
+      "precision": "bf16-mixed",
+      "minutes": 133.8,
+      "sec_per_step": 4.0
+    },
+    "s150": {
+      "run": "t1_k2r_pie_s150",
+      "seed": 150,
+      "evidence_seed": 149,
+      "max_steps": 2000,
+      "batch_size": 4,
+      "accumulate": 4,
+      "effective_batch": 16,
+      "precision": "bf16-mixed",
+      "train_minutes": 127.8,
+      "queue_minutes": 43,
+      "lock_waited_s": 2582,
+      "train_exit": null
+    }
+  },
+  "seeds": {
+    "149": {
+      "last": {
+        "tag": "k2r_last",
+        "n_conditions": 848,
+        "r2_deg": 0.1971135431394963,
+        "r2_deg_cond_sd": 0.6639563429444848,
+        "median_r2_deg": 0.36382015756228014,
+        "pearson_deg": 0.8060006737877844,
+        "jaccard_top20": 0.08924908389148205,
+        "delta_r2_deg": -2.210668507291457,
+        "cosine_delta": 0.36741776021651235,
+        "delta_scale_ratio": 0.5876952186631204,
+        "win_ctrl": 0.9304245283018868,
+        "ctrl_mimic_r2": -0.17512304341490662,
+        "mse_deg": 0.6279778691832274,
+        "pred_file": "runs/t1_k2r_pie/infer/test_pred_last.parquet"
+      },
+      "best": {
+        "tag": "k2r_best",
+        "n_conditions": 848,
+        "r2_deg": 0.1987475820336776,
+        "r2_deg_cond_sd": 0.6866661830677222,
+        "median_r2_deg": 0.3879084351033895,
+        "pearson_deg": 0.8131425999470893,
+        "jaccard_top20": 0.08011420907182644,
+        "delta_r2_deg": -2.1947012159546953,
+        "cosine_delta": 0.3765881030829279,
+        "delta_scale_ratio": 0.6246589489238278,
+        "win_ctrl": 0.9492924528301887,
+        "ctrl_mimic_r2": -0.17512304341490662,
+        "mse_deg": 0.6200495185682914,
+        "pred_file": "runs/t1_k2r_pie/infer/test_pred_best.parquet"
+      }
+    },
+    "150": {
+      "last": {
+        "tag": "k2r_s150_last",
+        "n_conditions": 848,
+        "r2_deg": 0.16648476693274333,
+        "r2_deg_cond_sd": 0.6961351685567441,
+        "median_r2_deg": 0.3493403042213988,
+        "pearson_deg": 0.799693678234737,
+        "jaccard_top20": 0.0778832459186619,
+        "delta_r2_deg": -2.2359155177193055,
+        "cosine_delta": 0.36949029749455614,
+        "delta_scale_ratio": 0.6466399996451173,
+        "win_ctrl": 0.9481132075471698,
+        "ctrl_mimic_r2": -0.17512304341490662,
+        "mse_deg": 0.6531956095647414,
+        "pred_file": "D:\\AI本地部署\\cell-eval2-VCC\\_pie_ladder\\runs\\t1_k2r_pie_s150\\infer\\test_pred_last.parquet"
+      },
+      "best": {
+        "tag": "k2r_s150_best",
+        "n_conditions": 848,
+        "r2_deg": 0.13836675134186865,
+        "r2_deg_cond_sd": 0.7489905220156319,
+        "median_r2_deg": 0.3315981144198426,
+        "pearson_deg": 0.8033535245262042,
+        "jaccard_top20": 0.06165423007313622,
+        "delta_r2_deg": -2.3872808800816436,
+        "cosine_delta": 0.3682827693145182,
+        "delta_scale_ratio": 0.6469533476201392,
+        "win_ctrl": 0.9339622641509434,
+        "ctrl_mimic_r2": -0.17512304341490662,
+        "mse_deg": 0.6671455161313048,
+        "pred_file": "D:\\AI本地部署\\cell-eval2-VCC\\_pie_ladder\\runs\\t1_k2r_pie_s150\\infer\\test_pred_best.parquet"
+      }
+    }
+  },
+  "aggregate": {
+    "last": {
+      "r2_deg": {
+        "label": "R2(DE)",
+        "s149": 0.1971135431394963,
+        "s150": 0.16648476693274333,
+        "mean": 0.18179915503611982,
+        "sd": 0.02165781535524021,
+        "diff_s150_minus_s149": -0.030628776206752972
+      },
+      "median_r2_deg": {
+        "label": "median R2(DE)",
+        "s149": 0.36382015756228014,
+        "s150": 0.3493403042213988,
+        "mean": 0.35658023089183943,
+        "sd": 0.0102388024879239,
+        "diff_s150_minus_s149": -0.014479853340881366
+      },
+      "pearson_deg": {
+        "label": "Pearson(DE)",
+        "s149": 0.8060006737877844,
+        "s150": 0.799693678234737,
+        "mean": 0.8028471760112608,
+        "sd": 0.004459719324473193,
+        "diff_s150_minus_s149": -0.006306995553047368
+      },
+      "jaccard_top20": {
+        "label": "Jaccard@20",
+        "s149": 0.08924908389148205,
+        "s150": 0.0778832459186619,
+        "mean": 0.08356616490507197,
+        "sd": 0.008036861104448689,
+        "diff_s150_minus_s149": -0.011365837972820148
+      },
+      "delta_r2_deg": {
+        "label": "delta 空间 R2",
+        "s149": -2.210668507291457,
+        "s150": -2.2359155177193055,
+        "mean": -2.2232920125053814,
+        "sd": 0.017852332278219227,
+        "diff_s150_minus_s149": -0.025247010427848604
+      },
+      "cosine_delta": {
+        "label": "cos(delta)",
+        "s149": 0.36741776021651235,
+        "s150": 0.36949029749455614,
+        "mean": 0.36845402885553424,
+        "sd": 0.0014655051635666769,
+        "diff_s150_minus_s149": 0.0020725372780437956
+      },
+      "delta_scale_ratio": {
+        "label": "delta 幅度比",
+        "s149": 0.5876952186631204,
+        "s150": 0.6466399996451173,
+        "mean": 0.6171676091541188,
+        "sd": 0.04168025434792589,
+        "diff_s150_minus_s149": 0.05894478098199696
+      },
+      "win_ctrl": {
+        "label": "胜 ctrl 直通占比",
+        "s149": 0.9304245283018868,
+        "s150": 0.9481132075471698,
+        "mean": 0.9392688679245282,
+        "sd": 0.01250778504457331,
+        "diff_s150_minus_s149": 0.017688679245282946
+      }
+    },
+    "best": {
+      "r2_deg": {
+        "label": "R2(DE)",
+        "s149": 0.1987475820336776,
+        "s150": 0.13836675134186865,
+        "mean": 0.16855716668777312,
+        "sd": 0.04269569483585491,
+        "diff_s150_minus_s149": -0.06038083069180894
+      },
+      "median_r2_deg": {
+        "label": "median R2(DE)",
+        "s149": 0.3879084351033895,
+        "s150": 0.3315981144198426,
+        "mean": 0.35975327476161606,
+        "sd": 0.03981740960612513,
+        "diff_s150_minus_s149": -0.05631032068354691
+      },
+      "pearson_deg": {
+        "label": "Pearson(DE)",
+        "s149": 0.8131425999470893,
+        "s150": 0.8033535245262042,
+        "mean": 0.8082480622366468,
+        "sd": 0.006921921611654361,
+        "diff_s150_minus_s149": -0.00978907542088503
+      },
+      "jaccard_top20": {
+        "label": "Jaccard@20",
+        "s149": 0.08011420907182644,
+        "s150": 0.06165423007313622,
+        "mean": 0.07088421957248132,
+        "sd": 0.01305317633053511,
+        "diff_s150_minus_s149": -0.018459978998690223
+      },
+      "delta_r2_deg": {
+        "label": "delta 空间 R2",
+        "s149": -2.1947012159546953,
+        "s150": -2.3872808800816436,
+        "mean": -2.2909910480181694,
+        "sd": 0.1361743864227929,
+        "diff_s150_minus_s149": -0.19257966412694838
+      },
+      "cosine_delta": {
+        "label": "cos(delta)",
+        "s149": 0.3765881030829279,
+        "s150": 0.3682827693145182,
+        "mean": 0.37243543619872305,
+        "sd": 0.0058727578276601185,
+        "diff_s150_minus_s149": -0.008305333768409695
+      },
+      "delta_scale_ratio": {
+        "label": "delta 幅度比",
+        "s149": 0.6246589489238278,
+        "s150": 0.6469533476201392,
+        "mean": 0.6358061482719835,
+        "sd": 0.015764520500638347,
+        "diff_s150_minus_s149": 0.022294398696311446
+      },
+      "win_ctrl": {
+        "label": "胜 ctrl 直通占比",
+        "s149": 0.9492924528301887,
+        "s150": 0.9339622641509434,
+        "mean": 0.9416273584905661,
+        "sd": 0.01084008037196359,
+        "diff_s150_minus_s149": -0.015330188679245293
+      }
+    }
+  },
+  "seed_evidence": {
+    "s149": {
+      "last.ckpt": {
+        "global_step": 2000,
+        "seed": 149,
+        "evidence_seed": 149,
+        "max_steps": 2000,
+        "batch_size": 4,
+        "accumulate": 4,
+        "precision": "bf16-mixed",
+        "num_workers": 4,
+        "split_dir": "D:\\AI本地部署\\cell-eval2-VCC\\_pie_ladder\\data\\splits_t1_k2r",
+        "weights": {
+          "t1_k562": 1.0,
+          "t1_rpe1": 0.0
+        },
+        "n_model_tensors": 246,
+        "weights_sha256": "eabeb9e3aeb881beff830726e34acb13e45ec89a8e143dec80d2c9055de16702"
+      },
+      "best_auprc.ckpt": {
+        "global_step": 1763,
+        "seed": 149,
+        "evidence_seed": 149,
+        "max_steps": 2000,
+        "batch_size": 4,
+        "accumulate": 4,
+        "precision": "bf16-mixed",
+        "num_workers": 4,
+        "split_dir": "D:\\AI本地部署\\cell-eval2-VCC\\_pie_ladder\\data\\splits_t1_k2r",
+        "weights": {
+          "t1_k562": 1.0,
+          "t1_rpe1": 0.0
+        },
+        "n_model_tensors": 246,
+        "weights_sha256": "7430e9ac6167b73cfdba812858ef08da89caa81a663c248b9a3b37f93fd11796"
+      }
+    },
+    "s150": {
+      "last.ckpt": {
+        "global_step": 2000,
+        "seed": 150,
+        "evidence_seed": 149,
+        "max_steps": 2000,
+        "batch_size": 4,
+        "accumulate": 4,
+        "precision": "bf16-mixed",
+        "num_workers": 4,
+        "split_dir": "D:\\AI鏈湴閮ㄧ讲\\cell-eval2-VCC\\_pie_ladder\\data\\splits_t1_k2r",
+        "weights": {
+          "t1_k562": 1.0,
+          "t1_rpe1": 0.0
+        },
+        "n_model_tensors": 246,
+        "weights_sha256": "7d847dcf0dd2cd2b93b27b99651ddfc943dd6321c379e694d36e4fe19140b13c"
+      },
+      "best_auprc.ckpt": {
+        "global_step": 1763,
+        "seed": 150,
+        "evidence_seed": 149,
+        "max_steps": 2000,
+        "batch_size": 4,
+        "accumulate": 4,
+        "precision": "bf16-mixed",
+        "num_workers": 4,
+        "split_dir": "D:\\AI鏈湴閮ㄧ讲\\cell-eval2-VCC\\_pie_ladder\\data\\splits_t1_k2r",
+        "weights": {
+          "t1_k562": 1.0,
+          "t1_rpe1": 0.0
+        },
+        "n_model_tensors": 246,
+        "weights_sha256": "a6b15d4c7f3571ca570349eb9c74b486dcbc4440767b45ba9d5f5ddf94945065"
+      }
+    },
+    "digest_equal_across_seeds": false,
+    "note": "weights_sha256 覆盖 ckpt 里全部 'model.*' 张量（name/dtype/shape/字节），与时间戳无关；两 seed 同则说明 seed 没生效，异则说明初始化/数据顺序确实不同。"
+  },
+  "verdict": {
+    "r2_deg_last_s150": 0.16648476693274333,
+    "r2_deg_last_s149": 0.1971135431394963,
+    "r2_deg_last_diff": -0.030628776206752972,
+    "r2_deg_last_mean2seeds": 0.18179915503611982,
+    "r2_deg_last_sd2seeds": 0.02165781535524021,
+    "r2_deg_best_mean2seeds": 0.16855716668777312,
+    "r2_deg_best_sd2seeds": 0.04269569483585491,
+    "gap_to_permutation_last": -0.29920084496388016,
+    "gap_to_gears_last": 0.3637991550361198,
+    "still_below_permutation": true,
+    "both_seeds_beat_gears": true
+  },
+  "completion_evidence": {
+    "max_steps_reached_in_log": true,
+    "train_exit_code": null,
+    "train_exit_note": "PowerShell 这一轮没取到 ExitCode（Start-Process + 重定向后 $proc.ExitCode 为空），所以改用三条独立证据判完成：训练日志的 max_steps 到达行、ckpt 的 global_step、评测的 n/missing。"
+  },
+  "baselines_published_k2r": {
+    "GEARS": -0.182,
+    "CPA": 0.033,
+    "scGen": -0.006,
+    "linear": -0.023,
+    "ctrl passthrough": -0.18,
+    "permutation (oracle)": 0.481
+  }
+}
