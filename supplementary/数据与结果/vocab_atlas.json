@@ -1,0 +1,209 @@
+{
+  "protocol": "exact perturbation-vocabulary intersection across package contracts; genetic vocab = non-ctrl tokens of condition strings; chemical vocab = drug names; deterministic (sorted sets, no RNG)",
+  "generated_at": "2027-01-01T13:42:49+00:00",
+  "contracts": {
+    "norman": {
+      "file": "norman.h5ad",
+      "class": "genetic",
+      "description": "CRISPRa single+combinatorial (A549)",
+      "n_conditions": 284,
+      "n_perturbations": 105,
+      "cell_lines": [
+        "A549"
+      ]
+    },
+    "adamson": {
+      "file": "adamson.h5ad",
+      "class": "genetic",
+      "description": "CRISPRi UPR panel (K562)",
+      "n_conditions": 87,
+      "n_perturbations": 86,
+      "cell_lines": [
+        "K562(?)"
+      ]
+    },
+    "replogle_k562": {
+      "file": "replogle_k562_essential.h5ad",
+      "class": "genetic",
+      "description": "CRISPRi essential (K562)",
+      "n_conditions": 1093,
+      "n_perturbations": 1092,
+      "cell_lines": [
+        "K562"
+      ]
+    },
+    "replogle_rpe1": {
+      "file": "replogle_rpe1_essential.h5ad",
+      "class": "genetic",
+      "description": "CRISPRi essential (RPE1)",
+      "n_conditions": 1544,
+      "n_perturbations": 1543,
+      "cell_lines": [
+        "rpe1"
+      ]
+    },
+    "tahoe_crc": {
+      "file": "tahoe_crc.h5ad",
+      "class": "chemical",
+      "description": "Tahoe-100M CRC drug-dose (5 lines)",
+      "n_conditions": 362,
+      "n_perturbations": 362,
+      "cell_lines": [
+        "COLO 205",
+        "HCT15",
+        "HT-29",
+        "LoVo",
+        "SW480"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "a": "norman",
+      "b": "adamson",
+      "pair_class": "genetic-genetic",
+      "n_a": 105,
+      "n_b": 86,
+      "intersect": 0,
+      "jaccard": 0.0,
+      "verdict": "disjoint",
+      "feasible_shared_conditions": 0
+    },
+    {
+      "a": "norman",
+      "b": "replogle_k562",
+      "pair_class": "genetic-genetic",
+      "n_a": 105,
+      "n_b": 1092,
+      "intersect": 1,
+      "jaccard": 0.0008,
+      "verdict": "partial",
+      "feasible_shared_conditions": 1,
+      "shared_examples": [
+        "NCL"
+      ]
+    },
+    {
+      "a": "norman",
+      "b": "replogle_rpe1",
+      "pair_class": "genetic-genetic",
+      "n_a": 105,
+      "n_b": 1543,
+      "intersect": 5,
+      "jaccard": 0.003,
+      "verdict": "partial",
+      "feasible_shared_conditions": 5,
+      "shared_examples": [
+        "KIF18B",
+        "NCL",
+        "PLK4",
+        "PTPN1",
+        "STIL"
+      ]
+    },
+    {
+      "a": "norman",
+      "b": "tahoe_crc",
+      "pair_class": "cross-class",
+      "n_a": 105,
+      "n_b": 362,
+      "intersect": 0,
+      "jaccard": 0.0,
+      "verdict": "different perturbation classes; exact intersection not applicable by construction"
+    },
+    {
+      "a": "adamson",
+      "b": "replogle_k562",
+      "pair_class": "genetic-genetic",
+      "n_a": 86,
+      "n_b": 1092,
+      "intersect": 41,
+      "jaccard": 0.0361,
+      "verdict": "partial",
+      "feasible_shared_conditions": 41,
+      "shared_examples": [
+        "AARS",
+        "CHERP",
+        "COPB1",
+        "COPZ1",
+        "DAD1",
+        "DARS",
+        "DDOST",
+        "DERL2",
+        "DHDDS",
+        "DNAJC19"
+      ]
+    },
+    {
+      "a": "adamson",
+      "b": "replogle_rpe1",
+      "pair_class": "genetic-genetic",
+      "n_a": 86,
+      "n_b": 1543,
+      "intersect": 45,
+      "jaccard": 0.0284,
+      "verdict": "partial",
+      "feasible_shared_conditions": 45,
+      "shared_examples": [
+        "AARS",
+        "ASCC3",
+        "CARS",
+        "CHERP",
+        "COPB1",
+        "DAD1",
+        "DARS",
+        "DDOST",
+        "DERL2",
+        "DHDDS"
+      ]
+    },
+    {
+      "a": "adamson",
+      "b": "tahoe_crc",
+      "pair_class": "cross-class",
+      "n_a": 86,
+      "n_b": 362,
+      "intersect": 0,
+      "jaccard": 0.0,
+      "verdict": "different perturbation classes; exact intersection not applicable by construction"
+    },
+    {
+      "a": "replogle_k562",
+      "b": "replogle_rpe1",
+      "pair_class": "genetic-genetic",
+      "n_a": 1092,
+      "n_b": 1543,
+      "intersect": 848,
+      "jaccard": 0.4745,
+      "verdict": "same-family",
+      "feasible_shared_conditions": 848
+    },
+    {
+      "a": "replogle_k562",
+      "b": "tahoe_crc",
+      "pair_class": "cross-class",
+      "n_a": 1092,
+      "n_b": 362,
+      "intersect": 0,
+      "jaccard": 0.0,
+      "verdict": "different perturbation classes; exact intersection not applicable by construction"
+    },
+    {
+      "a": "replogle_rpe1",
+      "b": "tahoe_crc",
+      "pair_class": "cross-class",
+      "n_a": 1543,
+      "n_b": 362,
+      "intersect": 0,
+      "jaccard": 0.0,
+      "verdict": "different perturbation classes; exact intersection not applicable by construction"
+    }
+  ],
+  "summary": {
+    "genetic_pairs": 6,
+    "disjoint": 1,
+    "partial": 4,
+    "same_family": 1,
+    "cross_class": 4
+  }
+}

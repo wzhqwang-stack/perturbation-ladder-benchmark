@@ -69,3 +69,19 @@ Single-seed demonstration (not three-seed statistics), because this level is a c
 Source: results_runs/cpa_tahoe_crc_T3-dose_s149_cpu20261031-162126-1ef8/metrics.json, cpa_tahoe_crc_T3-dose-interp_s149_cpu20261031-163250-a962/metrics.json, cpa_tahoe_crc_T3-dose-counts_s149_cpu20261031-182225-1404/metrics.json, baselines_tahoe_crc_T3-dose_s149_cpu20261031-130917-571c/metrics.json; matched-subset values recomputed from each run's per_condition_*.csv over the intersection conditions (per-condition means).
 
 Interpolation and extrapolation fail simultaneously, ruling out the explanation that CPA cannot extrapolate and pointing to a setup–data-form interaction; the raw-count stream recovers directional information (Jaccard 0.350) but the magnitudes remain unusable.
+
+## Cross-contract perturbation-vocabulary atlas (community resource)
+
+Exact perturbation-vocabulary intersections across the five package contracts, computed by `scripts/build_vocab_atlas.py` from the `condition` columns (genetic vocabulary = non-`ctrl` tokens; chemical vocabulary = drug names); deterministic, no RNG. Frozen artefact: `数据与结果/vocab_atlas.json`.
+
+| Pair | class | verdict | \|A\| | \|B\| | intersection | feasible shared conditions |
+|---|---|---|---|---|---|---|
+| norman × adamson | genetic–genetic | disjoint | 105 | 86 | 0 | 0 (T2 redesign) |
+| norman × replogle-K562 | genetic–genetic | partial | 105 | 1,092 | 1 (NCL) | 1 |
+| norman × replogle-RPE1 | genetic–genetic | partial | 105 | 1,543 | 5 | 5 |
+| adamson × replogle-K562 | genetic–genetic | partial | 86 | 1,092 | 41 | 41 |
+| adamson × replogle-RPE1 | genetic–genetic | partial | 86 | 1,543 | 45 | 45 |
+| replogle-K562 × replogle-RPE1 | genetic–genetic | same-family | 1,092 | 1,543 | 848 | 848 (T1) |
+| genetic × tahoe-CRC (4 pairs) | cross-class | n/a by construction | — | 362 | 0 | 0 |
+
+Reading: cross-study genetic vocabularies are near-disjoint in general (≤45 shared genes, and 0 for norman–adamson), so shared-condition transfer evaluation is ill-posed for most study pairs; only the same-family pair (Replogle K562/RPE1) supports an 848-condition within-family protocol (T1). The T2 protocol redesign is therefore a general property of the public Perturb-seq landscape rather than an accident of one pair.
