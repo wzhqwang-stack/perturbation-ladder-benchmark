@@ -1,7 +1,7 @@
 # pfloors — 论文②的三个诊断仪器（reference models）
 
-`code/pfloors/` 是一个自包含的 Python 包，把论文里的三件"诊断仪器"做成可复用、可单独
-测试的参考实现（口径与 `code/scripts/` 的产线脚本一致，但不依赖它们）：
+`pfloors/` 是一个自包含的 Python 包（可安装，`pip install -e .`），把论文里的三件"诊断仪器"做成可复用、可单独
+测试的参考实现（口径与 `scripts/` 的产线脚本一致，但不依赖它们）：
 
 | 仪器 | 回答的问题 | 对应正文 |
 |---|---|---|
@@ -10,12 +10,19 @@
 | `vocabulary_audit` | 两套扰动词表到底重不重叠？（决定 T2 协议是否可行） | §3.1 / §2.2 |
 
 依赖只有 `numpy` / `scipy`（`cli.py` 额外用 `pandas` 读 CSV）；**不导入 torch / scanpy**，
-不需要 GPU、不需要网络。不修改 `code/scripts/` 下任何既有脚本。
+不需要 GPU、不需要网络。不修改 `scripts/` 下任何既有脚本。版本 1.0.0（`pyproject.toml`，console script：`pfloors`）。
 
 ## 安装与导入
 
-包不需要安装，只要 `code/` 在 `sys.path` 上（在 `code/` 下执行 python，或
-`sys.path.insert(0, "<pkg>/code")`）：
+从仓库根（或投稿包的 `04_代码与复现/`）安装：
+
+```bash
+pip install -e .        # 需要 numpy / scipy / pandas
+```
+
+安装后 `import pfloors` 与命令行 `pfloors --help` 均可用。不安装时，把 `pfloors/` 所在目录放到 `sys.path` 上即可（如投稿包的 `04_代码与复现/`）：
+
+```python
 
 ```python
 from pfloors import permutation_floor, split_delta_pearson, vocabulary_audit
@@ -70,7 +77,7 @@ r      = Pearson(δ_pred[I], δ_true[I])
 `(n_cells, n_gene)` 或已算好的 `(n_gene,)` 均值；`de_idx` 为 `(k,)` 或 `None`（全部基因）。
 返回 `float`；任一 delta 在评测基因上方差为 0 时返回 `NaN`。
 
-与 `code/scripts/appendix_delta_r2.py::delta_pearson2` 同一定义，形参对应关系为
+与 `scripts/appendix_delta_r2.py::delta_pearson2` 同一定义，形参对应关系为
 `delta_pearson2(pred, true, ctrl_pred=ctrl_b, ctrl_true=ctrl_a, de_idx)`。
 
 ## 3. `vocabulary_audit(vocab_a, vocab_b, exclude=("ctrl",))`
@@ -113,7 +120,7 @@ print(vocabulary_audit(["TP53", "ctrl"], ["TP53", "EGFR", "ctrl"])["disjoint"])
 
 ## 命令行
 
-在 `code/` 下执行：
+安装后直接执行（未安装时 `python -m pfloors.cli ...` 等价）：
 
 ```bash
 python -m pfloors.cli floor --deltas deltas.csv --de-idx de.csv --seed 0 --n-draws 10 --out floor.json
@@ -129,11 +136,11 @@ python -m pfloors.cli audit --vocab-a gears_vocab.npz:vocab --vocab-b conds.txt 
 
 ## 测试与 smoke
 
-在 `code/` 下执行：
+在仓库根（或投稿包 `04_代码与复现/`）执行：
 
 ```bash
-D:\资料\课题\虚拟细胞\cki\论文②\venv\Scripts\python.exe -m unittest discover -s pfloors/tests -t . -v
-D:\资料\课题\虚拟细胞\cki\论文②\venv\Scripts\python.exe pfloors\smoke.py
+python -m unittest discover -s pfloors/tests -t . -v
+python pfloors/smoke.py
 ```
 
 `tests/test_pfloors.py` 全部使用纯合成小数据，含两个刻意构造的用例：
@@ -150,7 +157,7 @@ D:\资料\课题\虚拟细胞\cki\论文②\venv\Scripts\python.exe pfloors\smok
 - `python -m unittest discover -s pfloors/tests -t . -v`（venv Python 3.12.10 / numpy 2.5.4 /
   pandas 2.3.3 / scipy 1.18.1）：**19/19 通过**。
 - `python pfloors\smoke.py`：200×50 合成数据，**5/5 检查通过**（含"未导入 torch/scanpy"）。
-- `split_delta_pearson` 与产线函数 `code/scripts/appendix_delta_r2.py::delta_pearson2`
+- `split_delta_pearson` 与产线函数 `scripts/appendix_delta_r2.py::delta_pearson2`
   在 20 组随机输入上逐位一致（最大绝对差 0.0）。
 - 未覆盖：真实数据规模下的耗时/内存、GPU 路径（本模块不涉及）、Windows 以外的路径处理。
 

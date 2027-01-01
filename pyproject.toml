@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfloors"
+version = "1.0.0"
+description = "Three diagnostic instruments for benchmarking single-cell perturbation-response prediction: permutation floor, control-split delta-Pearson, vocabulary audit"
+readme = {file = "pfloors/README.md", content-type = "text/markdown"}
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "Bingyi Wang"}, {name = "Zhiqiang Wang"}]
+dependencies = ["numpy", "scipy", "pandas"]
+
+[project.urls]
+Repository = "https://github.com/wzhqwang-stack/perturbation-ladder-benchmark"
+Paper = "https://www.biorxiv.org/"
+
+[project.scripts]
+pfloors = "pfloors.cli:main"
+
+[tool.setuptools]
+packages = ["pfloors"]

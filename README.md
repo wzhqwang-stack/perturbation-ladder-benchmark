@@ -10,7 +10,8 @@ The ladder changes one factor at a time — combinatorial hold-out within a stud
 ```
 scripts/            full pipeline (contracts, splits, level runs, aggregation, figures, T4 retrieval)
 pfloors/            standalone diagnostic instruments (permutation floor, control-split delta-Pearson,
-                    vocabulary audit) with 19 unit tests and a CLI; NumPy/SciPy only
+                    vocabulary audit) with 19 unit tests and a CLI; NumPy/SciPy only; installable
+                    (pyproject.toml, `pip install -e .`, console script: pfloors)
 supplementary/      Tables S1-S14 as Markdown, plus the four_line/ JSON artifacts
 manuscript/         manuscript and cover letter (Markdown + docx)
 scripts/patches/    upstream compatibility patches (GEARS x scipy)
@@ -24,6 +25,7 @@ verify_package.py   the 71-assertion check used for submission; it also inspects
                     submission directory, so it runs in the full submission package, not in this clone
 checksums.csv       SHA-256 fingerprints of every source data file, with origin URLs
 requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsystem)
+pyproject.toml      package metadata for the installable pfloors module (console script: pfloors)
 ```
 
 ## Quickstart
@@ -32,6 +34,8 @@ requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsyst
 python -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
 python verify_repo.py            # 12/12 PASS in this clone, no GPU needed
+pip install -e .                 # optional: installs the `pfloors` package + console script
+pfloors --help
 # verify_package.py (71 assertions) runs in the full submission package, which also contains data_contracts/
 ```
 
