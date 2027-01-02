@@ -15,7 +15,7 @@ We built a ladder in which transfer distance increases monotonically across four
 within a study (T3), cross-cell-line transfer (T1), cross-study transfer (T2) and cross-system/cross-modality transfer
 (T4) — and gave every level permutation, control-passthrough and linear baselines, three seeds, both absolute- and
 delta-centered metrics, and a full reproducibility chain (98 complete run records with seed, library and input
-fingerprints; a same-seed rerun reproduced 12/12 stored statistics bit-identically).
+fingerprints; a same-seed rerun reproduced 12/12 stored statistics bit-identically). The cross-study level is disjoint by construction: its two source studies share zero perturbed genes (105 vs 86 measured), so T2 tests transfer across a fully disconnected vocabulary.
 
 Three results we think will interest your readers:
 
