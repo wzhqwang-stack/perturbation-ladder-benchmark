@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""make_figures.py：P1-P6 图表起草（英文图签，300dpi，PNG+PDF）。
-数据源：results_runs/*/metrics.json（同键取最新为正典）+ per_condition CSV。
-输出：figures/P*.png/.pdf + figures_index.md
+"""make_figures.py：P1-P7 图（英文标注，350dpi，PNG+PDF；图内不嵌图级标题，OUP 体例）。
+数据源：results_runs/*/metrics.json（同键取最新为正典）+ per_condition CSV + 补充材料/数据与结果/pie_pilot_results.json。
+输出：00_投稿包/正本/03_图/P*.png/.pdf
+注意：函数名与输出编号有历史交叉（p4()→P6_dose、p5()→P4_t1、p6()→P5_t2），以输出文件名为准。
 """
 import json
 import sys
@@ -19,9 +20,12 @@ from matplotlib.patches import Rectangle
 
 sys.path.insert(0, str(Path(__file__).parent))
 PKG = Path(__file__).resolve().parents[2]
-RUNS = PKG / "results_runs"
-FIGS = PKG / "figures"
+RUNS = PKG / "06_复现数据" / "results_runs"
+FIGS = PKG / "00_投稿包" / "正本" / "03_图"
 FIGS.mkdir(parents=True, exist_ok=True)
+plt.rcParams["savefig.transparent"] = False  # OUP 要求 RGB 非透明
+plt.rcParams["savefig.facecolor"] = "white"   # 白底强制不透明（Agg 透明 alpha 通道会被 PIL 读成 RGBA）
+
 
 C = {"GEARS": "#4C72B0", "scGen": "#DD8452", "CPA": "#55A868",
      "Linear": "#C44E52", "Mean": "#8172B3", "Random": "#937860"}
@@ -233,12 +237,11 @@ def p1(rows):
     for i, (_, vals, lv) in enumerate(rows):
         if lv in ("T1", "T2"):
             ax.add_patch(Rectangle((-0.5, i - 0.5), len(ORDER), 1, fill=False, edgecolor="#444444", lw=1.0))
-    ax.set_title("P1  R$^2_{DE}$ across generalization levels (mean over seeds)", fontsize=10)
     cb = fig.colorbar(im, ax=ax, shrink=0.8, pad=0.02)
     cb.set_label("R$^2_{DE}$", fontsize=8.5)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P1_campaign_heatmap.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P1_campaign_heatmap.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -293,25 +296,24 @@ def p2(t3, t1, t2):
     ax.axhline(0, color="#666666", lw=0.8, ls="--")
     ax.set_xticks(x, levels, fontsize=8)
     ax.set_ylabel("mean R$^2_{DE}$", fontsize=9)
-    ax.set_title("P2  Method advantage decays with generalization distance", fontsize=10)
     ax.legend(fontsize=7.5, ncol=2, frameon=False)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P2_level_decay.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P2_level_decay.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def p3(t3):
     from scipy.stats import wilcoxon
     fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.2), sharey=False)
-    for ax, ds, lab in zip(axes, ["norman", "adamson", "replogle_k562_essential"],
-                           ["norman", "adamson", "replogle-K562"]):
+    for ax, ds, lab, pl in zip(axes, ["norman", "adamson", "replogle_k562_essential"],
+                           ["norman", "adamson", "replogle-K562"], ("(a)", "(b)", "(c)")):
         def _t3run(n, m, d=ds):
             return (n.startswith("gears_") or n.startswith("baselines_")) and d in n and "s149" in n and m.get("level") not in ("T1", "T2")
         g = canon(lambda n, m, d=ds: n.startswith("gears_") and d in n and "_T3-simulation_s149_" in n and m.get("level") not in ("T1", "T2"))
         b = canon(lambda n, m, d=ds: n.startswith("baselines_") and d in n and "s149" in n and m.get("level") not in ("T1", "T2"))
         if g is None or b is None:
-            ax.set_title(lab + " (missing)", fontsize=9)
+            ax.set_title(f"{pl} {lab} (missing)", fontsize=9)
             continue
         gd = pd.read_csv(g[2] / "per_condition_gears.csv")
         bd = pd.read_csv(b[2] / "per_condition_linear.csv")
@@ -326,13 +328,12 @@ def p3(t3):
         except Exception:
             p = np.nan
         wr = float((diff > 0).mean())
-        ax.set_title(f"{lab}  n={len(mrg)}\nmedian Δ={med:+.3f}  win={wr:.0%}  p={p:.1e} (raw)", fontsize=8.5)
+        ax.set_title(f"{pl} {lab}  n={len(mrg)}\nmedian Δ={med:+.3f}  win={wr:.0%}  p={p:.1e} (raw)", fontsize=8.5)
         ax.set_xlabel("ΔR$^2_{DE}$ (GEARS − Linear)", fontsize=8.5)
     axes[0].set_ylabel("conditions", fontsize=8.5)
-    fig.suptitle("P3  GEARS vs Linear, paired per condition (seed 149; raw p, BH-corrected in Table S2)", fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P3_gears_vs_linear.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P3_gears_vs_linear.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -344,7 +345,7 @@ def p4(tahoe):
              ("Mean", tahoe["mean"], get_val(tahoe["base_sum"].get("mean_passthrough", {}), "jaccard_top20"), C["Mean"]),
              ("Random", tahoe["rand"], get_val(tahoe["base_sum"].get("random", {}), "jaccard_top20"), C["Random"])]
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.6))
-    for ax, idx, title in zip(axes, (1, 2), ("R$^2_{DE}$", "Jaccard@20")):
+    for ax, idx, title in zip(axes, (1, 2), ("(a)  R$^2_{DE}$", "(b)  Jaccard@20")):
         names = [i[0] for i in items]
         vals = [np.nan if i[idx] is None else i[idx] for i in items]
         cols = [i[3] for i in items]
@@ -356,10 +357,9 @@ def p4(tahoe):
             if not np.isnan(v):
                 ax.text(k, v, f"{v:.2f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=7.5)
     axes[0].set_ylabel("Tahoe T3-dose", fontsize=9)
-    fig.suptitle("P6  Dose dimension (Tahoe CRC; CPA n=1,135, interpolation n=395; baselines n=1,082; seed 149)", fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P6_dose_dimension.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P6_dose_dimension.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -368,7 +368,7 @@ def p5(t1):
             ("replogle_rpe1_essential", "replogle_k562_essential", "R→K")]
     methods = ["GEARS", "scGen", "CPA", "Linear", "Mean", "Random"]
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6))
-    for ax, metric, title in zip(axes, ("r2_deg", "jaccard_top20"), ("R$^2_{DE}$", "Jaccard@20")):
+    for ax, metric, title in zip(axes, ("r2_deg", "jaccard_top20"), ("(a)  R$^2_{DE}$", "(b)  Jaccard@20")):
         w = 0.13
         for k, m in enumerate(methods):
             vals = []
@@ -390,10 +390,9 @@ def p5(t1):
         ax.set_title(title, fontsize=9.5)
     axes[0].set_ylabel("T1 cross-cell-line", fontsize=9)
     axes[0].legend(fontsize=7, ncol=2, frameon=False)
-    fig.suptitle("P4  T1 transfer detail (848 common conditions, mean of seeds 149/150/151; GEARS scored on 330-843 per seed)", fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P4_t1_detail.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P4_t1_detail.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -421,7 +420,7 @@ def p6(t2):
         return [(sd, dd) for _, sd, dd in sorted(raw.values())]
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6))
     methods = ["GEARS", "Linear", "Mean", "Random"]
-    for ax, metric, title in zip(axes, ("r2_deg", "jaccard_top20"), ("R$^2_{DE}$", "Jaccard@20")):
+    for ax, metric, title in zip(axes, ("r2_deg", "jaccard_top20"), ("(a)  R$^2_{DE}$", "(b)  Jaccard@20")):
         for di, (src, tgt, lab) in enumerate([("norman", "adamson", "N→A"),
                                               ("adamson", "norman", "A→N")]):
             gs = canon_t2_all("gears", src, tgt)
@@ -460,10 +459,9 @@ def p6(t2):
         ax.set_title(title, fontsize=9.5)
     axes[0].set_ylabel("T2 cross-study", fontsize=9)
     axes[0].legend(fontsize=7.5, frameon=False)
-    fig.suptitle("P5  T2 cross-study, matched condition sets (GEARS-feasible subset)", fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P5_t2_detail.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P5_t2_detail.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -471,12 +469,12 @@ def p6(t2):
 def p7():
     """P7: absolute vs delta space — the ranking reversal (Table 1)."""
     import json as _json
-    j = _json.loads((PKG / "supplementary" / "pie_pilot_results.json").read_text(encoding="utf-8"))
+    j = _json.loads((PKG / "00_投稿包" / "正本" / "04_补充材料" / "数据与结果" / "pie_pilot_results.json").read_text(encoding="utf-8"))
     g = j["gears_reference"]
     rows = j["rows"]
     ms = j["mean_sd_ddof1"]
     gx, gy = float(g["r2_deg_abs_cap500"]), float(g["delta_r2_deg_cap500"])
-    PTHRU = 0.1656  # ctrl-mimic floor, Section 3.2 / Table S1
+    PTHRU = 0.1656  # ctrl-mimic floor, Section 3.2
 
     fig, ax = plt.subplots(figsize=(5.6, 4.4))
     ax.axvline(gx, color="#888888", lw=0.9, ls="--", zorder=1)
@@ -486,14 +484,12 @@ def p7():
     xs = [float(r["r2_deg_abs_cap500"]) for r in rows]
     ys = [float(r["delta_r2_deg_cap500"]) for r in rows]
     ax.scatter(xs, ys, s=46, color="#C44E52", edgecolor="white", zorder=3, label="PIE (per training seed)")
+    # 期刊惯例（OUP/Bioinformatics 散点图）：标注紧邻点位、与点同高（va="center"）；
+    # 仅当该侧有其他图形元素时翻到另一侧（seed 150 右侧是均值误差棒竖线，故放左侧）
     for r, x, y in zip(rows, xs, ys):
-        dx, dy, ha = (6, 6, "left")
-        if r["train_seed"] == 151:
-            dx, dy, ha = (7, -12, "left")
-        elif r["train_seed"] == 149:
-            dx, dy, ha = (7, 5, "left")
+        _xy, _ha = ((-5, 0), "right") if r["train_seed"] == 150 else ((5, 0), "left")
         ax.annotate(f"seed {r['train_seed']}", (x, y), textcoords="offset points",
-                    xytext=(dx, dy), ha=ha, fontsize=7.5, color="#7a2b2e")
+                    xytext=_xy, ha=_ha, va="center", fontsize=7.5, color="#7a2b2e")
 
     # PIE mean with s.d. in both dimensions
     mx, my = float(ms["r2_deg_abs_cap500"]["mean"]), float(ms["delta_r2_deg_cap500"]["mean"])
@@ -519,15 +515,14 @@ def p7():
 
     ax.set_xlabel("Absolute R$^2_{DE}$ (paper metric)", fontsize=9)
     ax.set_ylabel("Delta-space R$^2_{DE}$ (baseline removed)", fontsize=9)
-    ax.set_title("P7  The metric decides the ranking (norman T3, 116 conditions)", fontsize=10)
     lo = min(min(ys), gy) - 0.09
     ax.set_ylim(lo, max(max(ys), gy) + 0.07)
-    ax.set_xlim(PTHRU - 0.03, max(xs + [mx]) + 0.055)
+    ax.set_xlim(PTHRU - 0.03, max(xs + [mx]) + 0.095)  # 右侧留足 "seed 151" 标注宽度，防裁切
     ax.grid(alpha=0.18, lw=0.6)
     ax.legend(fontsize=7, loc="upper left", frameon=True, framealpha=0.9)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGS / f"P7_metric_reversal.{ext}", dpi=350, bbox_inches="tight")
+        fig.savefig(FIGS / f"P7_metric_reversal.{ext}", dpi=350, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -577,6 +572,13 @@ def main():
     p5(t1)
     p6(t2)
     p7()
+    # OUP 要求 RGB：Agg 即使全不透明也写 RGBA 容器，统一转 RGB（保留 dpi）
+    from PIL import Image
+    for _f in sorted(FIGS.glob("P*.png")):
+        _im = Image.open(_f)
+        _dpi = _im.info.get("dpi", (350, 350))
+        if _im.mode != "RGB":
+            _im.convert("RGB").save(_f, dpi=_dpi)
     print("FIGURES DONE:", sorted(f.name for f in FIGS.glob("P*.png")))
 
 

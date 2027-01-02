@@ -234,8 +234,8 @@ def main():
           "Figure 1" not in front and "Figure 2" not in front
           and 0 < ms_txt.find("## References") < ms_txt.find("## Figure legends"))
     n_ref = len([l for l in refs_txt.strip().splitlines() if l.strip()])
-    check("D8 参考文献 20 条且字母序首末正确",
-          n_ref == 20 and refs_txt.strip().startswith("Adamson B") and refs_txt.strip().endswith("."),
+    check("D8 参考文献 38 条且字母序首末正确",
+          n_ref == 38 and refs_txt.strip().startswith("Adamson B") and refs_txt.strip().endswith("."),
           f"条数={n_ref}")
     check("D9 文献作者字段已修正",
           "Li L, You Y" in refs_txt and "Verma R" in refs_txt
@@ -284,6 +284,11 @@ def main():
     pf_readme = (pf / "README.md").read_text(encoding="utf-8")
     check("D22 README 给出 space=absolute 的复现配方",
           "space=\"absolute\"" in pf_readme and "0.440" in pf_readme)
+    _pp = (PKG / "04_代码与复现" / "pyproject.toml")
+    _ppt = _pp.read_text(encoding="utf-8") if _pp.exists() else ""
+    check("D44 pfloors 可安装包（pyproject + console script + 版本一致）",
+          _pp.exists() and "pfloors.cli:main" in _ppt and 'version = "1.0.0"' in _ppt
+          and '__version__ = "1.0.0"' in (pf / "__init__.py").read_text(encoding="utf-8"))
     check("D23 T4 三种子与 TTK 12/12 已写入正文",
           "12/12" in ms_txt and "seeds 149/150/151" in ms_txt and "−0.324±0.001" in ms_txt)
     check("D24 3.8 已改为 held-out 口径（不再称 upper bound）",
@@ -352,6 +357,11 @@ def main():
           (SDATA / "state_rpe1_three_seeds.json").exists()
           and "0.441±0.013" in ms_txt
           and json.loads((SDATA / "state_rpe1_three_seeds.json").read_text(encoding="utf-8"))["mean_r2_deg"] == 0.4406)
+    check("D43 词表图谱在包（S1 子节 + 冻结 JSON）",
+          (SDATA / "vocab_atlas.json").exists()
+          and json.loads((SDATA / "vocab_atlas.json").read_text(encoding="utf-8"))["summary"]["disjoint"] == 1
+          and "Cross-contract perturbation-vocabulary atlas" in (supp / "S1_transfer_details_T1T2T4.md").read_text(encoding="utf-8")
+          and "Table S1" in ms_txt)
     check("D41 无出处的 3.3 B / 1,600x 已从正文移除",
           "3.3 B" not in ms_txt and "1,600×" not in ms_txt and "1,600x" not in ms_txt
           and "over 100 million chemically or genetically perturbed cells" in ms_txt

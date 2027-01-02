@@ -21,7 +21,7 @@ docs/               grid summary (BH-corrected significance table)
 figures/            P1–P7 (PNG 350 dpi + PDF vector)
 RUNBOOK.md          one-page reproduction guide (data download → runs → aggregation → figures)
 verify_repo.py      numeric self-check over the artifacts included in this repository (12 checks, exit 0 = pass)
-verify_package.py   the 71-assertion check used for submission; it also inspects the data contracts and the
+verify_package.py   the 73-assertion check used for submission; it also inspects the data contracts and the
                     submission directory, so it runs in the full submission package, not in this clone
 checksums.csv       SHA-256 fingerprints of every source data file, with origin URLs
 requirements.txt    frozen environment (main); requirements_cpa.txt (CPA subsystem)
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 python verify_repo.py            # 12/12 PASS in this clone, no GPU needed
 pip install -e .                 # optional: installs the `pfloors` package + console script
 pfloors --help
-# verify_package.py (71 assertions) runs in the full submission package, which also contains data_contracts/
+# verify_package.py (73 assertions) runs in the full submission package, which also contains data_contracts/
 ```
 
 Full reproduction (data download → five levels → aggregation → figures) follows `RUNBOOK.md`; raw data are public (figshare / GEO / HuggingFace CC0 / NCBI) and every source file is fingerprinted in `checksums.csv`.
@@ -73,7 +73,7 @@ This snapshot adds the revisions made during the submission-preparation review:
 - **`pfloors/`**: the three diagnostic instruments released as a dependency-light module with unit tests.
 - **New run records**: `results/runs/s28_*` (signed-cosine re-ranking of the T4 retrieval), `s29_*` (T4 three-seed
   replication), `s32_*` (TTK sampling/panel sensitivity), `s33_*` (panel x seed interaction).
-- **verify_package.py** complements the 12-check verify_repo.py: 71 assertions over run artifacts,
+- **verify_package.py** complements the 12-check verify_repo.py: 73 assertions over run artifacts,
   supplementary tables, figures and the data fingerprint list.
 
 Headline corrections relative to the November snapshot: reference style and table numbering were fixed, four
