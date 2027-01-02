@@ -1,16 +1,17 @@
 {
   "protocol": "exact perturbation-vocabulary intersection across package contracts; genetic vocab = non-ctrl tokens of condition strings; chemical vocab = drug names; deterministic (sorted sets, no RNG)",
-  "generated_at": "2027-01-01T13:42:49+00:00",
+  "generated_at": "2027-01-02T09:13:04+00:00",
   "contracts": {
     "norman": {
       "file": "norman.h5ad",
       "class": "genetic",
-      "description": "CRISPRa single+combinatorial (A549)",
+      "description": "CRISPRa single+combinatorial (K562)",
       "n_conditions": 284,
       "n_perturbations": 105,
       "cell_lines": [
-        "A549"
-      ]
+        "K562"
+      ],
+      "cell_line_note": "contract obs cell_type reads A549; source publication (Norman et al. 2019) is K562"
     },
     "adamson": {
       "file": "adamson.h5ad",

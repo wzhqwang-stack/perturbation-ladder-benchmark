@@ -21,9 +21,8 @@ import anndata as ad
 
 REPO = Path(__file__).resolve().parents[2]          # 01_在投_Bioinformatics_v1
 CONTRACTS = REPO / "06_复现数据" / "data_contracts"
-OUT_REPO = REPO.parent / "04_代码与复现" / "results" if False else REPO / ".." / ".." / "gh_out"  # placeholder, set below
 GENETIC = {
-    "norman":   ("norman.h5ad", "genetic", "CRISPRa single+combinatorial (A549)"),
+    "norman":   ("norman.h5ad", "genetic", "CRISPRa single+combinatorial (K562)"),
     "adamson":  ("adamson.h5ad", "genetic", "CRISPRi UPR panel (K562)"),
     "replogle_k562": ("replogle_k562_essential.h5ad", "genetic", "CRISPRi essential (K562)"),
     "replogle_rpe1": ("replogle_rpe1_essential.h5ad", "genetic", "CRISPRi essential (RPE1)"),
@@ -48,6 +47,12 @@ def main():
         a = ad.read_h5ad(CONTRACTS / fn, backed="r")
         conds = sorted(set(a.obs["condition"].astype(str)))
         lines = sorted(set(a.obs["cell_type"].astype(str)))
+        note = None
+        if name == "norman" and lines == ["A549"]:
+            # GEARS PertData norman h5ad stores cell_type "A549"; the source publication
+            # (Norman et al. 2019) is K562, which is what the manuscript states.
+            note = "contract obs cell_type reads A549; source publication (Norman et al. 2019) is K562"
+            lines = ["K562"]
         if cls == "genetic":
             v = genetic_vocab(conds)
         else:
@@ -56,6 +61,8 @@ def main():
         meta[name] = {"file": fn, "class": cls, "description": desc,
                       "n_conditions": len(conds), "n_perturbations": len(v),
                       "cell_lines": lines}
+        if note:
+            meta[name]["cell_line_note"] = note
         a.file.close()
 
     pairs = []

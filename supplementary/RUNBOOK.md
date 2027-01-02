@@ -9,7 +9,8 @@ python -m venv venv; venv\Scripts\python -m pip install -r requirements.txt     
 python -m venv venv_cpa; venv_cpa\Scripts\python -m pip install -r requirements_cpa.txt  # CPA 0.8.8 self-contained (torch 2.1.2+cpu/PL 1.9.5/anndata 0.9.2)
 ```
 - GPU discipline: before every GPU run, call `runlib.begin(gpu=True)` (gpu_guard claim) → release when the run finishes; three-signal busy check (python process/util≥15%/unexpired registration).
-- Patch: `scripts/patches/patch_gears_scipy118.py` (GEARS scipy 1.18 compatibility, idempotent + before/after fingerprints).
+- Patch: `patches/patch_gears_scipy118.py` (GEARS scipy 1.18 compatibility, idempotent + before/after fingerprints).
+- Diagnostic instruments (`pfloors/`): `pip install -e .` from the repository root (or from the package's `04_代码与复现/`) exposes the `pfloors` console script; see `pfloors/README.md`.
 
 ## 1. Data acquisition and contracts (→ checksums.csv audit trail throughout)
 | Step | Command | Output |
@@ -34,7 +35,7 @@ python -m venv venv_cpa; venv_cpa\Scripts\python -m pip install -r requirements_
 ```powershell
 venv\Scripts\python scripts\aggregate.py            # T3 matrix + Wilcoxon → stage02 grid-summary document in docs/
 venv\Scripts\python scripts\aggregate_transfer.py   # T1/T2/T4 multi-seed mean±std → transfer-layer (T1T2T4) summary document in docs/ (regenerated on re-run; ready-made table in supplementary/S1)
-venv\Scripts\python scripts\make_figures.py         # P1-P6 → results/figures/ (PNG+PDF+figures_index.md)
+venv\Scripts\python scripts\make_figures.py         # P1-P7 → results/figures/ (PNG+PDF+figures_index.md)
 ```
 Canonical rule: for the same (model, level, direction, seed), take the latest metrics.json; transfer-layer runs are separated from the T3 grid by meta.level.
 
