@@ -48,15 +48,19 @@ jobs:
           set -o pipefail
           python verify_repo.py 2>&1 | tee ci/verify.txt
 
-      # Gated check.  One BLAS thread pins the reduction / gemv partition, which
-      # is the one variable that changes the last bits (see the diagnostic
-      # matrix below).  CPU dispatch is left at the runner default on purpose:
-      # this proves the kernels are bit-identical across CPU generations too.
-      - name: Fingerprints - gated (1 thread, runner-default CPU dispatch)
+      # Gated check.  Two variables can flip the last bits, so both are pinned:
+      # one BLAS thread pins the reduction / gemv partition, and
+      # OPENBLAS_CORETYPE=Haswell pins the DYNAMIC_ARCH kernel selection.
+      # Run 53303279846 (2027-01-02) caught the runner pool's default dispatch
+      # drifting split_pearson by 1 ulp after a CPU reallocation, while the
+      # forced Haswell kernel kept bit-identity with the Windows reference
+      # (see ci/README.md, incident record 2027-01-02).
+      - name: Fingerprints - gated (1 thread, Haswell kernel pinned)
         env:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
+          OPENBLAS_CORETYPE: "Haswell"
         run: python ci/fingerprints.py --expect ci/expected_fingerprints.json --json ci/out_gated.json
 
       # Diagnostic only (does not gate): separates the two remaining variables.

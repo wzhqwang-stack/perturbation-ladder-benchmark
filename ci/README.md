@@ -23,8 +23,12 @@ python ci/fingerprints.py --write ci/expected_fingerprints.json   # 记录本机
 python ci/fingerprints.py --expect ci/expected_fingerprints.json  # 不一致则 exit 1
 ```
 
-门禁步骤**只固定线程数**（`OPENBLAS_NUM_THREADS=1`），CPU 分发保持 runner 默认：
-线程数会改变 gemv 的行分块与求和顺序，是实测唯一会翻转比特的变量；CPU 内核不是。
+门禁步骤固定**线程数**（`OPENBLAS_NUM_THREADS=1`）与 **BLAS 内核**
+（`OPENBLAS_CORETYPE=Haswell`）。线程数会改变 gemv 的行分块与求和顺序；
+2027-01-02 的 run 53303279846 进一步表明：runner 机器池重分配后，默认 CPU 分发
+选中的 DYNAMIC_ARCH 内核也会把 `split_pearson` 的末位翻转 1 ulp——
+2026-12-05 实测中 Haswell 与 SkylakeX 逐位一致，但这一结论不能外推到全部内核，
+故内核一并钉死（Haswell 是所有 x86-64 都支持的基线内核，与 Windows 本机构建同族）。
 
 ## 实测：2026-12-05，ubuntu-latest（run 47555790026，commit 42bcd49）
 
@@ -56,6 +60,15 @@ scipy-openblas 0.3.34.237.2（DYNAMIC_ARCH，构建标注 SkylakeX MAX_THREADS=6
 按 `.gitignore` 不入库，因此本 workflow **不能**复算这两个历史值；它复算的是同一函数、
 同一形状、同一条 BLAS 路径上的确定性夹具。要把历史常量本身纳入 CI，需要把对应的
 float64 矩阵（约 44 MB）作为 release 资产挂出并在 workflow 里下载，目前未做。
+
+## 事故记录：2027-01-02，run 53303279846（commit 8f77a96）
+
+runner 机器池重分配后，门禁步（1 线程、默认分发）的 `split_pearson` 漂移 1 ulp
+（`0x1.fc7609c9ca397p-1`，预期 `…396p-1`），门禁失败；同一 run 的诊断变体
+（强制 Haswell 内核 + 1 线程）三个指纹全部与预期逐位一致。处置：门禁步加
+`OPENBLAS_CORETYPE=Haswell`（此前"CPU 内核不是变量"的结论就此修正：
+对 `cos` 与 `floor` 成立，对 `split` 不成立）。ci-fingerprints 分支的
+`last_ubuntu_run.json` 保存了该 run 全部五个变体的实测值。
 
 ## 边界
 
