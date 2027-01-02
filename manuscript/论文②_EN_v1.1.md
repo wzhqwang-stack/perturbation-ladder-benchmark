@@ -202,8 +202,8 @@ Lee C, Ryu JY. Toward immune virtual cells: an immune-aware benchmark of perturb
 Li L, You Y, Fu Y et al. A systematic comparison of single-cell perturbation response prediction models. Sci Adv 2026;12:eaed3414.
 Liang H, Singh R. COMPASS: component-wise inference of shared and gene-specific perturbation response. bioRxiv 2026;2026.08.03.742643. doi:10.64898/2026.08.03.742643.
 Liang W, Yang Y, Zhang Q et al. A split-control criterion for few-shot adaptation in single-cell perturbation prediction. bioRxiv 2026;2026.10.05.756906. doi:10.64898/2026.10.05.756906.
-Lotfollahi M, Wolf FA, Theis FJ. scGen predicts single-cell perturbation responses. Nat Methods 2019;16:715–21.
 Lotfollahi M, Klimovskaia Susmelj A, De Donno C et al. Predicting cellular responses to complex perturbations in high-throughput screens. Mol Syst Biol 2023;19:e11517.
+Lotfollahi M, Wolf FA, Theis FJ. scGen predicts single-cell perturbation responses. Nat Methods 2019;16:715–21.
 Mao X, Zhang S, Wen Q et al. VCBench: Benchmarking virtual cell models for in-the-wild perturbation response. arXiv 2026;arXiv:2604.27646. doi:10.48550/arXiv.2604.27646.
 Miller HE, Mejia GM, Leblanc FJA et al. Deep learning perturbation models can outperform baselines on calibrated metrics. Nat Biotechnol 2026. doi:10.1038/s41587-026-03307-w.
 Nadig A, Replogle JM, Pogson AN et al. Transcriptome-wide analysis of differential expression in perturbation atlases. Nat Genet 2025;57:1228–37.
