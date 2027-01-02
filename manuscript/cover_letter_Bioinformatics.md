@@ -1,6 +1,6 @@
 # Cover Letter — Bioinformatics (Oxford Academic)
 
-1 January 2027
+2 January 2027
 
 Dear Editors,
 
