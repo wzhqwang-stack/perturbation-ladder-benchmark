@@ -1,4 +1,4 @@
-# Table S2. T3 grid summary (stage02, auto-generated)
+# Table S2. BH-corrected significance grid: full-grid R²/Pearson matrices and GEARS-versus-linear per-condition Wilcoxon p-values (T3)
 
 Generated: 2026-11-02 23:28
 
